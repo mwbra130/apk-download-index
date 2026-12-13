@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+import random
 import sys
 import time
 import urllib.error
@@ -378,6 +379,14 @@ def apkmirror_feed_release_links(text, base_url, version):
             found.append(urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", "")))
     return list(dict.fromkeys(found))
 
+def apkmirror_rss_search_url(provider, query):
+    template = provider.get("rss_search_url")
+    if not template:
+        return None
+    return template.format(query=urllib.parse.quote(query, safe=""))
+
+
+
 def check_apkmirror(provider, app):
     """Resolve public search -> app RSS feed -> exact release -> variant page.
 
@@ -394,6 +403,59 @@ def check_apkmirror(provider, app):
         time.sleep(DELAY)
         failure, reason = classify_response(status, body, error)
         return failure, reason, final_url, body
+
+    # WordPress exposes search results as RSS too. Try that public feed
+    # before HTML search; it avoids depending on JavaScript-rendered pages.
+    rss_url = apkmirror_rss_search_url(provider, app["name"])
+    if rss_url:
+        rss_status, rss_final, rss_body, rss_error = fetch(
+            rss_url, accept="application/rss+xml,application/xml,text/xml,*/*"
+        )
+        time.sleep(random.uniform(5, 10))
+        rss_failure, rss_reason = classify_response(rss_status, rss_body, rss_error)
+        if not rss_failure:
+            rss_candidates = {
+                version: apkmirror_feed_release_links(rss_body, rss_final, version)
+                for version in app["versions"]
+            }
+            if any(rss_candidates.values()):
+                rss_results = {}
+                for version, release_urls in rss_candidates.items():
+                    for release_url in release_urls[:3]:
+                        release_status, release_final, release_body, release_error = fetch(release_url)
+                        time.sleep(random.uniform(5, 10))
+                        release_failure, release_reason = classify_response(
+                            release_status, release_body, release_error
+                        )
+                        if release_failure:
+                            if release_failure == "blocked":
+                                rss_results[version] = ("blocked", None, release_reason)
+                            continue
+                        if not package_is_proven(release_body, app["package"]):
+                            continue
+                        if not version_in(
+                            release_body + " " + urllib.parse.urlsplit(release_final).path,
+                            version,
+                        ):
+                            continue
+                        variants = apkmirror_variant_links(release_body, release_final)
+                        if variants:
+                            rss_results[version] = (
+                                "found", variants[0],
+                                "exact package and version verified; release discovered through public RSS",
+                            )
+                        else:
+                            rss_results[version] = (
+                                "app_found", release_final,
+                                "exact package and version verified; RSS release page has no variant link",
+                            )
+                return {
+                    version: rss_results.get(
+                        version,
+                        ("not_listed", None, "public RSS loaded but no exact package/version release was verified"),
+                    )
+                    for version in app["versions"]
+                }
 
     failure, reason, final_url, body = request_search(app["name"])
     if failure:
@@ -431,7 +493,7 @@ def check_apkmirror(provider, app):
         for app_page in app_pages[:3]:
             feed_url = urllib.parse.urljoin(app_page, "feed/")
             feed_status, feed_final, feed_body, feed_error = fetch(feed_url)
-            time.sleep(DELAY)
+            time.sleep(random.uniform(5, 10))
             feed_failure, feed_reason = classify_response(
                 feed_status, feed_body, feed_error
             )
