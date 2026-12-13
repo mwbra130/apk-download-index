@@ -63,7 +63,7 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seed app: Instagram (`com.instagram.android`), versions 458.0.0.58.163 and 460.0.0.0.30, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-13T22:50:05Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-13T23:44:36Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### Instagram (`com.instagram.android`)
 
@@ -74,7 +74,7 @@ Statuses as of 2026-12-13T22:50:05Z. This section updates automatically when a r
 | --- | --- | --- | --- |
 | APKMirror | apkmirror.com | blocked | blocked |
 | Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [found](https://instagram.en.uptodown.com/android) |
-| APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/versions) | [app_found](https://apkpure.com/instagram-app/com.instagram.android/versions) |
+| APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163) | [app_found](https://apkpure.com/instagram-app/com.instagram.android) |
 | APKCombo | apkcombo.com | blocked | blocked |
 | APKCube | apkcube.com | [found](https://apkcube.com/instagram/com.instagram.android) | [app_found](https://apkcube.com/instagram/com.instagram.android) |
 | Aptoide | aptoide.com | blocked | blocked |
