@@ -12,9 +12,9 @@ Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
 
 A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, rewrites the provider status section below when a status changes, commits any changes, and deploys the JSON to GitHub Pages.
 
-Fetching is polite and bounded: at most three requests per provider per app (title search, package-ID fallback if needed, then the best app/version page), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
+Fetching is polite and bounded: at most six requests per provider per app (title search, optional package-ID fallback, then up to four candidate app/version pages), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
-The fetcher searches using the app title (which is how many mirror sites index apps), then inspects a candidate app/version page. A result is only `found` when the exact package identifier and exact requested version are both present in the fetched page or provider API. A title or slug match alone is never enough.
+The fetcher searches using the app title (which is how many mirror sites index apps), then inspects a candidate app/version page. A search-results page is never marked `found`. The fetcher inspects up to four candidate app pages, and marks a result `found` only when that detail page confirms both the exact package identifier and exact requested version. When a provider exposes a separate same-site version page, the index links to it rather than the generic search page. A title or slug match alone is never enough.
 
 Statuses:
 
@@ -60,7 +60,7 @@ A phone or helper app fetches only the one small file for the package it needs, 
 
 ## Provider status
 
-Seed app: Instagram (`com.instagram.android`), versions 457.0.0.55.73 and 458.0.0.58.163, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
+Seed app: Instagram (`com.instagram.android`), versions 458.0.0.58.163 and 460.0.0.0.30, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
 Statuses as of 2026-12-13T22:42:10Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
