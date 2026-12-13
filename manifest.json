@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:42:10Z",
+  "generated_at": "2026-12-13T22:50:05Z",
   "provider_count": 21,
   "providers": [
     {
@@ -113,11 +113,11 @@
       "name": "Instagram",
       "package": "com.instagram.android",
       "versions": [
-        "457.0.0.55.73",
-        "458.0.0.58.163"
+        "458.0.0.58.163",
+        "460.0.0.0.30"
       ],
       "file": "apps/com.instagram.android.json",
-      "found_links": 2
+      "found_links": 3
     }
   ]
 }
