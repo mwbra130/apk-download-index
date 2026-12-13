@@ -1,6 +1,6 @@
 # APK Download Index
 
-Free static index mapping Android package + version to original APK download page links across 20 provider sites. Links only, no APK files are hosted or downloaded.
+Free static index mapping Android package + version to original APK download page links across 21 provider sites. Links only, no APK files are hosted or downloaded.
 
 Live index: https://mwbra130.github.io/apk-download-index/
 
@@ -76,8 +76,9 @@ Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. F
 | Evozi APK Downloader | evozi.com | not_found | not_found |
 | Mi9 | mi9.com | error | error |
 | APKGk | apkgk.com | blocked | blocked |
+| IzzyOnDroid | izzysoft.de | not_found | not_found |
 
-Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
+IzzyOnDroid was added as a 21st provider. It uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; the returned URL opens the repository's package page. It is useful for open-source apps, not a general-purpose proprietary APK mirror. The table above records the original 20-provider first check; IzzyOnDroid was not part of that run. Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
 
 ## Limits
 
