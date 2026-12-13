@@ -19,6 +19,11 @@ class FetcherTests(unittest.TestCase):
         self.assertTrue(fetch_index.version_in("Version 6.5.2 released", "6.5.2"))
         self.assertFalse(fetch_index.version_in("Version 16.5.20 released", "6.5.2"))
 
+    def test_hyphenated_apkmirror_version_matches_slug_prefix(self):
+        self.assertTrue(fetch_index.version_in("whatsapp-2-26-49-80-release", "2.26.49.80"))
+        self.assertTrue(fetch_index.version_in("shazam-find-music-15-0-0-241107", "15.0.0"))
+        self.assertFalse(fetch_index.version_in("app-12-26-49-80-release", "2.26.49.80"))
+
     def test_candidate_matches_app_slug_without_package_in_url(self):
         page = '<a href="/app/businessx/">BusinessX - Download</a>'
         self.assertEqual(
@@ -83,6 +88,93 @@ class FetcherTests(unittest.TestCase):
         result = fetch_index.check_provider(PROVIDER, APP)
         self.assertEqual(result["6.5.2"][0], "not_listed")
         self.assertIsNone(result["6.5.2"][1])
+
+    def test_apkmirror_release_parser_keeps_real_independent_slugs(self):
+        page = """
+        <a href="/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/">
+          WhatsApp Messenger 2.26.49.80
+        </a>
+        <a href="/apk/apple-inc/shazam/shazam-15-0-0-release/">
+          Shazam 15.0.0
+        </a>
+        """
+        app = {"name": "WhatsApp", "package": "com.whatsapp", "versions": ["2.26.49.80"]}
+        self.assertEqual(
+            fetch_index.apkmirror_release_links(
+                page, "https://www.apkmirror.com/", app, "2.26.49.80"
+            ),
+            ["https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/"],
+        )
+
+    def test_apkmirror_variant_parser_accepts_distinct_variant_names_and_apkm(self):
+        page = """
+        <a href="/apk/apple-inc/shazam/shazam-15-0-0-release/shazam-find-music-concerts-15-0-0-241107-android-apk-download/">
+          Shazam 15.0.0
+        </a>
+        <a href="/apk/example/app/app-1-release/app-1-android-apkm-download/">Bundle</a>
+        <a href="https://other.example/app-1-android-apk-download/">Wrong host</a>
+        """
+        links = fetch_index.apkmirror_variant_links(
+            page, "https://www.apkmirror.com/apk/apple-inc/shazam/shazam-15-0-0-release/"
+        )
+        self.assertEqual(
+            links[0],
+            "https://www.apkmirror.com/apk/apple-inc/shazam/shazam-15-0-0-release/shazam-find-music-concerts-15-0-0-241107-android-apk-download/",
+        )
+        self.assertEqual(len(links), 2)
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_apkmirror_resolves_release_then_variant_without_guessing_slugs(self, mock_fetch, _sleep):
+        provider = {
+            "id": "apkmirror",
+            "name": "APKMirror",
+            "host": "apkmirror.com",
+            "url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+            "kind": "apkmirror",
+        }
+        app = {"name": "WhatsApp", "package": "com.whatsapp", "versions": ["2.26.49.80"]}
+        search = """
+        <html><a href="/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/">
+        WhatsApp Messenger 2.26.49.80</a></html>
+        """
+        release = """
+        <html>packageName=com.whatsapp Version 2.26.49.80
+        <a href="/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/whatsapp-2-26-49-80-android-apk-download/">
+        Download APK</a></html>
+        """
+        mock_fetch.side_effect = [
+            (200, "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=WhatsApp", search, None),
+            (200, "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/", release, None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["2.26.49.80"][0], "found")
+        self.assertEqual(
+            result["2.26.49.80"][1],
+            "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/whatsapp-2-26-49-80-android-apk-download/",
+        )
+        self.assertEqual(mock_fetch.call_count, 2)
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_apkmirror_does_not_mark_release_found_without_variant_link(self, mock_fetch, _sleep):
+        provider = {
+            "id": "apkmirror",
+            "name": "APKMirror",
+            "host": "apkmirror.com",
+            "url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+            "kind": "apkmirror",
+        }
+        app = {"name": "WhatsApp", "package": "com.whatsapp", "versions": ["2.26.49.80"]}
+        search = '<a href="/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/">WhatsApp 2.26.49.80</a>'
+        release = '<html>packageName=com.whatsapp Version 2.26.49.80</html>'
+        mock_fetch.side_effect = [
+            (200, "https://www.apkmirror.com/?s=WhatsApp", search, None),
+            (200, "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/", release, None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["2.26.49.80"][0], "app_found")
+        self.assertEqual(result["2.26.49.80"][1], "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/")
 
     def test_readme_status_section_rewrites_only_on_change(self):
         import os

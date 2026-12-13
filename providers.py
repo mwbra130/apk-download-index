@@ -4,7 +4,8 @@ PROVIDERS = [
         "hint": r"/apk/[^/]+/[^/]+/",
         "name": "APKMirror",
         "host": "apkmirror.com",
-        "url": "https://www.apkmirror.com/?s={query}",
+        "url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+        "kind": "apkmirror",
         "versions_suffix": None,
     },
     {
