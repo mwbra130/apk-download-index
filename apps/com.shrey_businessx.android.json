@@ -1,17 +1,17 @@
 {
   "name": "BusinessX",
   "package": "com.shrey_businessx.android",
-  "updated_at": "2026-12-13T22:05:58Z",
+  "updated_at": "2026-12-13T22:07:36Z",
   "versions": {
     "6.5.2": [
       {
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "error",
+        "status": "blocked",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "app page HTTP 429, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "uptodown",
@@ -20,7 +20,7 @@
         "status": "error",
         "url": null,
         "evidence": "HTTP 410, search endpoint gone",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkpure",
@@ -29,7 +29,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkcombo",
@@ -38,25 +38,25 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkcube",
         "provider_name": "APKCube",
         "host": "apkcube.com",
-        "status": "error",
+        "status": "blocked",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "aptoide",
         "provider_name": "Aptoide",
         "host": "aptoide.com",
-        "status": "not_found",
+        "status": "blocked",
         "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "fdroid",
@@ -65,7 +65,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "github",
@@ -74,7 +74,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no repository matches package",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkfab",
@@ -83,7 +83,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkdone",
@@ -92,7 +92,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkfollow",
@@ -100,8 +100,8 @@
         "host": "apkfollow.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkshub",
@@ -110,7 +110,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkdl",
@@ -118,8 +118,8 @@
         "host": "apkdl.in",
         "status": "error",
         "url": null,
-        "evidence": "TimeoutError: The read operation timed out",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apksupport",
@@ -127,8 +127,8 @@
         "host": "apksupport.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkmonk",
@@ -136,8 +136,8 @@
         "host": "apkmonk.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkhere",
@@ -146,7 +146,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "androidapksfree",
@@ -155,7 +155,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "evozi",
@@ -164,7 +164,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "mi9",
@@ -172,8 +172,8 @@
         "host": "mi9.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -2] Name or service not known>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkgk",
@@ -182,7 +182,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       }
     ],
     "6.5.5": [
@@ -190,10 +190,10 @@
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "error",
+        "status": "blocked",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "app page HTTP 429, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "uptodown",
@@ -202,7 +202,7 @@
         "status": "error",
         "url": null,
         "evidence": "HTTP 410, search endpoint gone",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkpure",
@@ -211,7 +211,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkcombo",
@@ -220,25 +220,25 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkcube",
         "provider_name": "APKCube",
         "host": "apkcube.com",
-        "status": "error",
+        "status": "blocked",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "aptoide",
         "provider_name": "Aptoide",
         "host": "aptoide.com",
-        "status": "not_found",
+        "status": "blocked",
         "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "fdroid",
@@ -247,7 +247,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "github",
@@ -256,7 +256,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no repository matches package",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkfab",
@@ -265,7 +265,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkdone",
@@ -274,7 +274,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkfollow",
@@ -282,8 +282,8 @@
         "host": "apkfollow.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkshub",
@@ -292,7 +292,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkdl",
@@ -300,8 +300,8 @@
         "host": "apkdl.in",
         "status": "error",
         "url": null,
-        "evidence": "TimeoutError: The read operation timed out",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apksupport",
@@ -309,8 +309,8 @@
         "host": "apksupport.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkmonk",
@@ -318,8 +318,8 @@
         "host": "apkmonk.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkhere",
@@ -328,7 +328,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "androidapksfree",
@@ -337,7 +337,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "evozi",
@@ -346,7 +346,7 @@
         "status": "not_found",
         "url": null,
         "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "mi9",
@@ -354,8 +354,8 @@
         "host": "mi9.com",
         "status": "error",
         "url": null,
-        "evidence": "RemoteDisconnected: Remote end closed connection without response",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "evidence": "URLError: <urlopen error [Errno -2] Name or service not known>",
+        "checked_at": "2026-12-13T22:07:36Z"
       },
       {
         "provider": "apkgk",
@@ -364,7 +364,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:05:58Z"
+        "checked_at": "2026-12-13T22:07:36Z"
       }
     ]
   }
