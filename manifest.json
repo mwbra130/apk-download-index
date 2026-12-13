@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T22:07:36Z",
-  "provider_count": 20,
+  "generated_at": "2026-12-13T22:24:49Z",
+  "provider_count": 21,
   "providers": [
     {
       "id": "apkmirror",
@@ -101,6 +101,11 @@
       "id": "apkgk",
       "name": "APKGk",
       "host": "apkgk.com"
+    },
+    {
+      "id": "izzyondroid",
+      "name": "IzzyOnDroid",
+      "host": "izzysoft.de"
     }
   ],
   "apps": [

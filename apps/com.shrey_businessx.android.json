@@ -1,35 +1,35 @@
 {
   "name": "BusinessX",
   "package": "com.shrey_businessx.android",
-  "updated_at": "2026-12-13T22:07:36Z",
+  "updated_at": "2026-12-13T22:24:49Z",
   "versions": {
     "6.5.2": [
       {
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "app page HTTP 429, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "unverified",
+        "url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true",
+        "evidence": "app title matched, but exact package identifier was not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "uptodown",
         "provider_name": "Uptodown",
         "host": "uptodown.com",
-        "status": "error",
-        "url": null,
-        "evidence": "HTTP 410, search endpoint gone",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://en.uptodown.com/android/search?query=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkpure",
         "provider_name": "APKPure",
         "host": "apkpure.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkpure.com/search?q=BusinessX",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkcombo",
@@ -37,17 +37,17 @@
         "host": "apkcombo.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkcube",
         "provider_name": "APKCube",
         "host": "apkcube.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkcube.com/search?q=BusinessX",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "aptoide",
@@ -55,26 +55,26 @@
         "host": "aptoide.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "fdroid",
         "provider_name": "F-Droid",
         "host": "f-droid.org",
-        "status": "not_found",
+        "status": "endpoint_error",
         "url": null,
-        "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "github",
         "provider_name": "GitHub Releases",
         "host": "github.com",
-        "status": "not_found",
+        "status": "not_listed",
         "url": null,
-        "evidence": "no repository matches package",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "no public repository matched the exact package identifier",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkfab",
@@ -82,98 +82,98 @@
         "host": "apkfab.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkdone",
         "provider_name": "APKDone",
         "host": "apkdone.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkdone.com/search/?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkfollow",
         "provider_name": "APKFollow",
         "host": "apkfollow.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkshub",
         "provider_name": "APKsHub",
         "host": "apkshub.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkshub.com/search?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkdl",
         "provider_name": "APKDl",
         "host": "apkdl.in",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno 101] Network is unreachable>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno 101] Network is unreachable",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apksupport",
         "provider_name": "APKSupport",
         "host": "apksupport.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkmonk",
         "provider_name": "APKMonk",
         "host": "apkmonk.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -5] No address associated with hostname",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkhere",
         "provider_name": "APKHere",
         "host": "apkhere.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://www.apkbe.com/search?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "androidapksfree",
         "provider_name": "AndroidAPKsFree",
         "host": "androidapksfree.com",
-        "status": "not_found",
+        "status": "endpoint_error",
         "url": null,
-        "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "evozi",
         "provider_name": "Evozi APK Downloader",
         "host": "evozi.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "mi9",
         "provider_name": "Mi9",
         "host": "mi9.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -2] Name or service not known>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -2] Name or service not known",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkgk",
@@ -181,8 +181,17 @@
         "host": "apkgk.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
+      },
+      {
+        "provider": "izzyondroid",
+        "provider_name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package is not in this repository",
+        "checked_at": "2026-12-13T22:24:49Z"
       }
     ],
     "6.5.5": [
@@ -190,28 +199,28 @@
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "app page HTTP 429, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "unverified",
+        "url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true",
+        "evidence": "app title matched, but exact package identifier was not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "uptodown",
         "provider_name": "Uptodown",
         "host": "uptodown.com",
-        "status": "error",
-        "url": null,
-        "evidence": "HTTP 410, search endpoint gone",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://en.uptodown.com/android/search?query=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkpure",
         "provider_name": "APKPure",
         "host": "apkpure.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkpure.com/search?q=BusinessX",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkcombo",
@@ -219,17 +228,17 @@
         "host": "apkcombo.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkcube",
         "provider_name": "APKCube",
         "host": "apkcube.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkcube.com/search?q=BusinessX",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "aptoide",
@@ -237,26 +246,26 @@
         "host": "aptoide.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "fdroid",
         "provider_name": "F-Droid",
         "host": "f-droid.org",
-        "status": "not_found",
+        "status": "endpoint_error",
         "url": null,
-        "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "github",
         "provider_name": "GitHub Releases",
         "host": "github.com",
-        "status": "not_found",
+        "status": "not_listed",
         "url": null,
-        "evidence": "no repository matches package",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "no public repository matched the exact package identifier",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkfab",
@@ -264,98 +273,98 @@
         "host": "apkfab.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkdone",
         "provider_name": "APKDone",
         "host": "apkdone.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkdone.com/search/?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkfollow",
         "provider_name": "APKFollow",
         "host": "apkfollow.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkshub",
         "provider_name": "APKsHub",
         "host": "apkshub.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apkshub.com/search?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkdl",
         "provider_name": "APKDl",
         "host": "apkdl.in",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno 101] Network is unreachable>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno 101] Network is unreachable",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apksupport",
         "provider_name": "APKSupport",
         "host": "apksupport.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkmonk",
         "provider_name": "APKMonk",
         "host": "apkmonk.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -5] No address associated with hostname",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkhere",
         "provider_name": "APKHere",
         "host": "apkhere.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://www.apkbe.com/search?q=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "androidapksfree",
         "provider_name": "AndroidAPKsFree",
         "host": "androidapksfree.com",
-        "status": "not_found",
+        "status": "endpoint_error",
         "url": null,
-        "evidence": "HTTP 404",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "evozi",
         "provider_name": "Evozi APK Downloader",
         "host": "evozi.com",
-        "status": "not_found",
-        "url": null,
-        "evidence": "no link with package name",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "status": "app_found",
+        "url": "https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "mi9",
         "provider_name": "Mi9",
         "host": "mi9.com",
-        "status": "error",
+        "status": "network_error",
         "url": null,
-        "evidence": "URLError: <urlopen error [Errno -2] Name or service not known>",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "URLError: [Errno -2] Name or service not known",
+        "checked_at": "2026-12-13T22:24:49Z"
       },
       {
         "provider": "apkgk",
@@ -363,8 +372,17 @@
         "host": "apkgk.com",
         "status": "blocked",
         "url": null,
-        "evidence": "HTTP 403, bot check page",
-        "checked_at": "2026-12-13T22:07:36Z"
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:24:49Z"
+      },
+      {
+        "provider": "izzyondroid",
+        "provider_name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package is not in this repository",
+        "checked_at": "2026-12-13T22:24:49Z"
       }
     ]
   }
