@@ -242,12 +242,50 @@ def check_provider(provider, app):
     if failure:
         return {v: (failure, None, reason) for v in app["versions"]}
 
+    # Some catalogs index by title; others index only by package identifier.
+    # If title search succeeds but has no candidate, retry once with the package.
+    if package_is_proven(body, package):
+        return {
+            v: (
+                "found" if version_in(body, v) else "app_found",
+                final_url,
+                "exact package and version verified on provider page" if version_in(body, v)
+                else "exact package verified; requested version not present",
+            )
+            for v in app["versions"]
+        }
+
     candidates = candidate_links(body, final_url, provider, app)
+    if not candidates:
+        package_url = provider["url"].format(
+            package=urllib.parse.quote(package, safe=""),
+            query=urllib.parse.quote(package, safe=""),
+        )
+        if package_url != start_url:
+            status_p, final_p, body_p, error_p = fetch(package_url)
+            time.sleep(DELAY)
+            failure_p, reason_p = classify_response(status_p, body_p, error_p)
+            if failure_p:
+                return {v: (failure_p, None, f"package-search fallback: {reason_p}") for v in app["versions"]}
+            final_url = final_p
+            body = body_p
+            if package_is_proven(body, package):
+                return {
+                    v: (
+                        "found" if version_in(body, v) else "app_found",
+                        final_url,
+                        "exact package and version verified on package search page" if version_in(body, v)
+                        else "exact package verified; requested version not present",
+                    )
+                    for v in app["versions"]
+                }
+            candidates = candidate_links(body, final_url, provider, app)
+
     if not candidates:
         # A successful page with no matching app link is not a transport error.
         if "<html" not in body.lower() and "<a" not in body.lower():
             return {v: ("parse_error", None, "response did not look like a parseable HTML search page") for v in app["versions"]}
-        return {v: ("not_listed", None, "search page loaded, but no app-title/package candidate was found") for v in app["versions"]}
+        return {v: ("not_listed", None, "title and package searches loaded, but no app candidate was found") for v in app["versions"]}
 
     target = candidates[0]
     suffix = provider.get("versions_suffix")
