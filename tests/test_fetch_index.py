@@ -174,7 +174,7 @@ class FetcherTests(unittest.TestCase):
         ]
         result = fetch_index.check_provider(provider, app)
         self.assertEqual(result["2.26.49.80"][0], "app_found")
-        self.assertIsNone(result["2.26.49.80"][1])
+        self.assertEqual(result["2.26.49.80"][1], "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/")
 
     def test_readme_status_section_rewrites_only_on_change(self):
         import os
