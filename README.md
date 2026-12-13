@@ -27,7 +27,7 @@ Statuses:
 - `network_error` — DNS, connection, or timeout failure.
 - `parse_error` — empty, invalid, or unexpected response content.
 
-A previously `found` link is retained when a later check has a transient failure (`blocked`, `network_error`, `endpoint_error`, or `parse_error`). The fetcher does not attempt to bypass provider access controls; blocked providers need an official API, permitted access, or manual verification.
+A previously `found` link is retained when a later check has a transient failure (`blocked`, `network_error`, `endpoint_error`, or `parse_error`). For APKMirror, the fetcher starts with the standard public WordPress search (`?s=`), then follows the app page's public RSS feed to obtain real release URLs; the advanced release-search route is only a fallback. It extracts every slug from returned links and never constructs slugs. If APKMirror still returns HTTP 403/Cloudflare challenge, the result remains `blocked`—there is no reliable or appropriate way to force GitHub-hosted runners through that restriction. The fetcher does not replay browser cookies, impersonate browser fingerprints, or use proxy rotation. A permitted API or manual verification is required when the site denies automated access.
 
 The workflow runs `py_compile` and regression tests before contacting providers. Tests cover app-slug matching, exact package/version verification, and status classification.
 
