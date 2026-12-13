@@ -200,8 +200,6 @@ class FetcherTests(unittest.TestCase):
             ["https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/"],
         )
 
-    @patch("fetch_index.time.sleep", return_value=None)
-    @patch("fetch_index.fetch")
     def test_apkmirror_uses_public_rss_search_before_html_search(self):
         provider = {
             "id": "apkmirror", "name": "APKMirror", "host": "apkmirror.com",
