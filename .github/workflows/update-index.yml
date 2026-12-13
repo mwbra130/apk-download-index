@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate fetcher
+        run: |
+          python -m py_compile fetch_index.py providers.py
+          python -m unittest discover -s tests -v
       - name: Fetch provider links
         run: python3 fetch_index.py
       - name: Commit index changes
