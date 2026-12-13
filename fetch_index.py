@@ -229,6 +229,38 @@ def check_fdroid_api(provider, app):
     }
 
 
+def exact_version_link(text, base_url, provider, version):
+    """Return a same-provider version detail URL, never a direct APK binary."""
+    matches = []
+    for raw, anchor in ANCHOR_RE.findall(text):
+        href = html.unescape(raw.strip())
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        absolute = urllib.parse.urljoin(base_url, href)
+        parts = urllib.parse.urlsplit(absolute)
+        host = (parts.hostname or "").lower()
+        if host != provider["host"] and not host.endswith("." + provider["host"]):
+            continue
+        label = html.unescape(TAG_RE.sub(" ", anchor))
+        if not (version_in(parts.path + " " + parts.query, version) or version_in(label, version)):
+            continue
+        path = parts.path.lower()
+        if path.endswith((".apk", ".xapk", ".apkm", ".zip")) or any(
+            token in path for token in ("/download", "/download-file", "/install")
+        ):
+            continue
+        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, ""))
+        score = 0
+        if version_in(parts.path, version):
+            score += 10
+        if version_in(label, version):
+            score += 5
+        if any(token in path for token in ("/version", "/versions", "/changelog")):
+            score += 2
+        matches.append((score, clean))
+    return max(matches, default=(0, None))[1]
+
+
 def check_provider(provider, app):
     kind = provider.get("kind")
     if kind == "fdroid_api":
@@ -248,19 +280,8 @@ def check_provider(provider, app):
     if failure:
         return {v: (failure, None, reason) for v in app["versions"]}
 
-    # Some catalogs index by title; others index only by package identifier.
-    # If title search succeeds but has no candidate, retry once with the package.
-    if package_is_proven(body, package):
-        return {
-            v: (
-                "found" if version_in(body, v) else "app_found",
-                final_url,
-                "exact package and version verified on provider page" if version_in(body, v)
-                else "exact package verified; requested version not present",
-            )
-            for v in app["versions"]
-        }
-
+    # A search-results page is never a verified app/version page, even if
+    # snippets happen to contain the package and version strings.
     candidates = candidate_links(body, final_url, provider, app)
     if not candidates:
         package_url = provider["url"].format(
@@ -273,55 +294,86 @@ def check_provider(provider, app):
             failure_p, reason_p = classify_response(status_p, body_p, error_p)
             if failure_p:
                 return {v: (failure_p, None, f"package-search fallback: {reason_p}") for v in app["versions"]}
-            final_url = final_p
-            body = body_p
-            if package_is_proven(body, package):
-                return {
-                    v: (
-                        "found" if version_in(body, v) else "app_found",
-                        final_url,
-                        "exact package and version verified on package search page" if version_in(body, v)
-                        else "exact package verified; requested version not present",
-                    )
-                    for v in app["versions"]
-                }
+            final_url, body = final_p, body_p
             candidates = candidate_links(body, final_url, provider, app)
 
     if not candidates:
-        # A successful page with no matching app link is not a transport error.
         if "<html" not in body.lower() and "<a" not in body.lower():
             return {v: ("parse_error", None, "response did not look like a parseable HTML search page") for v in app["versions"]}
-        return {v: ("not_listed", None, "title and package searches loaded, but no app candidate was found") for v in app["versions"]}
+        return {v: ("not_listed", None, "title and package searches loaded, but no app-detail link was found") for v in app["versions"]}
 
-    target = candidates[0]
-    suffix = provider.get("versions_suffix")
-    if suffix and not urllib.parse.urlsplit(target).path.rstrip("/").endswith(suffix):
-        parts = urllib.parse.urlsplit(target)
-        target = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/") + suffix, "", ""))
-
-    status2, final2, detail, error2 = fetch(target)
-    time.sleep(DELAY)
-    failure2, reason2 = classify_response(status2, detail, error2)
-    if failure2:
-        return {v: (failure2, None, f"candidate app page: {reason2}") for v in app["versions"]}
-
-    package_proven = package_is_proven(detail, package)
-    title_text = " ".join(normalize_words(app["name"]))
-    detail_words = " ".join(normalize_words(detail))
-    title_seen = bool(title_text) and title_text in detail_words
+    # Inspect several plausible app pages instead of trusting the first title
+    # match. Keep the request budget bounded: one search, optional fallback,
+    # and at most four detail pages.
     results = {}
-    for version in app["versions"]:
-        version_seen = version_in(detail, version)
-        if package_proven and version_seen:
-            results[version] = ("found", final2, "exact package identifier and exact version verified on provider page")
-        elif package_proven:
-            results[version] = ("app_found", final2, "exact package verified; requested version not present on fetched page")
-        elif title_seen:
-            results[version] = ("unverified", final2, "app title matched, but exact package identifier was not present")
-        else:
-            results[version] = ("unverified", final2, "candidate page found, but package identity could not be verified")
-    return results
+    best_app_page = None
+    best_unverified_page = None
+    suffix = provider.get("versions_suffix")
+    for candidate in candidates[:4]:
+        target = candidate
+        if suffix and not urllib.parse.urlsplit(target).path.rstrip("/").endswith(suffix):
+            parts = urllib.parse.urlsplit(target)
+            target = urllib.parse.urlunsplit(
+                (parts.scheme, parts.netloc, parts.path.rstrip("/") + suffix, "", "")
+            )
 
+        status2, final2, detail, error2 = fetch(target)
+        time.sleep(DELAY)
+        failure2, reason2 = classify_response(status2, detail, error2)
+        if failure2:
+            continue
+
+        package_proven = package_is_proven(detail, package)
+        title_words = " ".join(normalize_words(app["name"]))
+        detail_words = " ".join(normalize_words(detail))
+        title_seen = bool(title_words) and title_words in detail_words
+        if package_proven and best_app_page is None:
+            best_app_page = final2
+        if title_seen and best_unverified_page is None:
+            best_unverified_page = final2
+
+        for version in app["versions"]:
+            if version in results and results[version][0] == "found":
+                continue
+            version_seen = version_in(detail, version)
+            if package_proven and version_seen:
+                exact_url = exact_version_link(detail, final2, provider, version) or final2
+                results[version] = (
+                    "found", exact_url,
+                    "exact package and requested version verified on this app/version page",
+                )
+            elif package_proven and version not in results:
+                results[version] = (
+                    "app_found", final2,
+                    "exact package verified on app page; requested version not listed there",
+                )
+            elif title_seen and version_seen and version not in results:
+                results[version] = (
+                    "unverified", final2,
+                    "version text matched, but exact package identifier was not confirmed",
+                )
+
+        if all(v in results and results[v][0] == "found" for v in app["versions"]):
+            break
+
+    for version in app["versions"]:
+        if version not in results:
+            if best_app_page:
+                results[version] = (
+                    "app_found", best_app_page,
+                    "exact package verified, but requested version was not found on inspected pages",
+                )
+            elif best_unverified_page:
+                results[version] = (
+                    "unverified", best_unverified_page,
+                    "candidate app page found, but exact package identity could not be verified",
+                )
+            else:
+                results[version] = (
+                    "not_listed", None,
+                    "no candidate app page could be verified",
+                )
+    return results
 
 def load_json(path, default):
     if os.path.isfile(path):
