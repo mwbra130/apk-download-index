@@ -411,6 +411,13 @@ def main():
     checked_at = now()
     manifest_apps = []
     docs = []
+    seeded = {app["package"] + ".json" for app in seed["apps"]}
+    apps_dir = os.path.join(ROOT, "apps")
+    if os.path.isdir(apps_dir):
+        for name in os.listdir(apps_dir):
+            if name.endswith(".json") and name not in seeded:
+                os.remove(os.path.join(apps_dir, name))
+                print(f"removed stale shard apps/{name}")
     for app in seed["apps"]:
         package = app["package"]
         out_path = os.path.join(ROOT, "apps", package + ".json")

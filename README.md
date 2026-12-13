@@ -4,7 +4,7 @@ Free static index mapping Android package + version to original APK download pag
 
 Live index: https://mwbra130.github.io/apk-download-index/
 
-Example entry file: https://mwbra130.github.io/apk-download-index/apps/com.shrey_businessx.android.json
+Example entry file: https://mwbra130.github.io/apk-download-index/apps/com.instagram.android.json
 
 Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
 
@@ -37,8 +37,8 @@ The workflow runs `py_compile` and regression tests before contacting providers.
 
 ```json
 {
-  "name": "BusinessX",
-  "package": "com.shrey_businessx.android",
+  "name": "Instagram",
+  "package": "com.instagram.android",
   "updated_at": "2026-12-13T22:00:00Z",
   "versions": {
     "6.5.2": [
@@ -60,39 +60,10 @@ A phone or helper app fetches only the one small file for the package it needs, 
 
 ## Provider status
 
-Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. Blocked and error results move around between runs because the sites treat server IPs inconsistently. APKPure is known to list both versions (seen manually on its old-versions page), but its automated check is blocked, so it is recorded as `blocked`, not `found`. Nothing is marked found without evidence on the fetched page.
+Seed app: Instagram (`com.instagram.android`), versions 457.0.0.55.73 and 458.0.0.58.163, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-13T22:24:49Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
-
-### BusinessX (`com.shrey_businessx.android`)
-
-- 6.5.2: 0 found, 7 app_found, 1 unverified, 2 not_listed, 4 blocked, 2 endpoint_error, 5 network_error
-- 6.5.5: 0 found, 7 app_found, 1 unverified, 2 not_listed, 4 blocked, 2 endpoint_error, 5 network_error
-
-| Provider | Host | 6.5.2 | 6.5.5 |
-| --- | --- | --- | --- |
-| APKMirror | apkmirror.com | [unverified](https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true) | [unverified](https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true) |
-| Uptodown | uptodown.com | [app_found](https://en.uptodown.com/android/search?query=com.shrey_businessx.android) | [app_found](https://en.uptodown.com/android/search?query=com.shrey_businessx.android) |
-| APKPure | apkpure.com | [app_found](https://apkpure.com/search?q=BusinessX) | [app_found](https://apkpure.com/search?q=BusinessX) |
-| APKCombo | apkcombo.com | blocked | blocked |
-| APKCube | apkcube.com | [app_found](https://apkcube.com/search?q=BusinessX) | [app_found](https://apkcube.com/search?q=BusinessX) |
-| Aptoide | aptoide.com | blocked | blocked |
-| F-Droid | f-droid.org | endpoint_error | endpoint_error |
-| GitHub Releases | github.com | not_listed | not_listed |
-| APKFab | apkfab.com | blocked | blocked |
-| APKDone | apkdone.com | [app_found](https://apkdone.com/search/?q=com.shrey_businessx.android) | [app_found](https://apkdone.com/search/?q=com.shrey_businessx.android) |
-| APKFollow | apkfollow.com | network_error | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/search?q=com.shrey_businessx.android) | [app_found](https://apkshub.com/search?q=com.shrey_businessx.android) |
-| APKDl | apkdl.in | network_error | network_error |
-| APKSupport | apksupport.com | network_error | network_error |
-| APKMonk | apkmonk.com | network_error | network_error |
-| APKHere | apkhere.com | [app_found](https://www.apkbe.com/search?q=com.shrey_businessx.android) | [app_found](https://www.apkbe.com/search?q=com.shrey_businessx.android) |
-| AndroidAPKsFree | androidapksfree.com | endpoint_error | endpoint_error |
-| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) |
-| Mi9 | mi9.com | network_error | network_error |
-| APKGk | apkgk.com | blocked | blocked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+First Instagram check has not run yet.
 <!-- status:end -->
 
 IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. Uptodown's search endpoint returns HTTP 410, so it records `endpoint_error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
