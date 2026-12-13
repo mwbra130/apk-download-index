@@ -1,6 +1,6 @@
 # APK Download Index
 
-Free static index mapping Android package + version to original APK download page links across 21 provider sites. Links only, no APK files are hosted or downloaded.
+Free static index mapping Android package + version to original APK download page links across 20 provider sites. Links only, no APK files are hosted or downloaded.
 
 Live index: https://mwbra130.github.io/apk-download-index/
 
@@ -14,7 +14,7 @@ A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It run
 
 Fetching is polite and bounded: at most six requests per provider per app (title search, optional package-ID fallback, then up to four candidate app/version pages), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
-The fetcher searches using the app title (which is how many mirror sites index apps), then inspects a candidate app/version page. A search-results page is never marked `found`. The fetcher inspects up to four candidate app pages, and marks a result `found` only when that detail page confirms both the exact package identifier and exact requested version. When a provider exposes a separate same-site version page, the index links to it rather than the generic search page. A title or slug match alone is never enough.
+The fetcher first builds each provider's app-page URL from its formatted template in `providers.py` (placeholders `{package}`, `{version}`, `{slug}`, `{developer}`) and verifies that page. Search is only a fallback when the template URL fails or does not prove the package; APKMirror slug discovery stays search/RSS-based because its developer slug cannot be derived from the package name. A search-results page is never marked `found`. The fetcher inspects up to four candidate app pages, and marks a result `found` only when that detail page confirms both the exact package identifier and exact requested version. When a provider exposes a separate same-site version page, the index links to it rather than the generic search page. A title or slug match alone is never enough.
 
 Statuses:
 
@@ -41,7 +41,7 @@ The workflow runs `py_compile` and regression tests before contacting providers.
   "package": "com.instagram.android",
   "updated_at": "2026-12-13T22:00:00Z",
   "versions": {
-    "6.5.2": [
+    "458.0.0.58.163": [
       {
         "provider": "apkpure",
         "provider_name": "APKPure",
@@ -95,7 +95,32 @@ Statuses as of 2026-12-13T23:44:36Z. This section updates automatically when a r
 | IzzyOnDroid | izzysoft.de | not_listed | not_listed |
 <!-- status:end -->
 
-IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. Uptodown's search endpoint returns HTTP 410, so it records `endpoint_error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
+IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. APKDone was removed on 2026-12-13 because its catalog is modded APKs (its Instagram page is a "MOD APK" listing); this index only lists providers that serve the official/original APK. Appteka was skipped for the same reason. APK4Fun and APKHome were dropped earlier after their search patterns returned 404 and a broken redirect.
+
+Provider URL templates (search fallback patterns live in `providers.py` alongside these):
+
+| Provider | App page template | Version page template |
+| --- | --- | --- |
+| APKMirror | `https://www.apkmirror.com/apk/{developer}/{slug}/{slug}-{version}-release/` | |
+| Uptodown | `https://{slug}.en.uptodown.com/android` | `https://{slug}.en.uptodown.com/android/versions` |
+| APKPure | `https://apkpure.com/{slug}/{package}` | `https://apkpure.com/{slug}/{package}/download/{version}` |
+| APKCombo | `https://apkcombo.com/{slug}/{package}/` | `https://apkcombo.com/{slug}/{package}/old-versions` |
+| APKCube | `https://apkcube.com/{slug}/{package}` | |
+| Aptoide | `https://{slug}.en.aptoide.com/app` | `https://{slug}.en.aptoide.com/versions` |
+| F-Droid | `https://f-droid.org/en/packages/{package}/` | |
+| GitHub Releases | `https://api.github.com/search/repositories?q={package}` | |
+| APKFab | `https://apkfab.com/{slug}/{package}` | |
+| APKFollow | `https://www.apkfollow.com/app/{slug}/{package}/` | |
+| APKsHub | `https://apkshub.com/search?q={package}` | |
+| APKDl | `https://apkdl.in/app/details?id={package}` | |
+| APKSupport | `https://apksupport.com/{package}/` | |
+| APKMonk | `https://www.apkmonk.com/app/{package}/` | |
+| APKHere | `https://www.apkhere.com/search?q={package}` | |
+| AndroidAPKsFree | `https://androidapksfree.com/{slug}/{package}/` | |
+| Evozi APK Downloader | `https://apps.evozi.com/apk-downloader/?id={package}` | |
+| Mi9 | `https://www.mi9.com/package/{package}/` | |
+| APKGk | `https://apkgk.com/{package}` | |
+| IzzyOnDroid | `https://apt.izzysoft.de/fdroid/api/v1/packages/{package}` | |
 
 ## Limits
 

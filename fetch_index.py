@@ -584,17 +584,24 @@ def apkpure_app_slug(app_url, package):
 
 def check_apkpure(provider, app):
     """Resolve APKPure search -> verified app page -> exact version URL."""
-    search_url = provider["url"].format(
-        query=urllib.parse.quote(app["name"], safe=""),
-        package=urllib.parse.quote(app["package"], safe=""),
-    )
-    status, final_url, body, error = fetch(search_url)
-    time.sleep(DELAY)
-    failure, reason = classify_response(status, body, error)
-    if failure:
-        return {v: (failure, None, reason) for v in app["versions"]}
-
-    candidates = candidate_links(body, final_url, provider, app)
+    candidates = []
+    if provider.get("template"):
+        t_status, t_final, t_body, t_error = fetch(fill_template(provider["template"], app))
+        time.sleep(DELAY)
+        t_failure, _ = classify_response(t_status, t_body, t_error)
+        if not t_failure and package_is_proven(t_body, app["package"]) and apkpure_app_slug(t_final, app["package"]):
+            candidates = [t_final]
+    if not candidates:
+        search_url = provider["url"].format(
+            query=urllib.parse.quote(app["name"], safe=""),
+            package=urllib.parse.quote(app["package"], safe=""),
+        )
+        status, final_url, body, error = fetch(search_url)
+        time.sleep(DELAY)
+        failure, reason = classify_response(status, body, error)
+        if failure:
+            return {v: (failure, None, reason) for v in app["versions"]}
+        candidates = candidate_links(body, final_url, provider, app)
     if not candidates:
         return {
             v: ("not_listed", None, "APKPure search returned no app page containing the exact package path")
@@ -671,6 +678,61 @@ def check_apkpure(provider, app):
     return results
 
 
+def fill_template(template, app, version=None):
+    slug = "-".join(normalize_words(app["name"]))
+    return template.format(
+        package=urllib.parse.quote(app["package"], safe="."),
+        slug=urllib.parse.quote(slug, safe="-"),
+        version=urllib.parse.quote(version or "", safe="."),
+        query=urllib.parse.quote(app["name"], safe=""),
+        developer="",
+    )
+
+
+def check_template(provider, app):
+    template = provider.get("template")
+    if not template or "{developer}" in template or "/search" in template:
+        return None
+    url = fill_template(template, app)
+    status, final_url, body, error = fetch(url)
+    time.sleep(DELAY)
+    failure, reason = classify_response(status, body, error)
+    if failure:
+        if provider.get("not_listed_on_404") and status == 404:
+            return {v: ("not_listed", None, "package page template returned 404") for v in app["versions"]}
+        return None
+    if not package_is_proven(body, app["package"]):
+        return None
+    pages = [(final_url, body)]
+    versions_template = provider.get("versions_template")
+    if versions_template and "{version}" not in versions_template:
+        v_url = fill_template(versions_template, app)
+        v_status, v_final, v_body, v_error = fetch(v_url)
+        time.sleep(DELAY)
+        v_failure, _ = classify_response(v_status, v_body, v_error)
+        if not v_failure:
+            pages.append((v_final, v_body))
+    results = {}
+    for version in app["versions"]:
+        found_url = None
+        for page_url, page_body in pages:
+            if version_in(page_body, version):
+                found_url = exact_version_link(page_body, page_url, provider, version) or page_url
+                if page_url != final_url:
+                    break
+        if found_url:
+            results[version] = (
+                "found", found_url,
+                "template URL verified: exact package and version on provider page",
+            )
+        else:
+            results[version] = (
+                "app_found", final_url,
+                "template URL verified exact package; requested version not on page",
+            )
+    return results
+
+
 def check_provider(provider, app):
     kind = provider.get("kind")
     if kind == "apkmirror":
@@ -681,6 +743,10 @@ def check_provider(provider, app):
         return check_fdroid_api(provider, app)
     if kind == "github_api":
         return check_github(provider, app)
+
+    template_results = check_template(provider, app)
+    if template_results is not None:
+        return template_results
 
     package = app["package"]
     query = app["name"]
@@ -937,7 +1003,11 @@ def main():
         "generated_at": checked_at,
         "provider_count": len(PROVIDERS),
         "providers": [
-            {"id": p["id"], "name": p["name"], "host": p["host"]}
+            {
+                "id": p["id"], "name": p["name"], "host": p["host"],
+                "template": p.get("template"),
+                "versions_template": p.get("versions_template"),
+            }
             for p in PROVIDERS
         ],
         "apps": manifest_apps,

@@ -326,3 +326,53 @@ class FetcherTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TemplateTests(unittest.TestCase):
+    def test_registry_is_official_only_and_templated(self):
+        from providers import PROVIDERS
+        ids = [p["id"] for p in PROVIDERS]
+        self.assertNotIn("apkdone", ids)
+        for provider in PROVIDERS:
+            self.assertTrue(provider.get("template"), provider["id"])
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_template_page_verified_without_search(self, mock_fetch, _sleep):
+        provider = {
+            "id": "example", "name": "Example", "host": "example.test",
+            "template": "https://example.test/{slug}/{package}",
+            "versions_template": "https://example.test/{slug}/{package}/versions",
+            "url": "https://example.test/search?q={query}",
+            "versions_suffix": None,
+        }
+        app = {"name": "BusinessX", "package": "com.example.businessx", "versions": ["6.5.2"]}
+        mock_fetch.side_effect = [
+            (200, "https://example.test/businessx/com.example.businessx",
+             "<html>packageName=com.example.businessx</html>", None),
+            (200, "https://example.test/businessx/com.example.businessx/versions",
+             '<html><a href="/businessx/com.example.businessx/6.5.2/">6.5.2</a></html>', None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["6.5.2"][0], "found")
+        self.assertEqual(result["6.5.2"][1], "https://example.test/businessx/com.example.businessx/6.5.2/")
+        self.assertEqual(mock_fetch.call_count, 2)
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_template_failure_falls_back_to_search(self, mock_fetch, _sleep):
+        provider = {
+            "id": "example", "name": "Example", "host": "example.test",
+            "template": "https://example.test/{slug}/{package}",
+            "url": "https://example.test/search?q={query}",
+            "versions_suffix": None,
+        }
+        mock_fetch.side_effect = [
+            (404, "https://example.test/businessx/com.example.businessx", "no", None),
+            (200, "https://example.test/search?q=BusinessX",
+             '<html><a href="/app/businessx/">BusinessX</a></html>', None),
+            (200, "https://example.test/app/businessx/",
+             "<html>packageName=com.example.businessx Version 6.5.2</html>", None),
+        ]
+        result = fetch_index.check_provider(provider, APP)
+        self.assertEqual(result["6.5.2"][0], "found")
