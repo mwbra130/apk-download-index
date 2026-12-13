@@ -12,7 +12,7 @@ Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
 
 A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, commits any changes, and deploys the JSON to GitHub Pages.
 
-Fetching is polite and bounded: at most two requests per provider per app (search page, then the best app page if needed), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
+Fetching is polite and bounded: at most three requests per provider per app (title search, package-ID fallback if needed, then the best app/version page), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
 The fetcher searches using the app title (which is how many mirror sites index apps), then inspects a candidate app/version page. A result is only `found` when the exact package identifier and exact requested version are both present in the fetched page or provider API. A title or slug match alone is never enough.
 
