@@ -566,10 +566,117 @@ def check_apkmirror(provider, app):
     return output
 
 
+def apkpure_app_slug(app_url, package):
+    """Extract APKPure's real slug from /{slug}/{package}/ app URLs."""
+    parts = urllib.parse.urlsplit(app_url)
+    host = (parts.hostname or "").lower()
+    if host != "apkpure.com" and not host.endswith(".apkpure.com"):
+        return None
+    segments = [urllib.parse.unquote(x) for x in parts.path.strip("/").split("/")]
+    package_lower = package.lower()
+    for index, segment in enumerate(segments):
+        if segment.lower() == package_lower and index > 0:
+            slug = segments[index - 1]
+            if re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug, re.IGNORECASE):
+                return slug.lower()
+    return None
+
+
+def check_apkpure(provider, app):
+    """Resolve APKPure search -> verified app page -> exact version URL."""
+    search_url = provider["url"].format(
+        query=urllib.parse.quote(app["name"], safe=""),
+        package=urllib.parse.quote(app["package"], safe=""),
+    )
+    status, final_url, body, error = fetch(search_url)
+    time.sleep(DELAY)
+    failure, reason = classify_response(status, body, error)
+    if failure:
+        return {v: (failure, None, reason) for v in app["versions"]}
+
+    candidates = candidate_links(body, final_url, provider, app)
+    if not candidates:
+        return {
+            v: ("not_listed", None, "APKPure search returned no app page containing the exact package path")
+            for v in app["versions"]
+        }
+
+    results = {}
+    for candidate in candidates[:4]:
+        slug = apkpure_app_slug(candidate, app["package"])
+        if not slug:
+            continue
+        app_status, app_final, app_body, app_error = fetch(candidate)
+        time.sleep(DELAY)
+        app_failure, app_reason = classify_response(app_status, app_body, app_error)
+        if app_failure:
+            continue
+        if not package_is_proven(app_body, app["package"]):
+            continue
+
+        # APKPure's documented direct-version route. The slug comes only from
+        # the actual candidate app URL, never from a guessed app name.
+        for version in app["versions"]:
+            if version in results and results[version][0] == "found":
+                continue
+            exact_url = (
+                "https://apkpure.com/"
+                + urllib.parse.quote(slug, safe="-")
+                + "/"
+                + urllib.parse.quote(app["package"], safe=".")
+                + "/download/"
+                + urllib.parse.quote(version, safe=".")
+            )
+            version_status, version_final, version_body, version_error = fetch(exact_url)
+            time.sleep(DELAY)
+            version_failure, version_reason = classify_response(
+                version_status, version_body, version_error
+            )
+            if version_failure:
+                if version_failure == "blocked":
+                    results[version] = ("blocked", None, version_reason)
+                elif version_failure == "network_error":
+                    results[version] = ("network_error", None, version_reason)
+                continue
+
+            final_parts = urllib.parse.urlsplit(version_final)
+            final_segments = [urllib.parse.unquote(x) for x in final_parts.path.strip("/").split("/")]
+            expected_version = version in final_segments or version_in(final_parts.path, version)
+            same_app = (
+                app["package"].lower() in [x.lower() for x in final_segments]
+                and slug.lower() in [x.lower() for x in final_segments]
+            )
+            package_ok = package_is_proven(version_body, app["package"]) or same_app
+            version_ok = version_in(version_body, version) or expected_version
+            if package_ok and version_ok and final_parts.hostname and (
+                final_parts.hostname.lower() == "apkpure.com"
+                or final_parts.hostname.lower().endswith(".apkpure.com")
+            ):
+                results[version] = (
+                    "found", version_final,
+                    "exact APKPure /{slug}/{package}/download/{version} page verified",
+                )
+            elif version not in results:
+                results[version] = (
+                    "app_found", app_final,
+                    "APKPure app and package verified, but exact version page did not verify",
+                )
+
+    for version in app["versions"]:
+        if version not in results:
+            results[version] = (
+                "not_listed", None,
+                "no APKPure app page with a verifiable package and slug was found",
+            )
+    return results
+
+
 def check_provider(provider, app):
     kind = provider.get("kind")
     if kind == "apkmirror":
         return check_apkmirror(provider, app)
+    if kind == "apkpure":
+        return check_apkpure(provider, app)
     if kind == "fdroid_api":
         return check_fdroid_api(provider, app)
     if kind == "github_api":
