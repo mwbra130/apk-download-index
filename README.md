@@ -1,2 +1,92 @@
-# apk-download-index
-Free static index of original APK download page links by package and version, updated daily
+# APK Download Index
+
+Free static index mapping Android package + version to original APK download page links across 20 provider sites. Links only, no APK files are hosted or downloaded.
+
+Live index: https://mwbra130.github.io/apk-download-index/
+
+Example entry file: https://mwbra130.github.io/apk-download-index/apps/com.shrey_businessx.android.json
+
+Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
+
+## How it updates
+
+A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, commits any changes, and deploys the JSON to GitHub Pages.
+
+Fetching is polite and bounded: at most two requests per provider per app (search page, then the best app page if needed), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
+
+Each provider result is one of:
+
+- `found` — the fetched page or link URL contains evidence of the exact package and exact version. The entry URL is the download page link.
+- `not_found` — the provider answered, but no link with the package name, or the app is listed without this version.
+- `blocked` — bot check, login wall, or HTTP 403/412/429. Many mirror sites block datacenter IPs, so this is common from GitHub Actions and other servers even when the file exists.
+- `error` — network failure, timeout, dead endpoint, or HTTP 5xx.
+
+A previously `found` link is kept when a later check comes back `blocked` or `error`, so a bot wall never erases good data.
+
+## Index format
+
+`apps/<package>.json`:
+
+```json
+{
+  "name": "BusinessX",
+  "package": "com.shrey_businessx.android",
+  "updated_at": "2026-12-13T22:00:00Z",
+  "versions": {
+    "6.5.2": [
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+A phone or helper app fetches only the one small file for the package it needs, picks entries with `status: "found"`, and opens that provider page. `manifest.json` lists every app, its versions, its file path, and the provider registry.
+
+## Providers and first BusinessX check
+
+Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. First local check on 2026-12-13 from a datacenter IP found 0 direct links: 4 blocked, 8 not found, 8 error per version. Blocked and error results move around between runs because the sites treat server IPs inconsistently. APKPure is known to list both versions (seen manually on its old-versions page), but its automated check is blocked, so it is recorded as `blocked`, not `found`. Nothing is marked found without evidence on the fetched page.
+
+| Provider | Host | 6.5.2 | 6.5.5 |
+| --- | --- | --- | --- |
+| APKMirror | apkmirror.com | error | error |
+| Uptodown | uptodown.com | error | error |
+| APKPure | apkpure.com | blocked | blocked |
+| APKCombo | apkcombo.com | blocked | blocked |
+| APKCube | apkcube.com | error | error |
+| Aptoide | aptoide.com | not_found | not_found |
+| F-Droid | f-droid.org | not_found | not_found |
+| GitHub Releases | github.com | not_found | not_found |
+| APKFab | apkfab.com | blocked | blocked |
+| APKDone | apkdone.com | not_found | not_found |
+| APKFollow | apkfollow.com | error | error |
+| APKsHub | apkshub.com | not_found | not_found |
+| APKDl | apkdl.in | error | error |
+| APKSupport | apksupport.com | error | error |
+| APKMonk | apkmonk.com | error | error |
+| APKHere | apkhere.com | not_found | not_found |
+| AndroidAPKsFree | androidapksfree.com | not_found | not_found |
+| Evozi APK Downloader | evozi.com | not_found | not_found |
+| Mi9 | mi9.com | error | error |
+| APKGk | apkgk.com | blocked | blocked |
+
+Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
+
+## Limits
+
+GitHub Pages free tier: 1 GB published site, soft 100 GB/month bandwidth. One small JSON file per app keeps each lookup around 1-2 KB. GitHub Actions on public repos is free on standard runners, so the daily job costs nothing. Scheduled workflows pause after 60 days with no repo activity; the daily index commits keep it alive.
+
+## Who can use this
+
+Official Morphe Manager does not read this index. It resolves downloads through Morphe's own server and falls back to a Google search. This index is for a Manager fork, a download helper app, or any tool that wants a free backup resolver: fetch `apps/<package>.json`, use the `found` links, and fall back to searching the provider sites directly from the phone when the index has no found link, since phones are blocked far less often than servers.
+
+## Adding apps
+
+Add an entry to `apps.json` with name, package, and versions, then run the workflow manually or wait for the daily run. Manual link corrections are welcome by pull request; a manually verified `found` entry survives later blocked checks.

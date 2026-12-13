@@ -1,0 +1,371 @@
+{
+  "name": "BusinessX",
+  "package": "com.shrey_businessx.android",
+  "updated_at": "2026-12-13T22:05:58Z",
+  "versions": {
+    "6.5.2": [
+      {
+        "provider": "apkmirror",
+        "provider_name": "APKMirror",
+        "host": "apkmirror.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "uptodown",
+        "provider_name": "Uptodown",
+        "host": "uptodown.com",
+        "status": "error",
+        "url": null,
+        "evidence": "HTTP 410, search endpoint gone",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkcombo",
+        "provider_name": "APKCombo",
+        "host": "apkcombo.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkcube",
+        "provider_name": "APKCube",
+        "host": "apkcube.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "aptoide",
+        "provider_name": "Aptoide",
+        "host": "aptoide.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "fdroid",
+        "provider_name": "F-Droid",
+        "host": "f-droid.org",
+        "status": "not_found",
+        "url": null,
+        "evidence": "HTTP 404",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "github",
+        "provider_name": "GitHub Releases",
+        "host": "github.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no repository matches package",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkfab",
+        "provider_name": "APKFab",
+        "host": "apkfab.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkdone",
+        "provider_name": "APKDone",
+        "host": "apkdone.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkfollow",
+        "provider_name": "APKFollow",
+        "host": "apkfollow.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkshub",
+        "provider_name": "APKsHub",
+        "host": "apkshub.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkdl",
+        "provider_name": "APKDl",
+        "host": "apkdl.in",
+        "status": "error",
+        "url": null,
+        "evidence": "TimeoutError: The read operation timed out",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apksupport",
+        "provider_name": "APKSupport",
+        "host": "apksupport.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkmonk",
+        "provider_name": "APKMonk",
+        "host": "apkmonk.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkhere",
+        "provider_name": "APKHere",
+        "host": "apkhere.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "androidapksfree",
+        "provider_name": "AndroidAPKsFree",
+        "host": "androidapksfree.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "HTTP 404",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "evozi",
+        "provider_name": "Evozi APK Downloader",
+        "host": "evozi.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "mi9",
+        "provider_name": "Mi9",
+        "host": "mi9.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkgk",
+        "provider_name": "APKGk",
+        "host": "apkgk.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      }
+    ],
+    "6.5.5": [
+      {
+        "provider": "apkmirror",
+        "provider_name": "APKMirror",
+        "host": "apkmirror.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "uptodown",
+        "provider_name": "Uptodown",
+        "host": "uptodown.com",
+        "status": "error",
+        "url": null,
+        "evidence": "HTTP 410, search endpoint gone",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkcombo",
+        "provider_name": "APKCombo",
+        "host": "apkcombo.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkcube",
+        "provider_name": "APKCube",
+        "host": "apkcube.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "aptoide",
+        "provider_name": "Aptoide",
+        "host": "aptoide.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "fdroid",
+        "provider_name": "F-Droid",
+        "host": "f-droid.org",
+        "status": "not_found",
+        "url": null,
+        "evidence": "HTTP 404",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "github",
+        "provider_name": "GitHub Releases",
+        "host": "github.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no repository matches package",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkfab",
+        "provider_name": "APKFab",
+        "host": "apkfab.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkdone",
+        "provider_name": "APKDone",
+        "host": "apkdone.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkfollow",
+        "provider_name": "APKFollow",
+        "host": "apkfollow.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkshub",
+        "provider_name": "APKsHub",
+        "host": "apkshub.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkdl",
+        "provider_name": "APKDl",
+        "host": "apkdl.in",
+        "status": "error",
+        "url": null,
+        "evidence": "TimeoutError: The read operation timed out",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apksupport",
+        "provider_name": "APKSupport",
+        "host": "apksupport.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkmonk",
+        "provider_name": "APKMonk",
+        "host": "apkmonk.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkhere",
+        "provider_name": "APKHere",
+        "host": "apkhere.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "androidapksfree",
+        "provider_name": "AndroidAPKsFree",
+        "host": "androidapksfree.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "HTTP 404",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "evozi",
+        "provider_name": "Evozi APK Downloader",
+        "host": "evozi.com",
+        "status": "not_found",
+        "url": null,
+        "evidence": "no link with package name",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "mi9",
+        "provider_name": "Mi9",
+        "host": "mi9.com",
+        "status": "error",
+        "url": null,
+        "evidence": "RemoteDisconnected: Remote end closed connection without response",
+        "checked_at": "2026-12-13T22:05:58Z"
+      },
+      {
+        "provider": "apkgk",
+        "provider_name": "APKGk",
+        "host": "apkgk.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403, bot check page",
+        "checked_at": "2026-12-13T22:05:58Z"
+      }
+    ]
+  }
+}

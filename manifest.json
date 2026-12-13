@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-13T22:05:58Z",
+  "provider_count": 20,
+  "providers": [
+    {
+      "id": "apkmirror",
+      "name": "APKMirror",
+      "host": "apkmirror.com"
+    },
+    {
+      "id": "uptodown",
+      "name": "Uptodown",
+      "host": "uptodown.com"
+    },
+    {
+      "id": "apkpure",
+      "name": "APKPure",
+      "host": "apkpure.com"
+    },
+    {
+      "id": "apkcombo",
+      "name": "APKCombo",
+      "host": "apkcombo.com"
+    },
+    {
+      "id": "apkcube",
+      "name": "APKCube",
+      "host": "apkcube.com"
+    },
+    {
+      "id": "aptoide",
+      "name": "Aptoide",
+      "host": "aptoide.com"
+    },
+    {
+      "id": "fdroid",
+      "name": "F-Droid",
+      "host": "f-droid.org"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Releases",
+      "host": "github.com"
+    },
+    {
+      "id": "apkfab",
+      "name": "APKFab",
+      "host": "apkfab.com"
+    },
+    {
+      "id": "apkdone",
+      "name": "APKDone",
+      "host": "apkdone.com"
+    },
+    {
+      "id": "apkfollow",
+      "name": "APKFollow",
+      "host": "apkfollow.com"
+    },
+    {
+      "id": "apkshub",
+      "name": "APKsHub",
+      "host": "apkshub.com"
+    },
+    {
+      "id": "apkdl",
+      "name": "APKDl",
+      "host": "apkdl.in"
+    },
+    {
+      "id": "apksupport",
+      "name": "APKSupport",
+      "host": "apksupport.com"
+    },
+    {
+      "id": "apkmonk",
+      "name": "APKMonk",
+      "host": "apkmonk.com"
+    },
+    {
+      "id": "apkhere",
+      "name": "APKHere",
+      "host": "apkhere.com"
+    },
+    {
+      "id": "androidapksfree",
+      "name": "AndroidAPKsFree",
+      "host": "androidapksfree.com"
+    },
+    {
+      "id": "evozi",
+      "name": "Evozi APK Downloader",
+      "host": "evozi.com"
+    },
+    {
+      "id": "mi9",
+      "name": "Mi9",
+      "host": "mi9.com"
+    },
+    {
+      "id": "apkgk",
+      "name": "APKGk",
+      "host": "apkgk.com"
+    }
+  ],
+  "apps": [
+    {
+      "name": "BusinessX",
+      "package": "com.shrey_businessx.android",
+      "versions": [
+        "6.5.2",
+        "6.5.5"
+      ],
+      "file": "apps/com.shrey_businessx.android.json",
+      "found_links": 0
+    }
+  ]
+}
