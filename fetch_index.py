@@ -647,7 +647,7 @@ def check_apkpure(provider, app):
                 and slug.lower() in [x.lower() for x in final_segments]
             )
             package_ok = package_is_proven(version_body, app["package"]) or same_app
-            version_ok = version_in(version_body, version) or expected_version
+            version_ok = version_in(version_body, version)
             if package_ok and version_ok and final_parts.hostname and (
                 final_parts.hostname.lower() == "apkpure.com"
                 or final_parts.hostname.lower().endswith(".apkpure.com")
