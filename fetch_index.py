@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Build a package/version APK link index without downloading APK binaries."""
 import gzip
 import html
 import json
@@ -14,68 +15,77 @@ from datetime import datetime, timezone
 from providers import PROVIDERS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-USER_AGENT = "apk-download-index/1.0 (+https://github.com/mwbra130/apk-download-index)"
-TIMEOUT = 15
+USER_AGENT = "apk-download-index/1.1 (+https://github.com/mwbra130/apk-download-index)"
+TIMEOUT = 20
 DELAY = 1.0
 BLOCK_MARKERS = (
-    "just a moment",
-    "attention required",
-    "checking your browser",
-    "verify you are human",
-    "cf-challenge",
-    "challenges.cloudflare.com",
+    "just a moment", "attention required", "checking your browser",
+    "verify you are human", "cf-challenge", "challenges.cloudflare.com",
     "turnstile",
 )
 ANCHOR_RE = re.compile(
-    r"""<a[^>]+href\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a>""",
+    r"""<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a>""",
     re.IGNORECASE | re.DOTALL,
 )
 TAG_RE = re.compile(r"<[^>]+>")
-SKIP_PATHS = ("/login", "/signup", "/search", "/orgs", "/topics", "/features", "/pricing")
+SKIP_PATHS = (
+    "/login", "/signup", "/search", "/orgs", "/topics", "/features",
+    "/pricing", "/category", "/tag", "/page/",
+)
+TRANSIENT_STATUSES = {
+    "blocked", "network_error", "endpoint_error", "parse_error",
+}
 
 
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def fetch(url, accept="text/html,application/xhtml+xml"):
+def fetch(url, accept="text/html,application/xhtml+xml,application/json"):
     req = urllib.request.Request(url)
     req.add_header("User-Agent", USER_AGENT)
     req.add_header("Accept", accept)
     req.add_header("Accept-Encoding", "gzip")
+    req.add_header("Accept-Language", "en-US,en;q=0.8")
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-            try:
-                raw = resp.read(2_000_000)
-            except Exception as exc:
-                raw = getattr(exc, "partial", b"") or b""
+            raw = resp.read(2_000_000)
             if resp.headers.get("Content-Encoding") == "gzip":
-                try:
-                    raw = gzip.decompress(raw)
-                except Exception:
-                    pass
+                raw = gzip.decompress(raw)
             charset = resp.headers.get_content_charset() or "utf-8"
             return resp.status, resp.geturl(), raw.decode(charset, errors="replace"), None
     except urllib.error.HTTPError as exc:
         try:
             raw = exc.read(500_000)
-        except Exception as read_exc:
-            raw = getattr(read_exc, "partial", b"") or b""
-        if exc.headers.get("Content-Encoding") == "gzip":
-            try:
+            if exc.headers.get("Content-Encoding") == "gzip":
                 raw = gzip.decompress(raw)
-            except Exception:
-                pass
+        except Exception:
+            raw = b""
         return exc.code, exc.geturl(), raw.decode("utf-8", errors="replace"), None
+    except (TimeoutError, urllib.error.URLError, OSError) as exc:
+        reason = getattr(exc, "reason", exc)
+        return None, url, "", f"{type(exc).__name__}: {reason}"
     except Exception as exc:
         return None, url, "", f"{type(exc).__name__}: {exc}"
 
 
-def is_blocked(status, text):
-    if status in (403, 412, 429):
-        return True
-    lowered = text.lower()
-    return any(marker in lowered for marker in BLOCK_MARKERS)
+def classify_response(status, body, error):
+    if error:
+        return "network_error", error
+    if status in (401, 403, 412, 429):
+        return "blocked", f"HTTP {status}: automated request denied or rate limited"
+    if status in (404, 410):
+        return "endpoint_error", f"HTTP {status}: configured endpoint is missing or retired"
+    if status is None or status >= 500:
+        return "endpoint_error", f"HTTP {status}: provider server failure"
+    if status != 200:
+        return "endpoint_error", f"unexpected HTTP {status}"
+    lowered = body.lower()
+    if any(marker in lowered for marker in BLOCK_MARKERS):
+        return "blocked", "provider returned an automated-access challenge"
+    if not body.strip():
+        return "parse_error", "provider returned an empty response"
+    return None, None
 
 
 def version_in(text, version):
@@ -87,9 +97,16 @@ def version_in(text, version):
     return bool(re.search(pattern, text))
 
 
-def candidate_links(text, base_url, provider, package, versions):
-    found = []
-    seen = set()
+def normalize_words(value):
+    return re.findall(r"[a-z0-9]+", (value or "").lower())
+
+
+def candidate_links(text, base_url, provider, app):
+    """Find app-detail candidates by package, app title, and slug—not package URL alone."""
+    package = app["package"].lower()
+    title_words = set(normalize_words(app["name"]))
+    title_slug = "-".join(normalize_words(app["name"]))
+    found = {}
     hint = provider.get("hint")
     for raw, anchor in ANCHOR_RE.findall(text):
         href = html.unescape(raw.strip())
@@ -98,243 +115,173 @@ def candidate_links(text, base_url, provider, package, versions):
         absolute = urllib.parse.urljoin(base_url, href)
         parts = urllib.parse.urlsplit(absolute)
         host = (parts.hostname or "").lower()
-        if not (host == provider["host"] or host.endswith("." + provider["host"])):
+        if host != provider["host"] and not host.endswith("." + provider["host"]):
             continue
-        if any(parts.path.startswith(skip) for skip in SKIP_PATHS):
+        path = parts.path.lower()
+        if any(path.startswith(skip) for skip in SKIP_PATHS):
             continue
         anchor_text = html.unescape(TAG_RE.sub(" ", anchor))
-        in_path = package.lower() in parts.path.lower()
-        in_anchor = package.lower() in anchor_text.lower()
-        hint_hit = bool(hint and re.search(hint, parts.path))
-        if hint_hit and provider["id"] in ("uptodown", "aptoide"):
-            hint_hit = not host.startswith(("www.", "en."))
-        if not (in_path or in_anchor or hint_hit):
+        haystack = (path + " " + anchor_text).lower()
+        words = set(normalize_words(haystack))
+        package_hit = package in haystack
+        title_hit = bool(title_words) and title_words.issubset(words)
+        partial_title_hit = bool(title_words & words)
+        hint_hit = bool(hint and re.search(hint, path))
+        if not (package_hit or title_hit or partial_title_hit or hint_hit):
             continue
-        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
-        if clean in seen:
-            continue
-        seen.add(clean)
+        clean = urllib.parse.urlunsplit(
+            (parts.scheme, parts.netloc, parts.path, parts.query, "")
+        )
         score = 0
-        if in_path:
-            score += 3
-        if in_anchor:
-            score += 2
+        if package_hit:
+            score += 100
+        if title_hit:
+            score += 40
+        elif partial_title_hit:
+            score += 12
+        if title_slug and title_slug in path:
+            score += 25
         if hint_hit:
-            score += 1
-        for version in versions:
-            if version_in(absolute, version) or version_in(anchor_text, version):
-                score += 3
-        if "version" in parts.path:
-            score += 1
-        score -= parts.path.count("/") * 0.1
-        found.append((score, clean))
-    found.sort(key=lambda item: item[0], reverse=True)
-    return [url for _, url in found]
+            score += 5
+        if any(version_in(haystack, v) for v in app["versions"]):
+            score += 20
+        score -= path.count("/") * 0.1
+        found[clean] = max(score, found.get(clean, -1))
+    return [url for url, _ in sorted(found.items(), key=lambda item: item[1], reverse=True)]
+
+
+def package_is_proven(text, package):
+    """Require package-level evidence, not just a similar app title."""
+    lower = html.unescape(text).lower()
+    if package.lower() in lower:
+        return True
+    escaped = re.escape(package)
+    patterns = (
+        rf'["\'](?:package_name|packagename|package|app_id|appid)["\']\s*:\s*["\']{escaped}["\']',
+        rf'[?&]id={escaped}(?:[&#"\'])',
+        rf'play\.google\.com/store/apps/details\?id={escaped}',
+    )
+    return any(re.search(pattern, lower) for pattern in patterns)
 
 
 def check_github(provider, app):
     package = app["package"]
-    versions = app["versions"]
     url = provider["url"].format(package=urllib.parse.quote(package, safe=""))
-    status, final_url, text, error = fetch(url, accept="application/vnd.github+json")
+    status, final_url, body, error = fetch(url, accept="application/vnd.github+json")
     time.sleep(DELAY)
-    results = {}
-    if error:
-        for version in versions:
-            results[version] = ("error", None, error)
-        return results
-    if status in (403, 429):
-        for version in versions:
-            results[version] = ("blocked", None, f"GitHub API HTTP {status}")
-        return results
-    if status != 200:
-        for version in versions:
-            results[version] = ("error", None, f"GitHub API HTTP {status}")
-        return results
+    failure, reason = classify_response(status, body, error)
+    if failure:
+        return {v: (failure, None, reason) for v in app["versions"]}
     try:
-        items = json.loads(text).get("items", [])
-    except Exception:
-        items = []
+        items = json.loads(body).get("items", [])
+    except (ValueError, AttributeError):
+        return {v: ("parse_error", None, "GitHub API response was not valid search JSON") for v in app["versions"]}
     match = None
     for item in items:
-        haystack = " ".join(
-            str(item.get(field) or "")
-            for field in ("full_name", "description", "homepage")
-        ).lower()
+        haystack = " ".join(str(item.get(k) or "") for k in ("full_name", "description", "homepage")).lower()
         if package.lower() in haystack:
             match = item
             break
-    for version in versions:
-        if match and version_in(str(match.get("description") or ""), version):
-            results[version] = (
-                "found",
-                match.get("html_url"),
-                "package and version in repository description",
-            )
-        elif match:
-            results[version] = (
-                "not_found",
-                match.get("html_url"),
-                "repository matches package, version not seen",
-            )
-        else:
-            results[version] = ("not_found", None, "no repository matches package")
-    return results
+    if not match:
+        return {v: ("not_listed", None, "no public repository matched the exact package identifier") for v in app["versions"]}
+    description = str(match.get("description") or "")
+    return {
+        v: (
+            "found" if version_in(description, v) else "app_found",
+            match.get("html_url"),
+            "package and version in repository description" if version_in(description, v)
+            else "package-matching repository found; requested version not verified",
+        )
+        for v in app["versions"]
+    }
 
 
 def check_fdroid_api(provider, app):
-    """Check a package's published version list through an F-Droid-compatible JSON API."""
     package = app["package"]
     url = provider["url"].format(package=urllib.parse.quote(package, safe=""))
-    status, final_url, body, error = fetch(
-        url, accept="application/json,application/vnd.github+json"
-    )
+    status, final_url, body, error = fetch(url, accept="application/json")
     time.sleep(DELAY)
-    results = {}
-    if error:
-        return {v: ("error", None, error) for v in app["versions"]}
-    if status in (403, 412, 429):
-        return {v: ("blocked", None, f"HTTP {status}") for v in app["versions"]}
-    if status == 404:
-        return {v: ("not_found", None, "package is not in this repository") for v in app["versions"]}
-    if status != 200:
-        return {v: ("error", None, f"HTTP {status}") for v in app["versions"]}
+    failure, reason = classify_response(status, body, error)
+    if failure:
+        if status == 404:
+            return {v: ("not_listed", None, "package is not in this repository") for v in app["versions"]}
+        return {v: (failure, None, reason) for v in app["versions"]}
     try:
         data = json.loads(body)
-    except Exception:
-        return {v: ("error", None, "invalid JSON response") for v in app["versions"]}
-    available = {
-        str(item.get("versionName") or "").strip()
-        for item in data.get("packages", [])
-    }
+        available = {str(item.get("versionName") or "").strip() for item in data.get("packages", [])}
+    except (ValueError, AttributeError, TypeError):
+        return {v: ("parse_error", None, "repository returned an unexpected JSON structure") for v in app["versions"]}
     app_page = f"https://apt.izzysoft.de/packages/{urllib.parse.quote(package, safe='')}/"
-    for version in app["versions"]:
-        if version in available:
-            results[version] = ("found", app_page, "exact versionName in repository API")
-        else:
-            results[version] = ("not_found", app_page, "package listed, exact version not present")
-    return results
+    return {
+        v: (
+            "found" if v in available else "app_found",
+            app_page,
+            "exact versionName in repository API" if v in available
+            else "package is listed, requested version is not",
+        )
+        for v in app["versions"]
+    }
 
 
 def check_provider(provider, app):
-    if provider.get("kind") == "fdroid_api":
+    kind = provider.get("kind")
+    if kind == "fdroid_api":
         return check_fdroid_api(provider, app)
-    if provider.get("kind") == "github_api":
+    if kind == "github_api":
         return check_github(provider, app)
+
     package = app["package"]
-    versions = app["versions"]
-    start_url = provider["url"].format(package=urllib.parse.quote(package, safe=""))
-    results = {}
-    status, final_url, text, error = fetch(start_url)
+    query = app["name"]
+    start_url = provider["url"].format(
+        package=urllib.parse.quote(package, safe=""),
+        query=urllib.parse.quote(query, safe=""),
+    )
+    status, final_url, body, error = fetch(start_url)
     time.sleep(DELAY)
-    if error:
-        for version in versions:
-            results[version] = ("error", None, error)
-        return results
-    if status == 404:
-        for version in versions:
-            results[version] = ("not_found", None, "HTTP 404")
-        return results
-    if status == 410:
-        for version in versions:
-            results[version] = ("error", None, "HTTP 410, search endpoint gone")
-        return results
-    if is_blocked(status, text):
-        for version in versions:
-            results[version] = ("blocked", None, f"HTTP {status}, bot check page")
-        return results
-    if "/login" in urllib.parse.urlsplit(final_url).path and "/login" not in start_url:
-        for version in versions:
-            results[version] = ("blocked", None, "login wall")
-        return results
-    if status is None or status >= 500:
-        for version in versions:
-            results[version] = ("error", None, f"HTTP {status}")
-        return results
+    failure, reason = classify_response(status, body, error)
+    if failure:
+        return {v: (failure, None, reason) for v in app["versions"]}
 
-    candidates = candidate_links(text, final_url, provider, package, versions)
-    final_path = urllib.parse.urlsplit(final_url).path.lower()
-    package_seen = bool(candidates) or package.lower() in final_path
-    pages = [(final_url, text, package.lower() in final_path)]
-    best = candidates[0] if candidates else None
+    candidates = candidate_links(body, final_url, provider, app)
+    if not candidates:
+        # A successful page with no matching app link is not a transport error.
+        if "<html" not in body.lower() and "<a" not in body.lower():
+            return {v: ("parse_error", None, "response did not look like a parseable HTML search page") for v in app["versions"]}
+        return {v: ("not_listed", None, "search page loaded, but no app-title/package candidate was found") for v in app["versions"]}
 
-    def page_proves(page_text, package_proven, version):
-        return package_proven and version_in(page_text, version)
+    target = candidates[0]
+    suffix = provider.get("versions_suffix")
+    if suffix and not urllib.parse.urlsplit(target).path.rstrip("/").endswith(suffix):
+        parts = urllib.parse.urlsplit(target)
+        target = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/") + suffix, "", ""))
 
-    missing = [
-        v
-        for v in versions
-        if not page_proves(text, package.lower() in final_path, v)
-        and not (
-            best
-            and package.lower() in urllib.parse.urlsplit(best).path.lower()
-            and version_in(text, v)
-        )
-    ]
-    if best and missing:
-        target = best
-        suffix = provider.get("versions_suffix")
-        if suffix and not target.rstrip("/").endswith(suffix):
-            target = target.rstrip("/") + suffix
-        if target != final_url:
-            status2, final2, text2, error2 = fetch(target)
-            time.sleep(DELAY)
-            if error2:
-                for version in missing:
-                    results[version] = ("error", None, error2)
-            elif status2 == 404:
-                for version in missing:
-                    results[version] = ("not_found", None, "app page HTTP 404")
-            elif is_blocked(status2, text2):
-                for version in missing:
-                    results[version] = ("blocked", None, f"app page HTTP {status2}, bot check page")
-            elif status2 is None or status2 >= 500:
-                for version in missing:
-                    results[version] = ("error", None, f"app page HTTP {status2}")
-            else:
-                pages.append((final2, text2, package.lower() in text2.lower()))
-                more = candidate_links(text2, final2, provider, package, versions)
-                for link in more:
-                    if link not in candidates:
-                        candidates.append(link)
+    status2, final2, detail, error2 = fetch(target)
+    time.sleep(DELAY)
+    failure2, reason2 = classify_response(status2, detail, error2)
+    if failure2:
+        return {v: (failure2, None, f"candidate app page: {reason2}") for v in app["versions"]}
 
-    for version in versions:
-        if version in results:
-            continue
-        hit_url = None
-        evidence = None
-        for link in candidates:
-            link_path = urllib.parse.urlsplit(link).path.lower()
-            if package.lower() in link_path and version_in(link, version):
-                hit_url = link
-                evidence = "package and version in link URL"
-                break
-        if not hit_url:
-            for page_url, page_text, package_proven in pages:
-                if page_proves(page_text, package_proven, version):
-                    hit_url = best or page_url
-                    evidence = "package and version on fetched page"
-                    break
-        if (
-            not hit_url
-            and best
-            and package.lower() in urllib.parse.urlsplit(best).path.lower()
-            and version_in(text, version)
-        ):
-            hit_url = best
-            evidence = "package in app link and version listed beside it"
-        if hit_url:
-            results[version] = ("found", hit_url, evidence)
-        elif package_seen:
-            results[version] = ("not_found", best, "app listed, this version not seen")
+    package_proven = package_is_proven(detail, package)
+    title_text = " ".join(normalize_words(app["name"]))
+    detail_words = " ".join(normalize_words(detail))
+    title_seen = bool(title_text) and title_text in detail_words
+    results = {}
+    for version in app["versions"]:
+        version_seen = version_in(detail, version)
+        if package_proven and version_seen:
+            results[version] = ("found", final2, "exact package identifier and exact version verified on provider page")
+        elif package_proven:
+            results[version] = ("app_found", final2, "exact package verified; requested version not present on fetched page")
+        elif title_seen:
+            results[version] = ("unverified", final2, "app title matched, but exact package identifier was not present")
         else:
-            results[version] = ("not_found", None, "no link with package name")
+            results[version] = ("unverified", final2, "candidate page found, but package identity could not be verified")
     return results
 
 
 def load_json(path, default):
     if os.path.isfile(path):
-        with open(path) as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     return default
 
@@ -366,12 +313,12 @@ def main():
                     "checked_at": checked_at,
                 }
                 old = prev_entries.get((version, provider["id"]))
-                if status in ("blocked", "error") and old and old.get("status") == "found":
+                if status in TRANSIENT_STATUSES and old and old.get("status") == "found":
                     entry = dict(old)
                     entry["checked_at"] = checked_at
-                    entry["evidence"] = (old.get("evidence") or "") + f"; kept, latest check {status}"
+                    entry["evidence"] = (old.get("evidence") or "") + f"; retained after latest {status}"
                 versions_out[version].append(entry)
-                print(f"{package} {version} {provider['id']}: {status} {url or ''}")
+                print(f"{package} {version} {provider['id']}: {status} {evidence}")
         doc = {
             "name": app["name"],
             "package": package,
@@ -379,33 +326,28 @@ def main():
             "versions": versions_out,
         }
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w") as fh:
+        with open(out_path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, indent=2)
             fh.write("\n")
         found = sum(
-            1
-            for entries in versions_out.values()
-            for entry in entries
-            if entry["status"] == "found"
+            1 for entries in versions_out.values()
+            for entry in entries if entry["status"] == "found"
         )
-        manifest_apps.append(
-            {
-                "name": app["name"],
-                "package": package,
-                "versions": app["versions"],
-                "file": f"apps/{package}.json",
-                "found_links": found,
-            }
-        )
+        manifest_apps.append({
+            "name": app["name"], "package": package,
+            "versions": app["versions"], "file": f"apps/{package}.json",
+            "found_links": found,
+        })
     manifest = {
         "generated_at": checked_at,
         "provider_count": len(PROVIDERS),
         "providers": [
-            {"id": p["id"], "name": p["name"], "host": p["host"]} for p in PROVIDERS
+            {"id": p["id"], "name": p["name"], "host": p["host"]}
+            for p in PROVIDERS
         ],
         "apps": manifest_apps,
     }
-    with open(os.path.join(ROOT, "manifest.json"), "w") as fh:
+    with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
         fh.write("\n")
     return 0
