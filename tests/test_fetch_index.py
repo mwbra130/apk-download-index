@@ -60,6 +60,39 @@ class FetcherTests(unittest.TestCase):
         result = fetch_index.check_provider(PROVIDER, APP)
         self.assertEqual(result["6.5.2"][0], "unverified")
 
+    def test_readme_status_section_rewrites_only_on_change(self):
+        import os
+        import tempfile
+
+        doc = {
+            "name": "BusinessX",
+            "package": "com.example.businessx",
+            "versions": {
+                "6.5.2": [{
+                    "provider": "example", "provider_name": "Example",
+                    "host": "example.test", "status": "blocked", "url": None,
+                }],
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "README.md")
+            with open(path, "w") as fh:
+                fh.write("head\n<!-- status:start -->\nold\n<!-- status:end -->\ntail\n")
+            self.assertTrue(fetch_index.update_readme([doc], "2026-01-01T00:00:00Z", path))
+            with open(path) as fh:
+                first = fh.read()
+            self.assertIn("| Example | example.test | blocked |", first)
+            self.assertTrue(first.startswith("head\n"))
+            self.assertTrue(first.endswith("tail\n"))
+            self.assertFalse(fetch_index.update_readme([doc], "2026-01-02T00:00:00Z", path))
+            with open(path) as fh:
+                self.assertEqual(fh.read(), first)
+            doc["versions"]["6.5.2"][0]["status"] = "found"
+            doc["versions"]["6.5.2"][0]["url"] = "https://example.test/app"
+            self.assertTrue(fetch_index.update_readme([doc], "2026-01-03T00:00:00Z", path))
+            with open(path) as fh:
+                self.assertIn("[found](https://example.test/app)", fh.read())
+
 
 if __name__ == "__main__":
     unittest.main()

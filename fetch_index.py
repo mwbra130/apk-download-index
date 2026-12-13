@@ -35,6 +35,12 @@ SKIP_PATHS = (
 TRANSIENT_STATUSES = {
     "blocked", "network_error", "endpoint_error", "parse_error",
 }
+STATUS_ORDER = (
+    "found", "app_found", "unverified", "not_listed", "blocked",
+    "endpoint_error", "network_error", "parse_error",
+)
+README_START = "<!-- status:start -->"
+README_END = "<!-- status:end -->"
 
 
 def now():
@@ -324,10 +330,87 @@ def load_json(path, default):
     return default
 
 
+def render_status_section(docs, checked_at):
+    lines = [
+        f"Statuses as of {checked_at}. This section updates automatically "
+        "when a run sees different statuses; exact per-entry check times "
+        "are in the JSON files.",
+        "",
+    ]
+    for doc in docs:
+        versions = list(doc["versions"])
+        lines.append(f"### {doc['name']} (`{doc['package']}`)")
+        lines.append("")
+        for version in versions:
+            counts = {}
+            for entry in doc["versions"][version]:
+                counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+            parts = [
+                f"{counts.get(status, 0)} {status}"
+                for status in STATUS_ORDER
+                if counts.get(status) or status == "found"
+            ]
+            lines.append(f"- {version}: " + ", ".join(parts))
+        lines.append("")
+        lines.append("| Provider | Host | " + " | ".join(versions) + " |")
+        lines.append("| --- | --- | " + " | ".join("---" for _ in versions) + " |")
+        by_provider = {}
+        order = []
+        for version in versions:
+            for entry in doc["versions"][version]:
+                if entry["provider"] not in by_provider:
+                    by_provider[entry["provider"]] = {}
+                    order.append(entry)
+                by_provider[entry["provider"]][version] = entry
+        for first in order:
+            cells = []
+            for version in versions:
+                entry = by_provider[first["provider"]].get(version)
+                if not entry:
+                    cells.append("-")
+                elif entry.get("url"):
+                    cells.append(f"[{entry['status']}]({entry['url']})")
+                else:
+                    cells.append(entry["status"])
+            lines.append(
+                f"| {first['provider_name']} | {first['host']} | "
+                + " | ".join(cells) + " |"
+            )
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def update_readme(docs, checked_at, path=None):
+    path = path or os.path.join(ROOT, "README.md")
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8") as fh:
+        readme = fh.read()
+    start = readme.find(README_START)
+    end = readme.find(README_END)
+    if start < 0 or end < start:
+        return False
+    section = render_status_section(docs, checked_at)
+    old = readme[start + len(README_START):end].strip("\n")
+    strip_stamp = lambda text: "\n".join(
+        line for line in text.splitlines()
+        if not line.startswith("Statuses as of ")
+    ).strip()
+    if strip_stamp(old) == strip_stamp(section):
+        return False
+    updated = (
+        readme[:start + len(README_START)] + "\n" + section + readme[end:]
+    )
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(updated)
+    return True
+
+
 def main():
     seed = load_json(os.path.join(ROOT, "apps.json"), {"apps": []})
     checked_at = now()
     manifest_apps = []
+    docs = []
     for app in seed["apps"]:
         package = app["package"]
         out_path = os.path.join(ROOT, "apps", package + ".json")
@@ -367,6 +450,7 @@ def main():
         with open(out_path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, indent=2)
             fh.write("\n")
+        docs.append(doc)
         found = sum(
             1 for entries in versions_out.values()
             for entry in entries if entry["status"] == "found"
@@ -388,6 +472,8 @@ def main():
     with open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
         fh.write("\n")
+    if update_readme(docs, checked_at):
+        print("README status section updated")
     return 0
 
 

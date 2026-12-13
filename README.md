@@ -10,7 +10,7 @@ Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
 
 ## How it updates
 
-A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, commits any changes, and deploys the JSON to GitHub Pages.
+A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, rewrites the provider status section below when a status changes, commits any changes, and deploys the JSON to GitHub Pages.
 
 Fetching is polite and bounded: at most three requests per provider per app (title search, package-ID fallback if needed, then the best app/version page), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
@@ -58,35 +58,44 @@ The workflow runs `py_compile` and regression tests before contacting providers.
 
 A phone or helper app fetches only the one small file for the package it needs, picks entries with `status: "found"`, and opens that provider page. `manifest.json` lists every app, its versions, its file path, and the provider registry.
 
-## Providers and first BusinessX check
+## Provider status
 
-Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. First local check on 2026-12-13 from a datacenter IP found 0 direct links: 4 blocked, 8 not found, 8 error per version. Blocked and error results move around between runs because the sites treat server IPs inconsistently. APKPure is known to list both versions (seen manually on its old-versions page), but its automated check is blocked, so it is recorded as `blocked`, not `found`. Nothing is marked found without evidence on the fetched page.
+Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. Blocked and error results move around between runs because the sites treat server IPs inconsistently. APKPure is known to list both versions (seen manually on its old-versions page), but its automated check is blocked, so it is recorded as `blocked`, not `found`. Nothing is marked found without evidence on the fetched page.
+
+<!-- status:start -->
+Statuses as of 2026-12-13T22:24:49Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+
+### BusinessX (`com.shrey_businessx.android`)
+
+- 6.5.2: 0 found, 7 app_found, 1 unverified, 2 not_listed, 4 blocked, 2 endpoint_error, 5 network_error
+- 6.5.5: 0 found, 7 app_found, 1 unverified, 2 not_listed, 4 blocked, 2 endpoint_error, 5 network_error
 
 | Provider | Host | 6.5.2 | 6.5.5 |
 | --- | --- | --- | --- |
-| APKMirror | apkmirror.com | error | error |
-| Uptodown | uptodown.com | error | error |
-| APKPure | apkpure.com | blocked | blocked |
+| APKMirror | apkmirror.com | [unverified](https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true) | [unverified](https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=BusinessX&bundles%5B%5D=apkm_bundles&bundles%5B%5D=apk_files&nocorrect=true) |
+| Uptodown | uptodown.com | [app_found](https://en.uptodown.com/android/search?query=com.shrey_businessx.android) | [app_found](https://en.uptodown.com/android/search?query=com.shrey_businessx.android) |
+| APKPure | apkpure.com | [app_found](https://apkpure.com/search?q=BusinessX) | [app_found](https://apkpure.com/search?q=BusinessX) |
 | APKCombo | apkcombo.com | blocked | blocked |
-| APKCube | apkcube.com | error | error |
-| Aptoide | aptoide.com | not_found | not_found |
-| F-Droid | f-droid.org | not_found | not_found |
-| GitHub Releases | github.com | not_found | not_found |
+| APKCube | apkcube.com | [app_found](https://apkcube.com/search?q=BusinessX) | [app_found](https://apkcube.com/search?q=BusinessX) |
+| Aptoide | aptoide.com | blocked | blocked |
+| F-Droid | f-droid.org | endpoint_error | endpoint_error |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | blocked | blocked |
-| APKDone | apkdone.com | not_found | not_found |
-| APKFollow | apkfollow.com | error | error |
-| APKsHub | apkshub.com | not_found | not_found |
-| APKDl | apkdl.in | error | error |
-| APKSupport | apksupport.com | error | error |
-| APKMonk | apkmonk.com | error | error |
-| APKHere | apkhere.com | not_found | not_found |
-| AndroidAPKsFree | androidapksfree.com | not_found | not_found |
-| Evozi APK Downloader | evozi.com | not_found | not_found |
-| Mi9 | mi9.com | error | error |
+| APKDone | apkdone.com | [app_found](https://apkdone.com/search/?q=com.shrey_businessx.android) | [app_found](https://apkdone.com/search/?q=com.shrey_businessx.android) |
+| APKFollow | apkfollow.com | network_error | network_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/search?q=com.shrey_businessx.android) | [app_found](https://apkshub.com/search?q=com.shrey_businessx.android) |
+| APKDl | apkdl.in | network_error | network_error |
+| APKSupport | apksupport.com | network_error | network_error |
+| APKMonk | apkmonk.com | network_error | network_error |
+| APKHere | apkhere.com | [app_found](https://www.apkbe.com/search?q=com.shrey_businessx.android) | [app_found](https://www.apkbe.com/search?q=com.shrey_businessx.android) |
+| AndroidAPKsFree | androidapksfree.com | endpoint_error | endpoint_error |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) |
+| Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | blocked | blocked |
-| IzzyOnDroid | izzysoft.de | not_found | not_found |
+| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+<!-- status:end -->
 
-IzzyOnDroid was added as a 21st provider. It uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; the returned URL opens the repository's package page. It is useful for open-source apps, not a general-purpose proprietary APK mirror. The table above is a historical snapshot from the original 20-provider run; it is not a current health report. IzzyOnDroid was added afterward. Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
+IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. Uptodown's search endpoint returns HTTP 410, so it records `endpoint_error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
 
 ## Limits
 
