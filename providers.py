@@ -143,5 +143,13 @@ PROVIDERS = [
         "host": "apkgk.com",
         "url": "https://apkgk.com/search?q={package}",
         "versions_suffix": None,
+    },,
+    {
+        "id": "izzyondroid",
+        "name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "url": "https://apt.izzysoft.de/fdroid/api/v1/packages/{package}",
+        "kind": "fdroid_api",
+        "versions_suffix": None,
     },
 ]
