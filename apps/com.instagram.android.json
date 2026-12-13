@@ -1,0 +1,389 @@
+{
+  "name": "Instagram",
+  "package": "com.instagram.android",
+  "updated_at": "2026-12-13T22:42:10Z",
+  "versions": {
+    "457.0.0.55.73": [
+      {
+        "provider": "apkmirror",
+        "provider_name": "APKMirror",
+        "host": "apkmirror.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "uptodown",
+        "provider_name": "Uptodown",
+        "host": "uptodown.com",
+        "status": "app_found",
+        "url": "https://instagram.en.uptodown.com/android",
+        "evidence": "exact package verified; requested version not present on fetched page",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "found",
+        "url": "https://apkpure.com/search?q=Instagram",
+        "evidence": "exact package and version verified on provider page",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkcombo",
+        "provider_name": "APKCombo",
+        "host": "apkcombo.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkcube",
+        "provider_name": "APKCube",
+        "host": "apkcube.com",
+        "status": "app_found",
+        "url": "https://apkcube.com/search?q=Instagram",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "aptoide",
+        "provider_name": "Aptoide",
+        "host": "aptoide.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "fdroid",
+        "provider_name": "F-Droid",
+        "host": "f-droid.org",
+        "status": "endpoint_error",
+        "url": null,
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "github",
+        "provider_name": "GitHub Releases",
+        "host": "github.com",
+        "status": "app_found",
+        "url": "https://github.com/reverseengineeringer/com.instagram.android",
+        "evidence": "package-matching repository found; requested version not verified",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkfab",
+        "provider_name": "APKFab",
+        "host": "apkfab.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkdone",
+        "provider_name": "APKDone",
+        "host": "apkdone.com",
+        "status": "app_found",
+        "url": "https://apkdone.com/search/?q=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkfollow",
+        "provider_name": "APKFollow",
+        "host": "apkfollow.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkshub",
+        "provider_name": "APKsHub",
+        "host": "apkshub.com",
+        "status": "app_found",
+        "url": "https://apkshub.com/search?q=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkdl",
+        "provider_name": "APKDl",
+        "host": "apkdl.in",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno 101] Network is unreachable",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apksupport",
+        "provider_name": "APKSupport",
+        "host": "apksupport.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkmonk",
+        "provider_name": "APKMonk",
+        "host": "apkmonk.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -5] No address associated with hostname",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkhere",
+        "provider_name": "APKHere",
+        "host": "apkhere.com",
+        "status": "app_found",
+        "url": "https://www.apkbe.com/search?q=Instagram",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "androidapksfree",
+        "provider_name": "AndroidAPKsFree",
+        "host": "androidapksfree.com",
+        "status": "endpoint_error",
+        "url": null,
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "evozi",
+        "provider_name": "Evozi APK Downloader",
+        "host": "evozi.com",
+        "status": "app_found",
+        "url": "https://apps.evozi.com/apk-downloader/?id=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "mi9",
+        "provider_name": "Mi9",
+        "host": "mi9.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -2] Name or service not known",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkgk",
+        "provider_name": "APKGk",
+        "host": "apkgk.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "izzyondroid",
+        "provider_name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package is not in this repository",
+        "checked_at": "2026-12-13T22:42:10Z"
+      }
+    ],
+    "458.0.0.58.163": [
+      {
+        "provider": "apkmirror",
+        "provider_name": "APKMirror",
+        "host": "apkmirror.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "uptodown",
+        "provider_name": "Uptodown",
+        "host": "uptodown.com",
+        "status": "app_found",
+        "url": "https://instagram.en.uptodown.com/android",
+        "evidence": "exact package verified; requested version not present on fetched page",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "found",
+        "url": "https://apkpure.com/search?q=Instagram",
+        "evidence": "exact package and version verified on provider page",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkcombo",
+        "provider_name": "APKCombo",
+        "host": "apkcombo.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkcube",
+        "provider_name": "APKCube",
+        "host": "apkcube.com",
+        "status": "app_found",
+        "url": "https://apkcube.com/search?q=Instagram",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "aptoide",
+        "provider_name": "Aptoide",
+        "host": "aptoide.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "fdroid",
+        "provider_name": "F-Droid",
+        "host": "f-droid.org",
+        "status": "endpoint_error",
+        "url": null,
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "github",
+        "provider_name": "GitHub Releases",
+        "host": "github.com",
+        "status": "app_found",
+        "url": "https://github.com/reverseengineeringer/com.instagram.android",
+        "evidence": "package-matching repository found; requested version not verified",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkfab",
+        "provider_name": "APKFab",
+        "host": "apkfab.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkdone",
+        "provider_name": "APKDone",
+        "host": "apkdone.com",
+        "status": "app_found",
+        "url": "https://apkdone.com/search/?q=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkfollow",
+        "provider_name": "APKFollow",
+        "host": "apkfollow.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkshub",
+        "provider_name": "APKsHub",
+        "host": "apkshub.com",
+        "status": "app_found",
+        "url": "https://apkshub.com/search?q=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkdl",
+        "provider_name": "APKDl",
+        "host": "apkdl.in",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno 101] Network is unreachable",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apksupport",
+        "provider_name": "APKSupport",
+        "host": "apksupport.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkmonk",
+        "provider_name": "APKMonk",
+        "host": "apkmonk.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -5] No address associated with hostname",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkhere",
+        "provider_name": "APKHere",
+        "host": "apkhere.com",
+        "status": "app_found",
+        "url": "https://www.apkbe.com/search?q=Instagram",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "androidapksfree",
+        "provider_name": "AndroidAPKsFree",
+        "host": "androidapksfree.com",
+        "status": "endpoint_error",
+        "url": null,
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "evozi",
+        "provider_name": "Evozi APK Downloader",
+        "host": "evozi.com",
+        "status": "app_found",
+        "url": "https://apps.evozi.com/apk-downloader/?id=com.instagram.android",
+        "evidence": "exact package verified; requested version not present",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "mi9",
+        "provider_name": "Mi9",
+        "host": "mi9.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "URLError: [Errno -2] Name or service not known",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "apkgk",
+        "provider_name": "APKGk",
+        "host": "apkgk.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-13T22:42:10Z"
+      },
+      {
+        "provider": "izzyondroid",
+        "provider_name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package is not in this repository",
+        "checked_at": "2026-12-13T22:42:10Z"
+      }
+    ]
+  }
+}

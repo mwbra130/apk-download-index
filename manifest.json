@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:35:35Z",
+  "generated_at": "2026-12-13T22:42:10Z",
   "provider_count": 21,
   "providers": [
     {
@@ -110,14 +110,14 @@
   ],
   "apps": [
     {
-      "name": "BusinessX",
-      "package": "com.shrey_businessx.android",
+      "name": "Instagram",
+      "package": "com.instagram.android",
       "versions": [
-        "6.5.2",
-        "6.5.5"
+        "457.0.0.55.73",
+        "458.0.0.58.163"
       ],
-      "file": "apps/com.shrey_businessx.android.json",
-      "found_links": 0
+      "file": "apps/com.instagram.android.json",
+      "found_links": 2
     }
   ]
 }

@@ -63,7 +63,36 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seed app: Instagram (`com.instagram.android`), versions 457.0.0.55.73 and 458.0.0.58.163, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-First Instagram check has not run yet.
+Statuses as of 2026-12-13T22:42:10Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+
+### Instagram (`com.instagram.android`)
+
+- 457.0.0.55.73: 1 found, 7 app_found, 1 not_listed, 5 blocked, 2 endpoint_error, 5 network_error
+- 458.0.0.58.163: 1 found, 7 app_found, 1 not_listed, 5 blocked, 2 endpoint_error, 5 network_error
+
+| Provider | Host | 457.0.0.55.73 | 458.0.0.58.163 |
+| --- | --- | --- | --- |
+| APKMirror | apkmirror.com | blocked | blocked |
+| Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [app_found](https://instagram.en.uptodown.com/android) |
+| APKPure | apkpure.com | [found](https://apkpure.com/search?q=Instagram) | [found](https://apkpure.com/search?q=Instagram) |
+| APKCombo | apkcombo.com | blocked | blocked |
+| APKCube | apkcube.com | [app_found](https://apkcube.com/search?q=Instagram) | [app_found](https://apkcube.com/search?q=Instagram) |
+| Aptoide | aptoide.com | blocked | blocked |
+| F-Droid | f-droid.org | endpoint_error | endpoint_error |
+| GitHub Releases | github.com | [app_found](https://github.com/reverseengineeringer/com.instagram.android) | [app_found](https://github.com/reverseengineeringer/com.instagram.android) |
+| APKFab | apkfab.com | blocked | blocked |
+| APKDone | apkdone.com | [app_found](https://apkdone.com/search/?q=com.instagram.android) | [app_found](https://apkdone.com/search/?q=com.instagram.android) |
+| APKFollow | apkfollow.com | network_error | network_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/search?q=com.instagram.android) | [app_found](https://apkshub.com/search?q=com.instagram.android) |
+| APKDl | apkdl.in | network_error | network_error |
+| APKSupport | apksupport.com | network_error | network_error |
+| APKMonk | apkmonk.com | network_error | network_error |
+| APKHere | apkhere.com | [app_found](https://www.apkbe.com/search?q=Instagram) | [app_found](https://www.apkbe.com/search?q=Instagram) |
+| AndroidAPKsFree | androidapksfree.com | endpoint_error | endpoint_error |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) |
+| Mi9 | mi9.com | network_error | network_error |
+| APKGk | apkgk.com | blocked | blocked |
+| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
 <!-- status:end -->
 
 IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. Uptodown's search endpoint returns HTTP 410, so it records `endpoint_error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
