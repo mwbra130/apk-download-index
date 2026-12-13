@@ -5,6 +5,7 @@ PROVIDERS = [
         "name": "APKMirror",
         "host": "apkmirror.com",
         "url": "https://www.apkmirror.com/?s={query}",
+        "rss_search_url": "https://www.apkmirror.com/feed/?s={query}",
         "fallback_url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
         "kind": "apkmirror",
         "versions_suffix": None,
