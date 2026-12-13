@@ -127,7 +127,7 @@ def candidate_links(text, base_url, provider, app):
         title_hit = bool(title_words) and title_words.issubset(words)
         partial_title_hit = bool(title_words & words)
         hint_hit = bool(hint and re.search(hint, path))
-        if not (package_hit or title_hit or partial_title_hit or hint_hit):
+        if not (package_hit or title_hit or partial_title_hit):
             continue
         clean = urllib.parse.urlunsplit(
             (parts.scheme, parts.netloc, parts.path, parts.query, "")
