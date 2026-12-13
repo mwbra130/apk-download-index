@@ -227,6 +227,69 @@ class FetcherTests(unittest.TestCase):
         self.assertEqual(mock_fetch.call_count, 2)
 
 
+    def test_apkpure_slug_is_extracted_from_actual_package_path(self):
+        self.assertEqual(
+            fetch_index.apkpure_app_slug(
+                "https://apkpure.com/instagram/com.instagram.android",
+                "com.instagram.android",
+            ),
+            "instagram",
+        )
+        self.assertIsNone(
+            fetch_index.apkpure_app_slug(
+                "https://apkpure.com/search?q=Instagram",
+                "com.instagram.android",
+            )
+        )
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_apkpure_builds_and_verifies_exact_version_url(self, mock_fetch, _sleep):
+        provider = {
+            "id": "apkpure", "name": "APKPure", "host": "apkpure.com",
+            "url": "https://apkpure.com/search?q={query}", "kind": "apkpure",
+        }
+        app = {
+            "name": "Instagram", "package": "com.instagram.android",
+            "versions": ["458.0.0.58.163"],
+        }
+        search = '<a href="/instagram/com.instagram.android">Instagram</a>'
+        app_page = '<html>packageName=com.instagram.android Instagram</html>'
+        version_page = '<html>com.instagram.android Version 458.0.0.58.163</html>'
+        expected = "https://apkpure.com/instagram/com.instagram.android/download/458.0.0.58.163"
+        mock_fetch.side_effect = [
+            (200, "https://apkpure.com/search?q=Instagram", search, None),
+            (200, "https://apkpure.com/instagram/com.instagram.android", app_page, None),
+            (200, expected, version_page, None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["458.0.0.58.163"][0], "found")
+        self.assertEqual(result["458.0.0.58.163"][1], expected)
+        self.assertEqual(mock_fetch.call_args_list[2].args[0], expected)
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_apkpure_does_not_mark_wrong_version_as_found(self, mock_fetch, _sleep):
+        provider = {
+            "id": "apkpure", "name": "APKPure", "host": "apkpure.com",
+            "url": "https://apkpure.com/search?q={query}", "kind": "apkpure",
+        }
+        app = {
+            "name": "Instagram", "package": "com.instagram.android",
+            "versions": ["460.0.0.0.30"],
+        }
+        search = '<a href="/instagram/com.instagram.android">Instagram</a>'
+        app_page = '<html>packageName=com.instagram.android Instagram</html>'
+        wrong_version_page = '<html>com.instagram.android Version 458.0.0.58.163</html>'
+        mock_fetch.side_effect = [
+            (200, "https://apkpure.com/search?q=Instagram", search, None),
+            (200, "https://apkpure.com/instagram/com.instagram.android", app_page, None),
+            (200, "https://apkpure.com/instagram/com.instagram.android/download/460.0.0.0.30",
+             wrong_version_page, None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertNotEqual(result["460.0.0.0.30"][0], "found")
+
     def test_readme_status_section_rewrites_only_on_change(self):
         import os
         import tempfile
