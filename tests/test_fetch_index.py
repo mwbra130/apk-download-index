@@ -60,6 +60,30 @@ class FetcherTests(unittest.TestCase):
         result = fetch_index.check_provider(PROVIDER, APP)
         self.assertEqual(result["6.5.2"][0], "unverified")
 
+    def test_exact_version_link_prefers_version_detail_not_binary(self):
+        page = """
+        <a href="/app/businessx/6.5.2/">Version 6.5.2</a>
+        <a href="/download/businessx-6.5.2.apk">Download 6.5.2</a>
+        """
+        self.assertEqual(
+            fetch_index.exact_version_link(
+                page, "https://example.test/app/businessx/",
+                PROVIDER, "6.5.2",
+            ),
+            "https://example.test/app/businessx/6.5.2/",
+        )
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_search_snippet_is_not_accepted_as_exact_version_page(self, mock_fetch, _sleep):
+        search = '<html>com.example.businessx version 6.5.2 is indexed</html>'
+        mock_fetch.return_value = (
+            200, "https://example.test/search?q=BusinessX", search, None,
+        )
+        result = fetch_index.check_provider(PROVIDER, APP)
+        self.assertEqual(result["6.5.2"][0], "not_listed")
+        self.assertIsNone(result["6.5.2"][1])
+
     def test_readme_status_section_rewrites_only_on_change(self):
         import os
         import tempfile
