@@ -182,7 +182,43 @@ def check_github(provider, app):
     return results
 
 
+def check_fdroid_api(provider, app):
+    """Check a package's published version list through an F-Droid-compatible JSON API."""
+    package = app["package"]
+    url = provider["url"].format(package=urllib.parse.quote(package, safe=""))
+    status, final_url, body, error = fetch(
+        url, accept="application/json,application/vnd.github+json"
+    )
+    time.sleep(DELAY)
+    results = {}
+    if error:
+        return {v: ("error", None, error) for v in app["versions"]}
+    if status in (403, 412, 429):
+        return {v: ("blocked", None, f"HTTP {status}") for v in app["versions"]}
+    if status == 404:
+        return {v: ("not_found", None, "package is not in this repository") for v in app["versions"]}
+    if status != 200:
+        return {v: ("error", None, f"HTTP {status}") for v in app["versions"]}
+    try:
+        data = json.loads(body)
+    except Exception:
+        return {v: ("error", None, "invalid JSON response") for v in app["versions"]}
+    available = {
+        str(item.get("versionName") or "").strip()
+        for item in data.get("packages", [])
+    }
+    app_page = f"https://apt.izzysoft.de/packages/{urllib.parse.quote(package, safe='')}/"
+    for version in app["versions"]:
+        if version in available:
+            results[version] = ("found", app_page, "exact versionName in repository API")
+        else:
+            results[version] = ("not_found", app_page, "package listed, exact version not present")
+    return results
+
+
 def check_provider(provider, app):
+    if provider.get("kind") == "fdroid_api":
+        return check_fdroid_api(provider, app)
     if provider.get("kind") == "github_api":
         return check_github(provider, app)
     package = app["package"]
