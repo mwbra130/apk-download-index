@@ -19,6 +19,11 @@ class FetcherTests(unittest.TestCase):
         self.assertTrue(fetch_index.version_in("Version 6.5.2 released", "6.5.2"))
         self.assertFalse(fetch_index.version_in("Version 16.5.20 released", "6.5.2"))
 
+    def test_hyphenated_apkmirror_version_matches_slug_prefix(self):
+        self.assertTrue(fetch_index.version_in("whatsapp-2-26-49-80-release", "2.26.49.80"))
+        self.assertTrue(fetch_index.version_in("shazam-find-music-15-0-0-241107", "15.0.0"))
+        self.assertFalse(fetch_index.version_in("app-12-26-49-80-release", "2.26.49.80"))
+
     def test_candidate_matches_app_slug_without_package_in_url(self):
         page = '<a href="/app/businessx/">BusinessX - Download</a>'
         self.assertEqual(
