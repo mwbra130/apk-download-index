@@ -176,6 +176,57 @@ class FetcherTests(unittest.TestCase):
         self.assertEqual(result["2.26.49.80"][0], "app_found")
         self.assertEqual(result["2.26.49.80"][1], "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/")
 
+
+    def test_apkmirror_app_page_and_rss_feed_resolve_release_without_slug_guessing(self):
+        app_page = '<a href="/apk/whatsapp-inc/whatsapp-messenger/">WhatsApp Messenger</a>'
+        links = fetch_index.apkmirror_app_links(
+            app_page, "https://www.apkmirror.com/?s=WhatsApp",
+            {"name": "WhatsApp", "package": "com.whatsapp"},
+        )
+        self.assertEqual(
+            links,
+            ["https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/"],
+        )
+        feed = """<?xml version="1.0"?>
+        <rss><channel><item>
+          <title>WhatsApp Messenger 2.26.49.80</title>
+          <link>https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/</link>
+        </item></channel></rss>"""
+        self.assertEqual(
+            fetch_index.apkmirror_feed_release_links(
+                feed, "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/feed/",
+                "2.26.49.80",
+            ),
+            ["https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/"],
+        )
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_apkmirror_uses_public_rss_when_standard_search_returns_app_page(self, mock_fetch, _sleep):
+        provider = {
+            "id": "apkmirror", "name": "APKMirror", "host": "apkmirror.com",
+            "url": "https://www.apkmirror.com/?s={query}",
+            "fallback_url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+            "kind": "apkmirror",
+        }
+        app = {"name": "WhatsApp", "package": "com.whatsapp", "versions": ["2.26.49.80"]}
+        search = '<a href="/apk/whatsapp-inc/whatsapp-messenger/">WhatsApp Messenger</a>'
+        feed = """<?xml version="1.0"?><rss><channel><item>
+        <title>WhatsApp Messenger 2.26.49.80</title>
+        <link>https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/</link>
+        </item></channel></rss>"""
+        release = """<html>packageName=com.whatsapp Version 2.26.49.80
+        <a href="/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/whatsapp-2-26-49-80-android-apk-download/">Download APK</a></html>"""
+        mock_fetch.side_effect = [
+            (200, "https://www.apkmirror.com/?s=WhatsApp", search, None),
+            (200, "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/feed/", feed, None),
+            (200, "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-49-80-release/", release, None),
+        ]
+        result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["2.26.49.80"][0], "found")
+        self.assertTrue(result["2.26.49.80"][1].endswith("whatsapp-2-26-49-80-android-apk-download/"))
+        self.assertEqual(mock_fetch.call_count, 3)
+
     def test_readme_status_section_rewrites_only_on_change(self):
         import os
         import tempfile

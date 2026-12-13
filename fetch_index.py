@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 from providers import PROVIDERS
@@ -322,16 +323,70 @@ def apkmirror_variant_links(text, base_url):
     return [url for _, url in sorted(matches, key=lambda item: item[0], reverse=True)]
 
 
-def check_apkmirror(provider, app):
-    """Resolve APKMirror search -> exact release -> real variant download page.
 
-    Slugs are never synthesized from app names or version strings. Every path
-    component in the returned URL is copied from an href on APKMirror itself.
-    Request budget: one title search, optional package fallback, four release
-    pages total per app (not four pages per requested version).
+def apkmirror_app_links(text, base_url, app):
+    """Extract real APKMirror app-page URLs from ordinary WordPress search."""
+    matches = {}
+    wanted = set(normalize_words(app["name"]))
+    for raw, anchor in ANCHOR_RE.findall(text):
+        href = html.unescape(raw.strip())
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        absolute = urllib.parse.urljoin(base_url, href)
+        parts = urllib.parse.urlsplit(absolute)
+        host = (parts.hostname or "").lower()
+        if host != "apkmirror.com" and not host.endswith(".apkmirror.com"):
+            continue
+        path = parts.path.rstrip("/")
+        if not re.fullmatch(r"/apk/[^/]+/[^/]+", path, re.IGNORECASE):
+            continue
+        label = html.unescape(TAG_RE.sub(" ", anchor))
+        words = set(normalize_words(path + " " + label))
+        if wanted and not wanted.intersection(words):
+            continue
+        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, path + "/", "", ""))
+        matches[clean] = label
+    return list(matches)
+
+
+def apkmirror_feed_release_links(text, base_url, version):
+    """Read exact release URLs from an app's public RSS feed."""
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        return []
+    found = []
+    for item in root.iter():
+        if not item.tag.lower().endswith("item"):
+            continue
+        title = ""
+        link = ""
+        for child in item:
+            tag = child.tag.lower().split("}")[-1]
+            if tag == "title":
+                title = child.text or ""
+            elif tag == "link":
+                link = child.text or ""
+        if not link or not version_in(title, version):
+            continue
+        absolute = urllib.parse.urljoin(base_url, link.strip())
+        parts = urllib.parse.urlsplit(absolute)
+        host = (parts.hostname or "").lower()
+        if (host == "apkmirror.com" or host.endswith(".apkmirror.com")) and re.search(
+            r"-release/?$", parts.path, re.IGNORECASE
+        ):
+            found.append(urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", "")))
+    return list(dict.fromkeys(found))
+
+def check_apkmirror(provider, app):
+    """Resolve public search -> app RSS feed -> exact release -> variant page.
+
+    All slugs and links are extracted from APKMirror pages or its public RSS
+    feed. No Cloudflare challenge solving, session-cookie replay, or proxying.
     """
-    def search(query):
-        url = provider["url"].format(
+    def request_search(query, fallback=False):
+        template = provider.get("fallback_url") if fallback else provider["url"]
+        url = template.format(
             query=urllib.parse.quote(query, safe=""),
             package=urllib.parse.quote(app["package"], safe=""),
         )
@@ -340,41 +395,74 @@ def check_apkmirror(provider, app):
         failure, reason = classify_response(status, body, error)
         return failure, reason, final_url, body
 
-    failure, reason, final_url, body = search(app["name"])
+    failure, reason, final_url, body = request_search(app["name"])
     if failure:
-        return {v: (failure, None, reason) for v in app["versions"]}
+        # This is a second normal public search route, not a challenge bypass.
+        failure2, reason2, final2, body2 = request_search(app["name"], fallback=True)
+        if failure2:
+            reason = f"public search routes unavailable: {reason}; fallback: {reason2}"
+            return {v: (failure2 if failure2 == "blocked" else failure, None, reason)
+                    for v in app["versions"]}
+        final_url, body = final2, body2
 
     candidates = {v: [] for v in app["versions"]}
     for version in app["versions"]:
-        candidates[version] = apkmirror_release_links(body, final_url, app, version)
+        candidates[version].extend(
+            apkmirror_release_links(body, final_url, app, version)
+        )
 
-    # Package-ID fallback is only used when title search produced no release
-    # candidates. A challenge/blocked response is never worked around.
+    # The ordinary ?s= search can return app pages rather than release pages.
+    # Follow each real app-page link's public RSS feed to find exact releases.
+    feed_blocked = {}
     if not any(candidates.values()):
-        failure, reason, final_url, body = search(app["package"])
-        if failure:
-            return {v: (failure, None, reason) for v in app["versions"]}
-        for version in app["versions"]:
-            candidates[version] = apkmirror_release_links(body, final_url, app, version)
+        app_pages = apkmirror_app_links(body, final_url, app)
+        if not app_pages:
+            failure2, reason2, final2, body2 = request_search(app["package"], fallback=True)
+            if not failure2:
+                final_url, body = final2, body2
+                for version in app["versions"]:
+                    candidates[version].extend(
+                        apkmirror_release_links(body, final_url, app, version)
+                    )
+                app_pages = apkmirror_app_links(body, final_url, app)
+            elif failure2 == "blocked":
+                return {v: ("blocked", None, reason2) for v in app["versions"]}
+
+        for app_page in app_pages[:3]:
+            feed_url = urllib.parse.urljoin(app_page, "feed/")
+            feed_status, feed_final, feed_body, feed_error = fetch(feed_url)
+            time.sleep(DELAY)
+            feed_failure, feed_reason = classify_response(
+                feed_status, feed_body, feed_error
+            )
+            if feed_failure:
+                if feed_failure == "blocked":
+                    for version in app["versions"]:
+                        feed_blocked[version] = feed_reason
+                continue
+            for version in app["versions"]:
+                candidates[version].extend(
+                    apkmirror_feed_release_links(feed_body, feed_final, version)
+                )
 
     ordered_releases = []
     release_versions = {}
     for version in app["versions"]:
-        for release_url in candidates[version]:
+        for release_url in dict.fromkeys(candidates[version]):
             if release_url not in release_versions:
                 release_versions[release_url] = []
                 ordered_releases.append(release_url)
             release_versions[release_url].append(version)
 
     results = {}
-    for release_url in ordered_releases[:4]:
+    for release_url in ordered_releases[:6]:
         status2, final2, detail, error2 = fetch(release_url)
         time.sleep(DELAY)
         failure2, reason2 = classify_response(status2, detail, error2)
         if failure2:
-            for version in release_versions[release_url]:
-                if failure2 == "blocked":
-                    results[version] = (failure2, None, reason2)
+            if failure2 == "blocked":
+                for version in release_versions[release_url]:
+                    results[version] = ("blocked", None, reason2)
             continue
 
         package_proven = package_is_proven(detail, app["package"])
@@ -401,16 +489,20 @@ def check_apkmirror(provider, app):
         if version in results:
             output[version] = results[version]
         elif not candidates[version]:
-            output[version] = (
-                "not_listed", None,
-                "APKMirror search loaded, but no release URL matching the requested version was found",
-            )
+            if version in feed_blocked:
+                output[version] = ("blocked", None, feed_blocked[version])
+            else:
+                output[version] = (
+                    "not_listed", None,
+                    "public search and RSS feed loaded, but no release matching this version was found",
+                )
         else:
             output[version] = (
                 "unverified", None,
                 "candidate release URL found, but exact package and version could not both be verified",
             )
     return output
+
 
 def check_provider(provider, app):
     kind = provider.get("kind")
