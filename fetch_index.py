@@ -261,8 +261,142 @@ def exact_version_link(text, base_url, provider, version):
     return max(matches, default=(0, None))[1]
 
 
+
+def apkmirror_release_links(text, base_url, app, version):
+    """Extract real APKMirror release-page URLs from search results."""
+    matches = {}
+    for raw, anchor in ANCHOR_RE.findall(text):
+        href = html.unescape(raw.strip())
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        absolute = urllib.parse.urljoin(base_url, href)
+        parts = urllib.parse.urlsplit(absolute)
+        host = (parts.hostname or "").lower()
+        if host != "apkmirror.com" and not host.endswith(".apkmirror.com"):
+            continue
+        path = parts.path.rstrip("/")
+        match = re.fullmatch(r"/apk/([^/]+)/([^/]+)/([^/]+-release)", path, re.IGNORECASE)
+        if not match:
+            continue
+        label = html.unescape(TAG_RE.sub(" ", anchor))
+        if not version_in(path + " " + label, version):
+            continue
+        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+        matches[clean] = label
+    return list(matches)
+
+
+def apkmirror_variant_links(text, base_url):
+    """Extract actual APK/APKM variant download-page links from a release page."""
+    matches = []
+    seen = set()
+    for raw, anchor in ANCHOR_RE.findall(text):
+        href = html.unescape(raw.strip())
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        absolute = urllib.parse.urljoin(base_url, href)
+        parts = urllib.parse.urlsplit(absolute)
+        host = (parts.hostname or "").lower()
+        if host != "apkmirror.com" and not host.endswith(".apkmirror.com"):
+            continue
+        path = parts.path.rstrip("/") + "/"
+        if not re.search(r"-(?:android-apk|android-apkm)-download/$", path, re.IGNORECASE):
+            continue
+        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, "", ""))
+        if clean in seen:
+            continue
+        seen.add(clean)
+        label = html.unescape(TAG_RE.sub(" ", anchor)).strip()
+        # Prefer a standalone APK when both APK and APKM variants are listed;
+        # still accept APKM when it is the only available package format.
+        is_bundle = "-android-apkm-download/" in path.lower()
+        score = 0 if is_bundle else 10
+        lowered = (label + " " + path).lower()
+        if "universal" in lowered:
+            score += 4
+        if "arm64" in lowered or "arm64-v8a" in lowered:
+            score += 2
+        matches.append((score, clean))
+    return [url for _, url in sorted(matches, key=lambda item: item[0], reverse=True)]
+
+
+def check_apkmirror(provider, app):
+    """Resolve APKMirror search -> exact release -> real variant download page.
+
+    Slugs are never synthesized from app names or version strings. Every path
+    component in the returned URL is copied from an href on APKMirror itself.
+    """
+    query_values = (app["name"], app["package"])
+    results = {}
+    for version in app["versions"]:
+        results[version] = None
+
+    for query_index, query in enumerate(query_values):
+        search_url = provider["url"].format(
+            query=urllib.parse.quote(query, safe=""),
+            package=urllib.parse.quote(app["package"], safe=""),
+        )
+        status, final_url, body, error = fetch(search_url)
+        time.sleep(DELAY)
+        failure, reason = classify_response(status, body, error)
+        if failure:
+            # A blocked title search should not be retried through another
+            # query as a way around the provider's access controls.
+            if failure == "blocked":
+                return {v: (failure, None, reason) for v in app["versions"]}
+            if query_index == len(query_values) - 1:
+                return {v: (failure, None, reason) for v in app["versions"]}
+            continue
+
+        for version in app["versions"]:
+            if results[version] and results[version][0] == "found":
+                continue
+            releases = apkmirror_release_links(body, final_url, app, version)
+            for release_url in releases[:4]:
+                status2, final2, detail, error2 = fetch(release_url)
+                time.sleep(DELAY)
+                failure2, reason2 = classify_response(status2, detail, error2)
+                if failure2:
+                    if failure2 == "blocked":
+                        results[version] = (failure2, None, reason2)
+                        break
+                    continue
+
+                package_proven = package_is_proven(detail, app["package"])
+                version_seen = version_in(detail + " " + urllib.parse.urlsplit(final2).path, version)
+                if not package_proven or not version_seen:
+                    continue
+
+                variants = apkmirror_variant_links(detail, final2)
+                if variants:
+                    results[version] = (
+                        "found", variants[0],
+                        "exact package and version verified; variant URL extracted from APKMirror release page",
+                    )
+                    break
+                results[version] = (
+                    "app_found", final2,
+                    "exact package and version verified, but no APK/APKM variant download link was present",
+                )
+
+        if all(results[v] and results[v][0] == "found" for v in app["versions"]):
+            break
+
+    output = {}
+    for version in app["versions"]:
+        if results[version]:
+            output[version] = results[version]
+        else:
+            output[version] = (
+                "not_listed", None,
+                "APKMirror search loaded, but no exact release page with a matching package and version was found",
+            )
+    return output
+
 def check_provider(provider, app):
     kind = provider.get("kind")
+    if kind == "apkmirror":
+        return check_apkmirror(provider, app)
     if kind == "fdroid_api":
         return check_fdroid_api(provider, app)
     if kind == "github_api":
