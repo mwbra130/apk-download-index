@@ -99,7 +99,7 @@ def version_in(text, version):
     if re.search(pattern, text):
         return True
     dashed = version.replace(".", "-")
-    pattern = r"(?<![0-9-])" + re.escape(dashed) + r"(?![0-9-])"
+    # Hyphens delimit version tokens in APKMirror slugs; only digits should\n    # block a match so "app-2-26-49-80-release" matches 2.26.49.80.\n    pattern = r"(?<![0-9])" + re.escape(dashed) + r"(?![0-9])"
     return bool(re.search(pattern, text))
 
 
@@ -325,71 +325,88 @@ def check_apkmirror(provider, app):
 
     Slugs are never synthesized from app names or version strings. Every path
     component in the returned URL is copied from an href on APKMirror itself.
+    Request budget: one title search, optional package fallback, four release
+    pages total per app (not four pages per requested version).
     """
-    query_values = (app["name"], app["package"])
-    results = {}
-    for version in app["versions"]:
-        results[version] = None
-
-    for query_index, query in enumerate(query_values):
-        search_url = provider["url"].format(
+    def search(query):
+        url = provider["url"].format(
             query=urllib.parse.quote(query, safe=""),
             package=urllib.parse.quote(app["package"], safe=""),
         )
-        status, final_url, body, error = fetch(search_url)
+        status, final_url, body, error = fetch(url)
         time.sleep(DELAY)
         failure, reason = classify_response(status, body, error)
+        return failure, reason, final_url, body
+
+    failure, reason, final_url, body = search(app["name"])
+    if failure:
+        return {v: (failure, None, reason) for v in app["versions"]}
+
+    candidates = {v: [] for v in app["versions"]}
+    for version in app["versions"]:
+        candidates[version] = apkmirror_release_links(body, final_url, app, version)
+
+    # Package-ID fallback is only used when title search produced no release
+    # candidates. A challenge/blocked response is never worked around.
+    if not any(candidates.values()):
+        failure, reason, final_url, body = search(app["package"])
         if failure:
-            # A blocked title search should not be retried through another
-            # query as a way around the provider's access controls.
-            if failure == "blocked":
-                return {v: (failure, None, reason) for v in app["versions"]}
-            if query_index == len(query_values) - 1:
-                return {v: (failure, None, reason) for v in app["versions"]}
+            return {v: (failure, None, reason) for v in app["versions"]}
+        for version in app["versions"]:
+            candidates[version] = apkmirror_release_links(body, final_url, app, version)
+
+    ordered_releases = []
+    release_versions = {}
+    for version in app["versions"]:
+        for release_url in candidates[version]:
+            if release_url not in release_versions:
+                release_versions[release_url] = []
+                ordered_releases.append(release_url)
+            release_versions[release_url].append(version)
+
+    results = {}
+    for release_url in ordered_releases[:4]:
+        status2, final2, detail, error2 = fetch(release_url)
+        time.sleep(DELAY)
+        failure2, reason2 = classify_response(status2, detail, error2)
+        if failure2:
+            for version in release_versions[release_url]:
+                if failure2 == "blocked":
+                    results[version] = (failure2, None, reason2)
             continue
 
-        for version in app["versions"]:
-            if results[version] and results[version][0] == "found":
+        package_proven = package_is_proven(detail, app["package"])
+        variants = apkmirror_variant_links(detail, final2)
+        for version in release_versions[release_url]:
+            version_seen = version_in(
+                detail + " " + urllib.parse.urlsplit(final2).path, version
+            )
+            if not package_proven or not version_seen:
                 continue
-            releases = apkmirror_release_links(body, final_url, app, version)
-            for release_url in releases[:4]:
-                status2, final2, detail, error2 = fetch(release_url)
-                time.sleep(DELAY)
-                failure2, reason2 = classify_response(status2, detail, error2)
-                if failure2:
-                    if failure2 == "blocked":
-                        results[version] = (failure2, None, reason2)
-                        break
-                    continue
-
-                package_proven = package_is_proven(detail, app["package"])
-                version_seen = version_in(detail + " " + urllib.parse.urlsplit(final2).path, version)
-                if not package_proven or not version_seen:
-                    continue
-
-                variants = apkmirror_variant_links(detail, final2)
-                if variants:
-                    results[version] = (
-                        "found", variants[0],
-                        "exact package and version verified; variant URL extracted from APKMirror release page",
-                    )
-                    break
+            if variants:
+                results[version] = (
+                    "found", variants[0],
+                    "exact package and version verified; variant URL extracted from APKMirror release page",
+                )
+            else:
                 results[version] = (
                     "app_found", final2,
                     "exact package and version verified, but no APK/APKM variant download link was present",
                 )
 
-        if all(results[v] and results[v][0] == "found" for v in app["versions"]):
-            break
-
     output = {}
     for version in app["versions"]:
-        if results[version]:
+        if version in results:
             output[version] = results[version]
-        else:
+        elif not candidates[version]:
             output[version] = (
                 "not_listed", None,
-                "APKMirror search loaded, but no exact release page with a matching package and version was found",
+                "APKMirror search loaded, but no release URL matching the requested version was found",
+            )
+        else:
+            output[version] = (
+                "unverified", None,
+                "candidate release URL found, but exact package and version could not both be verified",
             )
     return output
 
