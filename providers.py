@@ -143,7 +143,7 @@ PROVIDERS = [
         "host": "apkgk.com",
         "url": "https://apkgk.com/search?q={package}",
         "versions_suffix": None,
-    },,
+    },
     {
         "id": "izzyondroid",
         "name": "IzzyOnDroid",
