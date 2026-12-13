@@ -99,7 +99,9 @@ def version_in(text, version):
     if re.search(pattern, text):
         return True
     dashed = version.replace(".", "-")
-    # Hyphens delimit version tokens in APKMirror slugs; only digits should\n    # block a match so "app-2-26-49-80-release" matches 2.26.49.80.\n    pattern = r"(?<![0-9])" + re.escape(dashed) + r"(?![0-9])"
+    # Hyphens delimit version tokens in APKMirror slugs; only digits should
+    # block a match so "app-2-26-49-80-release" matches 2.26.49.80.
+    pattern = r"(?<![0-9])" + re.escape(dashed) + r"(?![0-9])"
     return bool(re.search(pattern, text))
 
 
