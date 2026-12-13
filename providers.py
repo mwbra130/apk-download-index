@@ -23,7 +23,8 @@ PROVIDERS = [
         "name": "APKPure",
         "host": "apkpure.com",
         "url": "https://apkpure.com/search?q={query}",
-        "versions_suffix": "/versions",
+        "kind": "apkpure",
+        "versions_suffix": None,
     },
     {
         "id": "apkcombo",
