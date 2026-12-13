@@ -42,6 +42,7 @@ jobs:
             echo "No index changes"
           else
             git commit -m "Update APK download index"
+            git pull --rebase origin main
             git push
           fi
       - name: Stage site
