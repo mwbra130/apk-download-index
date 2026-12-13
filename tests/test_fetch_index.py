@@ -1,0 +1,65 @@
+import unittest
+from unittest.mock import patch
+
+import fetch_index
+
+
+APP = {"name": "BusinessX", "package": "com.example.businessx", "versions": ["6.5.2", "6.5.5"]}
+PROVIDER = {
+    "id": "example",
+    "name": "Example",
+    "host": "example.test",
+    "url": "https://example.test/search?q={query}",
+    "versions_suffix": None,
+}
+
+
+class FetcherTests(unittest.TestCase):
+    def test_version_match_requires_boundaries(self):
+        self.assertTrue(fetch_index.version_in("Version 6.5.2 released", "6.5.2"))
+        self.assertFalse(fetch_index.version_in("Version 16.5.20 released", "6.5.2"))
+
+    def test_candidate_matches_app_slug_without_package_in_url(self):
+        page = '<a href="/app/businessx/">BusinessX - Download</a>'
+        self.assertEqual(
+            fetch_index.candidate_links(page, "https://example.test/search", PROVIDER, APP),
+            ["https://example.test/app/businessx/"],
+        )
+
+    def test_title_alone_does_not_prove_package_identity(self):
+        self.assertFalse(fetch_index.package_is_proven("BusinessX version 6.5.2", APP["package"]))
+        self.assertTrue(fetch_index.package_is_proven("packageName=com.example.businessx", APP["package"]))
+
+    def test_http_errors_are_not_reported_as_missing_apps(self):
+        self.assertEqual(fetch_index.classify_response(403, "forbidden", None)[0], "blocked")
+        self.assertEqual(fetch_index.classify_response(404, "not found", None)[0], "endpoint_error")
+        self.assertEqual(fetch_index.classify_response(None, "", "DNS failure")[0], "network_error")
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_exact_package_and_version_are_required_for_found(self, mock_fetch, _sleep):
+        search = '<html><a href="/app/businessx/">BusinessX</a></html>'
+        detail = '<html>BusinessX packageName=com.example.businessx Version 6.5.2</html>'
+        mock_fetch.side_effect = [
+            (200, "https://example.test/search?q=BusinessX", search, None),
+            (200, "https://example.test/app/businessx/", detail, None),
+        ]
+        result = fetch_index.check_provider(PROVIDER, APP)
+        self.assertEqual(result["6.5.2"][0], "found")
+        self.assertEqual(result["6.5.5"][0], "app_found")
+
+    @patch("fetch_index.time.sleep", return_value=None)
+    @patch("fetch_index.fetch")
+    def test_title_match_without_package_is_unverified(self, mock_fetch, _sleep):
+        search = '<html><a href="/app/businessx/">BusinessX</a></html>'
+        detail = '<html>BusinessX version 6.5.2</html>'
+        mock_fetch.side_effect = [
+            (200, "https://example.test/search?q=BusinessX", search, None),
+            (200, "https://example.test/app/businessx/", detail, None),
+        ]
+        result = fetch_index.check_provider(PROVIDER, APP)
+        self.assertEqual(result["6.5.2"][0], "unverified")
+
+
+if __name__ == "__main__":
+    unittest.main()
