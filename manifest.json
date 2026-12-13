@@ -1,111 +1,146 @@
 {
-  "generated_at": "2026-12-13T23:44:36Z",
-  "provider_count": 21,
+  "generated_at": "2026-12-13T23:51:02Z",
+  "provider_count": 20,
   "providers": [
     {
       "id": "apkmirror",
       "name": "APKMirror",
-      "host": "apkmirror.com"
+      "host": "apkmirror.com",
+      "template": "https://www.apkmirror.com/apk/{developer}/{slug}/{slug}-{version}-release/",
+      "versions_template": null
     },
     {
       "id": "uptodown",
       "name": "Uptodown",
-      "host": "uptodown.com"
+      "host": "uptodown.com",
+      "template": "https://{slug}.en.uptodown.com/android",
+      "versions_template": "https://{slug}.en.uptodown.com/android/versions"
     },
     {
       "id": "apkpure",
       "name": "APKPure",
-      "host": "apkpure.com"
+      "host": "apkpure.com",
+      "template": "https://apkpure.com/{slug}/{package}",
+      "versions_template": "https://apkpure.com/{slug}/{package}/download/{version}"
     },
     {
       "id": "apkcombo",
       "name": "APKCombo",
-      "host": "apkcombo.com"
+      "host": "apkcombo.com",
+      "template": "https://apkcombo.com/{slug}/{package}/",
+      "versions_template": "https://apkcombo.com/{slug}/{package}/old-versions"
     },
     {
       "id": "apkcube",
       "name": "APKCube",
-      "host": "apkcube.com"
+      "host": "apkcube.com",
+      "template": "https://apkcube.com/{slug}/{package}",
+      "versions_template": null
     },
     {
       "id": "aptoide",
       "name": "Aptoide",
-      "host": "aptoide.com"
+      "host": "aptoide.com",
+      "template": "https://{slug}.en.aptoide.com/app",
+      "versions_template": "https://{slug}.en.aptoide.com/versions"
     },
     {
       "id": "fdroid",
       "name": "F-Droid",
-      "host": "f-droid.org"
+      "host": "f-droid.org",
+      "template": "https://f-droid.org/en/packages/{package}/",
+      "versions_template": null
     },
     {
       "id": "github",
       "name": "GitHub Releases",
-      "host": "github.com"
+      "host": "github.com",
+      "template": "https://api.github.com/search/repositories?q={package}",
+      "versions_template": null
     },
     {
       "id": "apkfab",
       "name": "APKFab",
-      "host": "apkfab.com"
-    },
-    {
-      "id": "apkdone",
-      "name": "APKDone",
-      "host": "apkdone.com"
+      "host": "apkfab.com",
+      "template": "https://apkfab.com/{slug}/{package}",
+      "versions_template": null
     },
     {
       "id": "apkfollow",
       "name": "APKFollow",
-      "host": "apkfollow.com"
+      "host": "apkfollow.com",
+      "template": "https://www.apkfollow.com/app/{slug}/{package}/",
+      "versions_template": null
     },
     {
       "id": "apkshub",
       "name": "APKsHub",
-      "host": "apkshub.com"
+      "host": "apkshub.com",
+      "template": "https://apkshub.com/search?q={package}",
+      "versions_template": null
     },
     {
       "id": "apkdl",
       "name": "APKDl",
-      "host": "apkdl.in"
+      "host": "apkdl.in",
+      "template": "https://apkdl.in/app/details?id={package}",
+      "versions_template": null
     },
     {
       "id": "apksupport",
       "name": "APKSupport",
-      "host": "apksupport.com"
+      "host": "apksupport.com",
+      "template": "https://apksupport.com/{package}/",
+      "versions_template": null
     },
     {
       "id": "apkmonk",
       "name": "APKMonk",
-      "host": "apkmonk.com"
+      "host": "apkmonk.com",
+      "template": "https://www.apkmonk.com/app/{package}/",
+      "versions_template": null
     },
     {
       "id": "apkhere",
       "name": "APKHere",
-      "host": "apkhere.com"
+      "host": "apkhere.com",
+      "template": "https://www.apkhere.com/search?q={package}",
+      "versions_template": null
     },
     {
       "id": "androidapksfree",
       "name": "AndroidAPKsFree",
-      "host": "androidapksfree.com"
+      "host": "androidapksfree.com",
+      "template": "https://androidapksfree.com/{slug}/{package}/",
+      "versions_template": null
     },
     {
       "id": "evozi",
       "name": "Evozi APK Downloader",
-      "host": "evozi.com"
+      "host": "evozi.com",
+      "template": "https://apps.evozi.com/apk-downloader/?id={package}",
+      "versions_template": null
     },
     {
       "id": "mi9",
       "name": "Mi9",
-      "host": "mi9.com"
+      "host": "mi9.com",
+      "template": "https://www.mi9.com/package/{package}/",
+      "versions_template": null
     },
     {
       "id": "apkgk",
       "name": "APKGk",
-      "host": "apkgk.com"
+      "host": "apkgk.com",
+      "template": "https://apkgk.com/{package}",
+      "versions_template": null
     },
     {
       "id": "izzyondroid",
       "name": "IzzyOnDroid",
-      "host": "izzysoft.de"
+      "host": "izzysoft.de",
+      "template": "https://apt.izzysoft.de/fdroid/api/v1/packages/{package}",
+      "versions_template": null
     }
   ],
   "apps": [
@@ -117,7 +152,7 @@
         "460.0.0.0.30"
       ],
       "file": "apps/com.instagram.android.json",
-      "found_links": 3
+      "found_links": 4
     }
   ]
 }

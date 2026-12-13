@@ -63,33 +63,32 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seed app: Instagram (`com.instagram.android`), versions 458.0.0.58.163 and 460.0.0.0.30, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-13T23:44:36Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-13T23:51:02Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### Instagram (`com.instagram.android`)
 
-- 458.0.0.58.163: 2 found, 2 app_found, 5 not_listed, 5 blocked, 2 endpoint_error, 5 network_error
-- 460.0.0.0.30: 1 found, 3 app_found, 5 not_listed, 5 blocked, 2 endpoint_error, 5 network_error
+- 458.0.0.58.163: 3 found, 3 app_found, 4 not_listed, 5 blocked, 5 network_error
+- 460.0.0.0.30: 1 found, 5 app_found, 4 not_listed, 5 blocked, 5 network_error
 
 | Provider | Host | 458.0.0.58.163 | 460.0.0.0.30 |
 | --- | --- | --- | --- |
 | APKMirror | apkmirror.com | blocked | blocked |
-| Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [found](https://instagram.en.uptodown.com/android) |
+| Uptodown | uptodown.com | [found](https://instagram.en.uptodown.com/android/versions) | [found](https://instagram.en.uptodown.com/android/versions) |
 | APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163) | [app_found](https://apkpure.com/instagram-app/com.instagram.android) |
 | APKCombo | apkcombo.com | blocked | blocked |
 | APKCube | apkcube.com | [found](https://apkcube.com/instagram/com.instagram.android) | [app_found](https://apkcube.com/instagram/com.instagram.android) |
 | Aptoide | aptoide.com | blocked | blocked |
-| F-Droid | f-droid.org | endpoint_error | endpoint_error |
+| F-Droid | f-droid.org | not_listed | not_listed |
 | GitHub Releases | github.com | [app_found](https://github.com/reverseengineeringer/com.instagram.android) | [app_found](https://github.com/reverseengineeringer/com.instagram.android) |
 | APKFab | apkfab.com | blocked | blocked |
-| APKDone | apkdone.com | not_listed | not_listed |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | not_listed | not_listed |
 | APKDl | apkdl.in | network_error | network_error |
 | APKSupport | apksupport.com | network_error | network_error |
 | APKMonk | apkmonk.com | network_error | network_error |
 | APKHere | apkhere.com | not_listed | not_listed |
-| AndroidAPKsFree | androidapksfree.com | endpoint_error | endpoint_error |
-| Evozi APK Downloader | evozi.com | not_listed | not_listed |
+| AndroidAPKsFree | androidapksfree.com | [app_found](https://instagram.androidapks.com/) | [app_found](https://instagram.androidapks.com/) |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | blocked | blocked |
 | IzzyOnDroid | izzysoft.de | not_listed | not_listed |
