@@ -14,14 +14,22 @@ A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It run
 
 Fetching is polite and bounded: at most two requests per provider per app (search page, then the best app page if needed), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
-Each provider result is one of:
+The fetcher searches using the app title (which is how many mirror sites index apps), then inspects a candidate app/version page. A result is only `found` when the exact package identifier and exact requested version are both present in the fetched page or provider API. A title or slug match alone is never enough.
 
-- `found` — the fetched page or link URL contains evidence of the exact package and exact version. The entry URL is the download page link.
-- `not_found` — the provider answered, but no link with the package name, or the app is listed without this version.
-- `blocked` — bot check, login wall, or HTTP 403/412/429. Many mirror sites block datacenter IPs, so this is common from GitHub Actions and other servers even when the file exists.
-- `error` — network failure, timeout, dead endpoint, or HTTP 5xx.
+Statuses:
 
-A previously `found` link is kept when a later check comes back `blocked` or `error`, so a bot wall never erases good data.
+- `found` — exact package and exact version verified; URL points to the provider's app/version page.
+- `app_found` — exact package verified, but the requested version was not present on the fetched page.
+- `not_listed` — the search endpoint loaded successfully but no matching app candidate was found.
+- `unverified` — a plausible app page was found, but its package identifier could not be confirmed.
+- `blocked` — HTTP 401/403/412/429 or a recognizable automated-access challenge.
+- `endpoint_error` — configured URL returned 404/410, an unexpected HTTP response, or a provider-side 5xx error.
+- `network_error` — DNS, connection, or timeout failure.
+- `parse_error` — empty, invalid, or unexpected response content.
+
+A previously `found` link is retained when a later check has a transient failure (`blocked`, `network_error`, `endpoint_error`, or `parse_error`). The fetcher does not attempt to bypass provider access controls; blocked providers need an official API, permitted access, or manual verification.
+
+The workflow runs `py_compile` and regression tests before contacting providers. Tests cover app-slug matching, exact package/version verification, and status classification.
 
 ## Index format
 
@@ -78,7 +86,7 @@ Seed app: BusinessX (`com.shrey_businessx.android`), versions 6.5.2 and 6.5.5. F
 | APKGk | apkgk.com | blocked | blocked |
 | IzzyOnDroid | izzysoft.de | not_found | not_found |
 
-IzzyOnDroid was added as a 21st provider. It uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; the returned URL opens the repository's package page. It is useful for open-source apps, not a general-purpose proprietary APK mirror. The table above records the original 20-provider first check; IzzyOnDroid was not part of that run. Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
+IzzyOnDroid was added as a 21st provider. It uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; the returned URL opens the repository's package page. It is useful for open-source apps, not a general-purpose proprietary APK mirror. The table above is a historical snapshot from the original 20-provider run; it is not a current health report. IzzyOnDroid was added afterward. Uptodown's search endpoint returns HTTP 410, so it records `error` until a working search pattern is found. APK4Fun and APKHome were dropped after their search patterns returned 404 and a broken redirect; APKDone and APKsHub replaced them. Appteka was skipped because it is a modded-APK store; APKGk took its slot.
 
 ## Limits
 
