@@ -43,6 +43,9 @@ STATUS_ORDER = (
 )
 README_START = "<!-- status:start -->"
 README_END = "<!-- status:end -->"
+SLUG_CACHE_PATH = os.path.join(ROOT, "slug_cache.json")
+APKMIRROR_SLUG_CACHE = None
+APKMIRROR_SLUG_CACHE_DIRTY = False
 
 
 def now():
@@ -350,7 +353,7 @@ def apkmirror_app_links(text, base_url, app):
     return list(matches)
 
 
-def apkmirror_feed_release_links(text, base_url, version):
+def apkmirror_feed_release_links(text, base_url, version, app=None):
     """Read exact release URLs from an app's public RSS feed."""
     try:
         root = ET.fromstring(text)
@@ -370,6 +373,10 @@ def apkmirror_feed_release_links(text, base_url, version):
                 link = child.text or ""
         if not link or not version_in(title, version):
             continue
+        if app:
+            title_words = set(normalize_words(title))
+            if not set(normalize_words(app["name"])).intersection(title_words):
+                continue
         absolute = urllib.parse.urljoin(base_url, link.strip())
         parts = urllib.parse.urlsplit(absolute)
         host = (parts.hostname or "").lower()
@@ -387,7 +394,50 @@ def apkmirror_rss_search_url(provider, query):
 
 
 
-def check_apkmirror(provider, app):
+def load_apkmirror_slug_cache():
+    global APKMIRROR_SLUG_CACHE
+    if APKMIRROR_SLUG_CACHE is None:
+        try:
+            with open(SLUG_CACHE_PATH, encoding="utf-8") as fh:
+                APKMIRROR_SLUG_CACHE = json.load(fh)
+        except (OSError, ValueError):
+            APKMIRROR_SLUG_CACHE = {}
+    return APKMIRROR_SLUG_CACHE
+
+
+def remember_apkmirror_slugs(app, url):
+    global APKMIRROR_SLUG_CACHE_DIRTY
+    match = re.search(r"/apk/([^/]+)/([^/]+)/", urllib.parse.urlsplit(url).path)
+    if not match:
+        return
+    cache = load_apkmirror_slug_cache()
+    entry = {"developer": match.group(1), "slug": match.group(2)}
+    if cache.get(app["package"]) != entry:
+        cache[app["package"]] = entry
+        APKMIRROR_SLUG_CACHE_DIRTY = True
+
+
+def apkmirror_search_index_links(app, version):
+    query = f'site:apkmirror.com/apk/ "{app["name"]} {version}"'
+    url = "https://www.bing.com/search?format=rss&q=" + urllib.parse.quote(query)
+    status, final_url, body, error = fetch(url, accept="application/rss+xml,*/*")
+    time.sleep(DELAY)
+    failure, _ = classify_response(status, body, error)
+    if failure:
+        return []
+    links = []
+    for raw in re.findall(r"<link>([^<]+)</link>", body):
+        link = html.unescape(raw.strip())
+        parts = urllib.parse.urlsplit(link)
+        host = (parts.hostname or "").lower()
+        if host != "apkmirror.com" and not host.endswith(".apkmirror.com"):
+            continue
+        if re.fullmatch(r"/apk/[^/]+/[^/]+/[^/]+-release/?", parts.path, re.IGNORECASE) and version_in(parts.path, version):
+            links.append(link)
+    return list(dict.fromkeys(links))
+
+
+def check_apkmirror_search(provider, app):
     """Resolve public search -> app RSS feed -> exact release -> variant page.
 
     All slugs and links are extracted from APKMirror pages or its public RSS
@@ -403,59 +453,6 @@ def check_apkmirror(provider, app):
         time.sleep(DELAY)
         failure, reason = classify_response(status, body, error)
         return failure, reason, final_url, body
-
-    # WordPress exposes search results as RSS too. Try that public feed
-    # before HTML search; it avoids depending on JavaScript-rendered pages.
-    rss_url = apkmirror_rss_search_url(provider, app["name"])
-    if rss_url:
-        rss_status, rss_final, rss_body, rss_error = fetch(
-            rss_url, accept="application/rss+xml,application/xml,text/xml,*/*"
-        )
-        time.sleep(random.uniform(5, 10))
-        rss_failure, rss_reason = classify_response(rss_status, rss_body, rss_error)
-        if not rss_failure:
-            rss_candidates = {
-                version: apkmirror_feed_release_links(rss_body, rss_final, version)
-                for version in app["versions"]
-            }
-            if any(rss_candidates.values()):
-                rss_results = {}
-                for version, release_urls in rss_candidates.items():
-                    for release_url in release_urls[:3]:
-                        release_status, release_final, release_body, release_error = fetch(release_url)
-                        time.sleep(random.uniform(5, 10))
-                        release_failure, release_reason = classify_response(
-                            release_status, release_body, release_error
-                        )
-                        if release_failure:
-                            if release_failure == "blocked":
-                                rss_results[version] = ("blocked", None, release_reason)
-                            continue
-                        if not package_is_proven(release_body, app["package"]):
-                            continue
-                        if not version_in(
-                            release_body + " " + urllib.parse.urlsplit(release_final).path,
-                            version,
-                        ):
-                            continue
-                        variants = apkmirror_variant_links(release_body, release_final)
-                        if variants:
-                            rss_results[version] = (
-                                "found", variants[0],
-                                "exact package and version verified; release discovered through public RSS",
-                            )
-                        else:
-                            rss_results[version] = (
-                                "app_found", release_final,
-                                "exact package and version verified; RSS release page has no variant link",
-                            )
-                return {
-                    version: rss_results.get(
-                        version,
-                        ("not_listed", None, "public RSS loaded but no exact package/version release was verified"),
-                    )
-                    for version in app["versions"]
-                }
 
     failure, reason, final_url, body = request_search(app["name"])
     if failure:
@@ -565,6 +562,84 @@ def check_apkmirror(provider, app):
             )
     return output
 
+
+
+def check_apkmirror(provider, app):
+    results = {}
+    blocked = []
+
+    def try_feed(url, label):
+        status, final_url, body, error = fetch(
+            url, accept="application/rss+xml,application/xml,text/xml,*/*"
+        )
+        time.sleep(random.uniform(5, 10))
+        failure, reason = classify_response(status, body, error)
+        if failure:
+            if failure == "blocked":
+                blocked.append(f"{label}: {reason}")
+            return
+        for version in app["versions"]:
+            if version in results:
+                continue
+            links = apkmirror_feed_release_links(body, final_url, version, app)
+            if not links:
+                continue
+            release_url = links[0]
+            remember_apkmirror_slugs(app, release_url)
+            found_url = release_url
+            evidence = f"exact version release linked by APKMirror {label} RSS feed"
+            r_status, r_final, r_body, r_error = fetch(release_url)
+            time.sleep(random.uniform(5, 10))
+            r_failure, _ = classify_response(r_status, r_body, r_error)
+            if not r_failure and package_is_proven(r_body, app["package"]) and version_in(r_body + " " + urllib.parse.urlsplit(r_final).path, version):
+                variants = apkmirror_variant_links(r_body, r_final)
+                if variants:
+                    found_url = variants[0]
+                    evidence = "exact package and version verified; release discovered through APKMirror RSS feed"
+            results[version] = ("found", found_url, evidence)
+
+    cached = load_apkmirror_slug_cache().get(app["package"])
+    if cached:
+        try_feed(
+            f"https://www.apkmirror.com/apk/{cached['developer']}/{cached['slug']}/feed/",
+            "app",
+        )
+        if len(results) < len(app["versions"]):
+            try_feed(
+                f"https://www.apkmirror.com/apk/{cached['developer']}/feed/",
+                "developer",
+            )
+    if len(results) < len(app["versions"]):
+        rss_url = apkmirror_rss_search_url(provider, app["name"])
+        if rss_url:
+            try_feed(rss_url, "search")
+    if len(results) == len(app["versions"]):
+        return results
+
+    search_results = check_apkmirror_search(provider, app)
+    for version in app["versions"]:
+        if version in results:
+            continue
+        status, url, evidence = search_results[version]
+        if status == "found" and url:
+            remember_apkmirror_slugs(app, url)
+            results[version] = (status, url, evidence)
+            continue
+        if status == "app_found":
+            results[version] = (status, url, evidence)
+            continue
+        index_links = apkmirror_search_index_links(app, version)
+        if index_links:
+            remember_apkmirror_slugs(app, index_links[0])
+            results[version] = (
+                "unverified", index_links[0],
+                "search index lists this exact APKMirror release page; direct APKMirror check did not verify it",
+            )
+        elif blocked:
+            results[version] = ("blocked", None, "; ".join(blocked + [evidence]))
+        else:
+            results[version] = (status, url, evidence)
+    return results
 
 def apkpure_app_slug(app_url, package):
     """Extract APKPure's real slug from /{slug}/{package}/ app URLs."""
@@ -999,6 +1074,10 @@ def main():
             "versions": app["versions"], "file": f"apps/{package}.json",
             "found_links": found,
         })
+    if APKMIRROR_SLUG_CACHE_DIRTY:
+        with open(SLUG_CACHE_PATH, "w", encoding="utf-8") as fh:
+            json.dump(load_apkmirror_slug_cache(), fh, indent=2, sort_keys=True)
+            fh.write("\n")
     manifest = {
         "generated_at": checked_at,
         "provider_count": len(PROVIDERS),

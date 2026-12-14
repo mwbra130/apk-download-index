@@ -376,3 +376,54 @@ class TemplateTests(unittest.TestCase):
         ]
         result = fetch_index.check_provider(provider, APP)
         self.assertEqual(result["6.5.2"][0], "found")
+
+    def test_apkmirror_feed_evidence_found_when_release_page_blocked(self):
+        provider = {
+            "id": "apkmirror", "name": "APKMirror", "host": "apkmirror.com",
+            "url": "https://www.apkmirror.com/?s={query}",
+            "rss_search_url": "https://www.apkmirror.com/feed/?s={query}",
+            "fallback_url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+            "kind": "apkmirror",
+        }
+        app = {"name": "Instagram", "package": "com.instagram.android", "versions": ["458.0.0.58.163"]}
+        feed = """<?xml version="1.0"?><rss><channel><item>
+        <title>Instagram 458.0.0.58.163</title>
+        <link>https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/</link>
+        </item></channel></rss>"""
+        cache = {"com.instagram.android": {"developer": "instagram", "slug": "instagram-instagram"}}
+        with patch("fetch_index.time.sleep", return_value=None), patch(
+            "fetch_index.random.uniform", return_value=5
+        ), patch.object(fetch_index, "APKMIRROR_SLUG_CACHE", cache), patch(
+            "fetch_index.fetch", side_effect=[
+                (200, "https://www.apkmirror.com/apk/instagram/instagram-instagram/feed/", feed, None),
+                (403, "https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/", "Just a moment...", None),
+            ]
+        ) as mock_fetch:
+            result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["458.0.0.58.163"][0], "found")
+        self.assertTrue(result["458.0.0.58.163"][1].endswith("instagram-458-0-0-58-163-release/"))
+        self.assertIn("/apk/instagram/instagram-instagram/feed/", mock_fetch.call_args_list[0][0][0])
+
+    def test_apkmirror_search_index_evidence_is_unverified_not_found(self):
+        provider = {
+            "id": "apkmirror", "name": "APKMirror", "host": "apkmirror.com",
+            "url": "https://www.apkmirror.com/?s={query}",
+            "fallback_url": "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s={query}",
+            "kind": "apkmirror",
+        }
+        app = {"name": "Instagram", "package": "com.instagram.android", "versions": ["458.0.0.58.163"]}
+        bing = """<?xml version="1.0"?><rss><channel><item>
+        <title>Instagram 458.0.0.58.163</title>
+        <link>https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/</link>
+        </item></channel></rss>"""
+        with patch("fetch_index.time.sleep", return_value=None), patch(
+            "fetch_index.random.uniform", return_value=5
+        ), patch.object(fetch_index, "APKMIRROR_SLUG_CACHE", {}), patch(
+            "fetch_index.fetch", side_effect=[
+                (403, "https://www.apkmirror.com/?s=Instagram", "Just a moment...", None),
+                (403, "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=Instagram", "Just a moment...", None),
+                (200, "https://www.bing.com/search?format=rss", bing, None),
+            ]
+        ):
+            result = fetch_index.check_provider(provider, app)
+        self.assertEqual(result["458.0.0.58.163"][0], "unverified")

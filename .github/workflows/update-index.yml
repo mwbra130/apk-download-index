@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps manifest.json README.md
+          git add apps manifest.json README.md slug_cache.json
           if git diff --cached --quiet; then
             echo "No index changes"
           else
@@ -48,7 +48,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site/apps
-          cp index.html manifest.json apps.json _site/
+          cp index.html manifest.json apps.json slug_cache.json _site/
           cp apps/*.json _site/apps/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
