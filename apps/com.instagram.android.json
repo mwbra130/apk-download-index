@@ -1,7 +1,7 @@
 {
   "name": "Instagram",
   "package": "com.instagram.android",
-  "updated_at": "2026-12-14T01:21:33Z",
+  "updated_at": "2026-12-14T01:23:51Z",
   "versions": {
     "458.0.0.58.163": [
       {
@@ -11,7 +11,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "app: HTTP 403: automated request denied or rate limited; developer: HTTP 403: automated request denied or rate limited; search: HTTP 403: automated request denied or rate limited; public search routes unavailable: HTTP 403: automated request denied or rate limited; fallback: HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-14T01:21:33Z"
+        "checked_at": "2026-12-14T01:23:51Z"
       },
       {
         "provider": "uptodown",
@@ -193,7 +193,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "app: HTTP 403: automated request denied or rate limited; developer: HTTP 403: automated request denied or rate limited; search: HTTP 403: automated request denied or rate limited; public search routes unavailable: HTTP 403: automated request denied or rate limited; fallback: HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-14T01:21:33Z"
+        "checked_at": "2026-12-14T01:23:51Z"
       },
       {
         "provider": "uptodown",
