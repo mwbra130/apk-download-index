@@ -1,1 +1,665 @@
-{"apps":[{"name":"Instagram","package":"com.instagram.android","versions":["458.0.0.58.163","460.0.0.0.30"]}]}
+{
+  "apps": [
+    {
+      "name": "1DM: Browser & Video Download",
+      "package": "idm.internet.download.manager",
+      "versions": [
+        "20.0"
+      ]
+    },
+    {
+      "name": "2 Player Games",
+      "package": "com.JindoBlu.TwoPlayerGamesChallenge",
+      "versions": [
+        "7.21.3"
+      ]
+    },
+    {
+      "name": "Access Dots",
+      "package": "you.in.spark.access.dots",
+      "versions": [
+        "AD_4.6_BETA"
+      ]
+    },
+    {
+      "name": "AdGuard VPN",
+      "package": "com.adguard.vpn",
+      "versions": [
+        "2.17.3"
+      ]
+    },
+    {
+      "name": "Alarmy",
+      "package": "droom.sleepIfUCan",
+      "versions": [
+        "26.42.0"
+      ]
+    },
+    {
+      "name": "Always On Edge",
+      "package": "com.used.aoe",
+      "versions": [
+        "9.8.0"
+      ]
+    },
+    {
+      "name": "aodNotify",
+      "package": "com.jamworks.alwaysondisplay",
+      "versions": [
+        "6.10"
+      ]
+    },
+    {
+      "name": "App Finder",
+      "package": "scadica.aq",
+      "versions": [
+        "1.5.1"
+      ]
+    },
+    {
+      "name": "Beauty Frame",
+      "package": "com.torukmakto.beautyframe",
+      "versions": [
+        "1.5.0"
+      ]
+    },
+    {
+      "name": "BookMyShow",
+      "package": "com.bt.bms",
+      "versions": [
+        "18.3.3"
+      ]
+    },
+    {
+      "name": "BusinessX",
+      "package": "com.shrey_businessx.android",
+      "versions": [
+        "6.5.2"
+      ]
+    },
+    {
+      "name": "Call Recorder",
+      "package": "org.skvalex.cr",
+      "versions": [
+        "3.6.9"
+      ]
+    },
+    {
+      "name": "Carista",
+      "package": "com.prizmos.carista",
+      "versions": [
+        "10.1.2",
+        "8.4"
+      ]
+    },
+    {
+      "name": "ChatGPT",
+      "package": "com.openai.chatgpt",
+      "versions": [
+        "1.2026.321"
+      ]
+    },
+    {
+      "name": "ContentCam",
+      "package": "app.contentcam.android",
+      "versions": [
+        "2.8.0"
+      ]
+    },
+    {
+      "name": "Costco UK",
+      "package": "intl.costco.com.mobile.uk",
+      "versions": [
+        "3.38.0"
+      ]
+    },
+    {
+      "name": "Cricfy TV",
+      "package": "com.cricfytv.sports",
+      "versions": [
+        "7.5"
+      ]
+    },
+    {
+      "name": "Cronometer",
+      "package": "com.cronometer.android.gold",
+      "versions": [
+        "4.60.4"
+      ]
+    },
+    {
+      "name": "Crossy Road",
+      "package": "com.yodo1.crossyroad",
+      "versions": [
+        "7.14.0"
+      ]
+    },
+    {
+      "name": "Digital To Printable",
+      "package": "com.educate.pdfconverter",
+      "versions": [
+        "4.0.2"
+      ]
+    },
+    {
+      "name": "DiskWala",
+      "package": "com.diskwalaapp",
+      "versions": [
+        "27.3"
+      ]
+    },
+    {
+      "name": "Dividend Tracker: Stock Market",
+      "package": "com.divtracker.stockapp",
+      "versions": [
+        "1.37.1"
+      ]
+    },
+    {
+      "name": "Drapes",
+      "package": "com.codeswitch.drapes",
+      "versions": [
+        "3.9.3"
+      ]
+    },
+    {
+      "name": "DroidCam",
+      "package": "com.dev47apps.obsdroidcam",
+      "versions": [
+        "10.0"
+      ]
+    },
+    {
+      "name": "Echo",
+      "package": "com.hapibits.soundlift",
+      "versions": [
+        "9.7"
+      ]
+    },
+    {
+      "name": "Floabuzz",
+      "package": "com.masdim.floabuzz",
+      "versions": [
+        "1.0.5"
+      ]
+    },
+    {
+      "name": "FORScan Lite",
+      "package": "com.astech.forscanlite",
+      "versions": [
+        "1.5.31"
+      ]
+    },
+    {
+      "name": "FreeYourMusic",
+      "package": "com.freeyourmusic.stamp",
+      "versions": [
+        "11.3.0"
+      ]
+    },
+    {
+      "name": "Games In One - Watch Games",
+      "package": "com.MustBeFun.GamesInOneWatchGames",
+      "versions": [
+        "0.4.5"
+      ]
+    },
+    {
+      "name": "GoAtlas",
+      "package": "app.goatlas.mobile",
+      "versions": [
+        "1.12.2"
+      ]
+    },
+    {
+      "name": "Google Maps",
+      "package": "com.google.android.apps.maps",
+      "versions": [
+        "26.43.05.1002020710",
+        "26.44.06.1006895251",
+        "26.47.00.1022347503",
+        "26.48.00.1027729593"
+      ]
+    },
+    {
+      "name": "Google Messages",
+      "package": "com.google.android.apps.messaging",
+      "versions": [
+        "messages.android_20261020_00_RC01.phone_dynamic"
+      ]
+    },
+    {
+      "name": "Gradient Weather",
+      "package": "com.subtlesignals.gradientweather",
+      "versions": [
+        "1.1.1",
+        "1.3.4"
+      ]
+    },
+    {
+      "name": "Happy Color",
+      "package": "com.pixel.art.coloring.color.number",
+      "versions": [
+        "2.24.1"
+      ]
+    },
+    {
+      "name": "Hermit",
+      "package": "com.chimbori.hermitcrab",
+      "versions": [
+        "31.8.0"
+      ]
+    },
+    {
+      "name": "Image Search Classic",
+      "package": "com.freresmensah.imagesearch_classic",
+      "versions": [
+        "1.1.6"
+      ]
+    },
+    {
+      "name": "Imposter",
+      "package": "at.vucak.impostor",
+      "versions": [
+        "5.0.0"
+      ]
+    },
+    {
+      "name": "iNotes",
+      "package": "com.inotes.simplenotes",
+      "versions": [
+        "3.8.8"
+      ]
+    },
+    {
+      "name": "Instagram",
+      "package": "com.instagram.android",
+      "versions": [
+        "458.0.0.58.163",
+        "460.0.0.0.30"
+      ]
+    },
+    {
+      "name": "ISS Live Now",
+      "package": "com.nicedayapps.iss_free",
+      "versions": [
+        "8.7.3"
+      ]
+    },
+    {
+      "name": "ITVX",
+      "package": "air.ITVMobilePlayer",
+      "versions": [
+        "17.21.0"
+      ]
+    },
+    {
+      "name": "KFC UK & I",
+      "package": "com.yum.colonelsclub",
+      "versions": [
+        "47.0.0"
+      ]
+    },
+    {
+      "name": "Last.fm",
+      "package": "fm.last.android",
+      "versions": [
+        "2.9"
+      ]
+    },
+    {
+      "name": "Luminar",
+      "package": "com.skylum.luminar",
+      "versions": [
+        "4.6"
+      ]
+    },
+    {
+      "name": "Mantis Gamepad Pro",
+      "package": "app.mantispro.gamepad",
+      "versions": [
+        "3.4.9.3"
+      ]
+    },
+    {
+      "name": "Moises",
+      "package": "ai.moises",
+      "versions": [
+        "2.141.0"
+      ]
+    },
+    {
+      "name": "Morrisons More",
+      "package": "com.morrisons.matchandmore.app",
+      "versions": [
+        "11.2.0"
+      ]
+    },
+    {
+      "name": "Nonogram.com",
+      "package": "com.easybrain.nonogram",
+      "versions": [
+        "5.35.0"
+      ]
+    },
+    {
+      "name": "Notes",
+      "package": "com.inotesapp.inotes",
+      "versions": [
+        "2.2.2",
+        "2.3.0"
+      ]
+    },
+    {
+      "name": "OLX Pakistan",
+      "package": "com.olx.pk",
+      "versions": [
+        "18.13.1"
+      ]
+    },
+    {
+      "name": "Outlook",
+      "package": "com.microsoft.office.outlook",
+      "versions": [
+        "5.2606.0"
+      ]
+    },
+    {
+      "name": "Photo Retouch",
+      "package": "photoeditor.photoretouch.removeobjects.retouch",
+      "versions": [
+        "1.40.101"
+      ]
+    },
+    {
+      "name": "Pika Spot",
+      "package": "com.pika.dynamicisland",
+      "versions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "name": "Plotra",
+      "package": "com.plotra.app",
+      "versions": [
+        "1.1.10"
+      ]
+    },
+    {
+      "name": "Poweramp",
+      "package": "com.maxmpz.audioplayer",
+      "versions": [
+        "build-1031-bundle-play"
+      ]
+    },
+    {
+      "name": "Pratilipi",
+      "package": "com.pratilipi.mobile.android",
+      "versions": [
+        "9.9.0"
+      ]
+    },
+    {
+      "name": "QRHyper",
+      "package": "qrcodegenerator.qrcreator.qrmaker.createqrcode",
+      "versions": [
+        "1.02.77.1112"
+      ]
+    },
+    {
+      "name": "Radarbot",
+      "package": "com.vialsoft.radarbot_free",
+      "versions": [
+        "9.35.29"
+      ]
+    },
+    {
+      "name": "Rain Alarm",
+      "package": "de.mdiener.rain.usa",
+      "versions": [
+        "6.5.0"
+      ]
+    },
+    {
+      "name": "RainViewer",
+      "package": "com.lucky_apps.RainViewer",
+      "versions": [
+        "8.4.1"
+      ]
+    },
+    {
+      "name": "Retro Bowl College",
+      "package": "com.newstargames.retrobowlcollege",
+      "versions": [
+        "1.1.2"
+      ]
+    },
+    {
+      "name": "Rocket Player",
+      "package": "com.jrtstudio.AnotherMusicPlayer",
+      "versions": [
+        "6.3.4"
+      ]
+    },
+    {
+      "name": "Roku Remote",
+      "package": "com.swiftsofts.rokuremote",
+      "versions": [
+        "1.3.2"
+      ]
+    },
+    {
+      "name": "SET: Card Game & Brain Puzzle",
+      "package": "com.zigdonliad.Sets",
+      "versions": [
+        "2.19.3"
+      ]
+    },
+    {
+      "name": "Smart MP3 Tagger",
+      "package": "tageditor.automatictageditor.audiotagging.audioedit.mp3edit",
+      "versions": [
+        "26.8.130"
+      ]
+    },
+    {
+      "name": "Smashy Road 2",
+      "package": "com.rkgames.basisgame",
+      "versions": [
+        "1.45",
+        "1.54"
+      ]
+    },
+    {
+      "name": "Steel Tools",
+      "package": "com.fabora.steeltools",
+      "versions": [
+        "1.0.23"
+      ]
+    },
+    {
+      "name": "Strava",
+      "package": "com.strava",
+      "versions": [
+        "486.11",
+        "486.9"
+      ]
+    },
+    {
+      "name": "Structured",
+      "package": "io.unorderly.structured",
+      "versions": [
+        "4.1.0"
+      ]
+    },
+    {
+      "name": "Subway Surfers",
+      "package": "com.kiloo.subwaysurf",
+      "versions": [
+        "3.70.0",
+        "3.71.0"
+      ]
+    },
+    {
+      "name": "Subway UK & I",
+      "package": "com.subway.mobile.emea.tuki",
+      "versions": [
+        "2.0.8"
+      ]
+    },
+    {
+      "name": "Tasks",
+      "package": "com.tasks.android",
+      "versions": [
+        "3.46.0"
+      ]
+    },
+    {
+      "name": "Test",
+      "package": "com.example.lab2",
+      "versions": [
+        "1.0"
+      ]
+    },
+    {
+      "name": "The Shadow Boxing Workout App",
+      "package": "com.marcgg.boxing",
+      "versions": [
+        "1.13.0"
+      ]
+    },
+    {
+      "name": "Timemark",
+      "package": "com.oceangalaxy.camera.new",
+      "versions": [
+        "v10.0.316"
+      ]
+    },
+    {
+      "name": "TrebEdit",
+      "package": "com.teejay.trebedit",
+      "versions": [
+        "3.6.9"
+      ]
+    },
+    {
+      "name": "TripView Lite",
+      "package": "com.grofsoft.tripview.lite",
+      "versions": [
+        "4.5.6"
+      ]
+    },
+    {
+      "name": "Tuner",
+      "package": "com.studiosol.afinadorlite",
+      "versions": [
+        "3.7.36"
+      ]
+    },
+    {
+      "name": "U TV Player",
+      "package": "uk.co.uktv.dave",
+      "versions": [
+        "11.3.7"
+      ]
+    },
+    {
+      "name": "UNiDAYS",
+      "package": "com.myunidays",
+      "versions": [
+        "10.7.24"
+      ]
+    },
+    {
+      "name": "Unified Remote",
+      "package": "com.Relmtech.Remote",
+      "versions": [
+        "3.25.1"
+      ]
+    },
+    {
+      "name": "Vehico",
+      "package": "com.optimageeks.vehico_app",
+      "versions": [
+        "1.2.38"
+      ]
+    },
+    {
+      "name": "Vid TV",
+      "package": "com.abdelmoataztrans.app",
+      "versions": [
+        "2.0"
+      ]
+    },
+    {
+      "name": "Video Cutter",
+      "package": "com.losslessvideocutter",
+      "versions": [
+        "4.4.6"
+      ]
+    },
+    {
+      "name": "VPN Gate",
+      "package": "com.giamping.sevpn",
+      "versions": [
+        "20261111"
+      ]
+    },
+    {
+      "name": "Web Video Caster",
+      "package": "com.instantbits.cast.webvideo",
+      "versions": [
+        "6.1.0"
+      ]
+    },
+    {
+      "name": "Wetherspoon",
+      "package": "com.wetherspoon.orderandpay",
+      "versions": [
+        "26.0.1"
+      ]
+    },
+    {
+      "name": "Words With Friends 2",
+      "package": "com.zynga.words3",
+      "versions": [
+        "64.00.02"
+      ]
+    },
+    {
+      "name": "WTMP",
+      "package": "com.wtmp.svdsoftware",
+      "versions": [
+        "6.5.3"
+      ]
+    },
+    {
+      "name": "X-plore",
+      "package": "com.lonelycatgames.Xplore",
+      "versions": [
+        "4.52.02"
+      ]
+    },
+    {
+      "name": "Yin Yang Launcher",
+      "package": "com.yinyang.launcher",
+      "versions": [
+        "5.13.1"
+      ]
+    },
+    {
+      "name": "YouTube Music (Wear OS)",
+      "package": "com.google.android.apps.youtube.music",
+      "versions": [
+        "9.45.41-WEAR_RELEASE"
+      ]
+    },
+    {
+      "name": "YPT - Study tracker & Timer",
+      "package": "com.pallo.passiontimerscoped",
+      "versions": [
+        "810.1.26"
+      ]
+    }
+  ]
+}

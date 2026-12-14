@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build a package/version APK link index without downloading APK binaries."""
+import argparse
+import concurrent.futures
 import gzip
 import html
 import json
@@ -35,11 +37,12 @@ SKIP_PATHS = (
     "/pricing", "/category", "/tag", "/page/",
 )
 TRANSIENT_STATUSES = {
-    "blocked", "network_error", "endpoint_error", "parse_error",
+    "blocked", "network_error", "endpoint_error", "parse_error", "unchecked",
 }
+SERVER_SKIP_PROVIDERS = ("apkmirror", "apkcombo", "aptoide", "apkfab", "apkgk")
 STATUS_ORDER = (
     "found", "app_found", "unverified", "not_listed", "blocked",
-    "endpoint_error", "network_error", "parse_error",
+    "endpoint_error", "network_error", "parse_error", "unchecked",
 )
 README_START = "<!-- status:start -->"
 README_END = "<!-- status:end -->"
@@ -1025,7 +1028,57 @@ def update_readme(docs, checked_at, path=None):
     return True
 
 
-def main():
+
+def plan_work(seed_apps, prev_by_package, skip_providers, max_checks):
+    queue = []
+    for app in seed_apps:
+        prev = prev_by_package.get(app["package"], {})
+        for index, provider in enumerate(PROVIDERS):
+            if provider["id"] in skip_providers:
+                continue
+            entries = [prev.get((v, provider["id"])) for v in app["versions"]]
+            if all(e and e.get("status") == "found" for e in entries):
+                continue
+            never = any(e is None or e.get("status") == "unchecked" for e in entries)
+            oldest = min((e.get("checked_at") or "" for e in entries if e), default="")
+            queue.append((0 if never else 1, oldest, app["package"], index, app, provider))
+    queue.sort(key=lambda item: item[:4])
+    if max_checks and max_checks > 0:
+        queue = queue[:max_checks]
+    return [(item[4], item[5]) for item in queue]
+
+
+def run_checks(work):
+    lanes = {}
+    for app, provider in work:
+        lanes.setdefault(provider["id"], []).append((app, provider))
+    results = {}
+
+    def lane(items):
+        for app, provider in items:
+            try:
+                results[(app["package"], provider["id"])] = check_provider(provider, app)
+            except Exception as exc:
+                results[(app["package"], provider["id"])] = {
+                    v: ("parse_error", None, f"{type(exc).__name__}: {exc}")
+                    for v in app["versions"]
+                }
+
+    if lanes:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(lanes)) as pool:
+            list(pool.map(lane, lanes.values()))
+    return results
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-checks", type=int,
+                        default=int(os.environ.get("MAX_CHECKS", "2000")))
+    parser.add_argument("--skip-providers",
+                        default=os.environ.get(
+                            "SKIP_PROVIDERS", ",".join(SERVER_SKIP_PROVIDERS)))
+    args = parser.parse_args(argv)
+    skip_providers = {p.strip() for p in args.skip_providers.split(",") if p.strip()}
     seed = load_json(os.path.join(ROOT, "apps.json"), {"apps": []})
     checked_at = now()
     manifest_apps = []
@@ -1037,19 +1090,47 @@ def main():
             if name.endswith(".json") and name not in seeded:
                 os.remove(os.path.join(apps_dir, name))
                 print(f"removed stale shard apps/{name}")
+    prev_by_package = {}
     for app in seed["apps"]:
-        package = app["package"]
-        out_path = os.path.join(ROOT, "apps", package + ".json")
-        previous = load_json(out_path, {})
-        prev_entries = {}
+        previous = load_json(os.path.join(apps_dir, app["package"] + ".json"), {})
+        prev = {}
         for version, providers in previous.get("versions", {}).items():
             for entry in providers:
-                prev_entries[(version, entry["provider"])] = entry
+                prev[(version, entry["provider"])] = entry
+        prev_by_package[app["package"]] = prev
+    work = plan_work(seed["apps"], prev_by_package, skip_providers, args.max_checks)
+    print(f"checking {len(work)} app/provider pairs "
+          f"({len(seed['apps'])} apps, skip={sorted(skip_providers)}, "
+          f"max_checks={args.max_checks})")
+    results = run_checks(work)
+    for app in seed["apps"]:
+        package = app["package"]
+        out_path = os.path.join(apps_dir, package + ".json")
+        prev_entries = prev_by_package[package]
         versions_out = {version: [] for version in app["versions"]}
         for provider in PROVIDERS:
-            results = check_provider(provider, app)
+            checked = results.get((package, provider["id"]))
             for version in app["versions"]:
-                status, url, evidence = results[version]
+                old = prev_entries.get((version, provider["id"]))
+                if checked is None:
+                    if old:
+                        entry = dict(old)
+                    else:
+                        reason = ("checked from Chrome extension / PC checker, "
+                                  "not from server" if provider["id"] in skip_providers
+                                  else "queued for a later run")
+                        entry = {
+                            "provider": provider["id"],
+                            "provider_name": provider["name"],
+                            "host": provider["host"],
+                            "status": "unchecked",
+                            "url": None,
+                            "evidence": reason,
+                            "checked_at": checked_at,
+                        }
+                    versions_out[version].append(entry)
+                    continue
+                status, url, evidence = checked[version]
                 entry = {
                     "provider": provider["id"],
                     "provider_name": provider["name"],
@@ -1059,7 +1140,6 @@ def main():
                     "evidence": evidence,
                     "checked_at": checked_at,
                 }
-                old = prev_entries.get((version, provider["id"]))
                 if status in TRANSIENT_STATUSES and old and old.get("status") == "found":
                     entry = dict(old)
                     entry["checked_at"] = checked_at

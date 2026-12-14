@@ -427,3 +427,42 @@ class TemplateTests(unittest.TestCase):
         ):
             result = fetch_index.check_provider(provider, app)
         self.assertEqual(result["458.0.0.58.163"][0], "unverified")
+
+
+class ScalingTests(unittest.TestCase):
+    def test_plan_work_skips_found_and_skipped_providers(self):
+        apps = [{"name": "A", "package": "com.a", "versions": ["1.0"]}]
+        prev = {"com.a": {
+            ("1.0", "uptodown"): {"status": "found", "checked_at": "2026-01-01T00:00:00Z"},
+        }}
+        work = fetch_index.plan_work(apps, prev, {"apkmirror"}, 0)
+        ids = [provider["id"] for _, provider in work]
+        self.assertNotIn("uptodown", ids)
+        self.assertNotIn("apkmirror", ids)
+        self.assertEqual(len(ids), len(fetch_index.PROVIDERS) - 2)
+
+    def test_plan_work_cap_prioritizes_never_checked(self):
+        apps = [
+            {"name": "A", "package": "com.a", "versions": ["1.0"]},
+            {"name": "B", "package": "com.b", "versions": ["1.0"]},
+        ]
+        prev = {"com.a": {
+            ("1.0", p["id"]): {"status": "blocked", "checked_at": "2026-01-01T00:00:00Z"}
+            for p in fetch_index.PROVIDERS
+        }, "com.b": {}}
+        work = fetch_index.plan_work(apps, prev, set(), 3)
+        self.assertEqual([app["package"] for app, _ in work], ["com.b"] * 3)
+
+    def test_seed_extract_dedupes_and_skips_any_version_only(self):
+        import seed_from_bundle
+        patch_list = {"version": "1", "patches": [
+            {"compatiblePackages": [
+                {"packageName": "com.a", "name": "A",
+                 "targets": [{"version": "1.0"}, {"version": "1.0"}, {"version": None}]},
+                {"packageName": "com.b", "name": "B",
+                 "targets": [{"version": None}]},
+            ]},
+        ]}
+        seeded, skipped = seed_from_bundle.extract_apps(patch_list)
+        self.assertEqual(seeded, [{"name": "A", "package": "com.a", "versions": ["1.0"]}])
+        self.assertEqual(skipped, ["com.b"])

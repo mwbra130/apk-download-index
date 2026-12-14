@@ -10,7 +10,11 @@ Manifest: https://mwbra130.github.io/apk-download-index/manifest.json
 
 ## How it updates
 
-A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries every provider in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, rewrites the provider status section below when a status changes, commits any changes, and deploys the JSON to GitHub Pages.
+A GitHub Actions workflow runs daily at 06:17 UTC and on manual dispatch. It runs `fetch_index.py`, which reads the seed list in `apps.json`, queries providers in `providers.py` for each app, writes one JSON file per app under `apps/` plus `manifest.json`, rewrites the provider status section below when a status changes, commits any changes, and deploys the JSON to GitHub Pages.
+
+The seed list is generated from a Morphe bundle's `patches-list.json` by `seed_from_bundle.py` (every compatible package with its concrete target versions; any-version-only apps are skipped and printed). Regenerate with `python3 seed_from_bundle.py path/to/patches-list.json`; existing extra entries such as the Instagram test app are kept.
+
+Scaling: app/provider pairs already `found` for every version are skipped, never-checked pairs go first, then the oldest checks, capped per run (`--max-checks`, default 2000; manual dispatch can change it). Providers run in parallel lanes, one lane per provider host, sequential and paced inside each lane, so per-host request rate stays polite while a full pass finishes in minutes. The five providers that block datacenter IPs (APKMirror, APKCombo, Aptoide, APKFab, APKGk) are skipped server-side by default (`--skip-providers` overrides) and checked instead from the maintainer's real Chrome profile by the extension/PC checker; until then their entries read `unchecked`.
 
 Fetching is polite and bounded: at most six requests per provider per app (title search, optional package-ID fallback, then up to four candidate app/version pages), one second between requests, 15 second timeouts, a clear user agent, and no APK binary downloads.
 
@@ -26,6 +30,7 @@ Statuses:
 - `endpoint_error` — configured URL returned 404/410, an unexpected HTTP response, or a provider-side 5xx error.
 - `network_error` — DNS, connection, or timeout failure.
 - `parse_error` — empty, invalid, or unexpected response content.
+- `unchecked` — queued for a later run, or checked only from the Chrome extension / PC checker because the provider blocks server IPs.
 
 A previously `found` link is retained when a later check has a transient failure (`blocked`, `network_error`, `endpoint_error`, or `parse_error`). For APKMirror, the fetcher is RSS-first: with cached slugs from `slug_cache.json` it checks the app feed (`/apk/{developer}/{slug}/feed/`), then the developer feed, then the public WordPress search RSS endpoint (`/feed/?s=APP`). A feed item from APKMirror itself linking the exact version release page counts as `found` evidence even when the release page itself is challenge-blocked; when the release page loads, the exact APK/APKM variant link is extracted instead. Slugs are learned from real APKMirror links and cached permanently in `slug_cache.json`, never guessed. If RSS has no matching release, it falls back to the standard public HTML search (`?s=`), an app page's own `/feed/` endpoint, and the advanced release-search route, then a search-index lookup whose secondhand evidence is only ever marked `unverified`, never `found`. APKMirror requests use a 5–10 second randomized pause. If APKMirror returns HTTP 403/Cloudflare challenge on all public routes, the result remains `blocked`; a user-agent change, longer schedule, or CLI wrapper cannot guarantee access. The fetcher does not replay browser cookies, impersonate browser TLS fingerprints, rotate proxies, or attempt to defeat access controls. `apkeep` (EFForg/apkeep) does not currently list APKMirror as a supported source: its documented sources are Google Play, APKPure, and F-Droid, so it is not a drop-in APKMirror metadata resolver. The suggested `apkmd` project has not been independently verified and is not integrated. Providers that block datacenter IPs (APKMirror first) are also checked once a day from the maintainer's own PC through a private checker repo, using this repo's own fetcher and the same `found` rules; verified results are merged back here and retained through later blocked checks.
 
@@ -60,7 +65,7 @@ A phone or helper app fetches only the one small file for the package it needs, 
 
 ## Provider status
 
-Seed app: Instagram (`com.instagram.android`), versions 458.0.0.58.163 and 460.0.0.0.30, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
+Seeded from the Morphe Tests bundle v1.79.296 (92 apps, 101 versions) plus Instagram (`com.instagram.android`, 458.0.0.58.163 and 460.0.0.0.30) as the test app: 93 apps, 103 versions. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
 Statuses as of 2026-12-14T02:02:48Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
