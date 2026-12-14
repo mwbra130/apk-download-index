@@ -1,17 +1,17 @@
 {
   "name": "Instagram",
   "package": "com.instagram.android",
-  "updated_at": "2026-12-14T01:59:52Z",
+  "updated_at": "2026-12-14T02:01:38Z",
   "versions": {
     "458.0.0.58.163": [
       {
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "blocked",
-        "url": null,
-        "evidence": "app: HTTP 403: automated request denied or rate limited; developer: HTTP 403: automated request denied or rate limited; search: HTTP 403: automated request denied or rate limited; public search routes unavailable: HTTP 403: automated request denied or rate limited; fallback: HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-14T01:59:52Z"
+        "status": "found",
+        "url": "https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/instagram-458-0-0-58-163-3-android-apk-download/",
+        "evidence": "exact package and version verified in real Chrome; release discovered through APKMirror RSS feed",
+        "checked_at": "2026-12-14T02:01:38Z"
       },
       {
         "provider": "uptodown",
@@ -190,10 +190,10 @@
         "provider": "apkmirror",
         "provider_name": "APKMirror",
         "host": "apkmirror.com",
-        "status": "blocked",
+        "status": "not_listed",
         "url": null,
-        "evidence": "app: HTTP 403: automated request denied or rate limited; developer: HTTP 403: automated request denied or rate limited; search: HTTP 403: automated request denied or rate limited; public search routes unavailable: HTTP 403: automated request denied or rate limited; fallback: HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-14T01:59:52Z"
+        "evidence": "no exact version release found in APKMirror feeds from real Chrome",
+        "checked_at": "2026-12-14T02:01:38Z"
       },
       {
         "provider": "uptodown",

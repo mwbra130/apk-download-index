@@ -63,16 +63,16 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seed app: Instagram (`com.instagram.android`), versions 458.0.0.58.163 and 460.0.0.0.30, picked as the test app because nearly every provider lists it. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-13T23:51:02Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-14T02:01:38Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### Instagram (`com.instagram.android`)
 
-- 458.0.0.58.163: 3 found, 3 app_found, 4 not_listed, 5 blocked, 5 network_error
-- 460.0.0.0.30: 1 found, 5 app_found, 4 not_listed, 5 blocked, 5 network_error
+- 458.0.0.58.163: 4 found, 3 app_found, 4 not_listed, 4 blocked, 5 network_error
+- 460.0.0.0.30: 1 found, 5 app_found, 5 not_listed, 4 blocked, 5 network_error
 
 | Provider | Host | 458.0.0.58.163 | 460.0.0.0.30 |
 | --- | --- | --- | --- |
-| APKMirror | apkmirror.com | blocked | blocked |
+| APKMirror | apkmirror.com | [found](https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/instagram-458-0-0-58-163-3-android-apk-download/) | not_listed |
 | Uptodown | uptodown.com | [found](https://instagram.en.uptodown.com/android/versions) | [found](https://instagram.en.uptodown.com/android/versions) |
 | APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163) | [app_found](https://apkpure.com/instagram-app/com.instagram.android) |
 | APKCombo | apkcombo.com | blocked | blocked |
