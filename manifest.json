@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T02:01:38Z",
+  "generated_at": "2026-12-14T02:02:48Z",
   "provider_count": 20,
   "providers": [
     {
@@ -152,7 +152,7 @@
         "460.0.0.0.30"
       ],
       "file": "apps/com.instagram.android.json",
-      "found_links": 5
+      "found_links": 4
     }
   ]
 }
