@@ -1055,14 +1055,28 @@ def run_checks(work):
     results = {}
 
     def lane(items):
+        consecutive_dead = 0
         for app, provider in items:
-            try:
-                results[(app["package"], provider["id"])] = check_provider(provider, app)
-            except Exception as exc:
+            if consecutive_dead >= 8:
                 results[(app["package"], provider["id"])] = {
+                    v: ("network_error", None,
+                        "provider unreachable from server; circuit breaker "
+                        "skipped after 8 consecutive network errors this run")
+                    for v in app["versions"]
+                }
+                continue
+            try:
+                result = check_provider(provider, app)
+            except Exception as exc:
+                result = {
                     v: ("parse_error", None, f"{type(exc).__name__}: {exc}")
                     for v in app["versions"]
                 }
+            results[(app["package"], provider["id"])] = result
+            if all(status == "network_error" for status, _, _ in result.values()):
+                consecutive_dead += 1
+            else:
+                consecutive_dead = 0
 
     if lanes:
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(lanes)) as pool:

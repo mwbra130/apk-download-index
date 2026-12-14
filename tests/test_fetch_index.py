@@ -466,3 +466,20 @@ class ScalingTests(unittest.TestCase):
         seeded, skipped = seed_from_bundle.extract_apps(patch_list)
         self.assertEqual(seeded, [{"name": "A", "package": "com.a", "versions": ["1.0"]}])
         self.assertEqual(skipped, ["com.b"])
+
+    def test_lane_circuit_breaker_after_dead_provider(self):
+        apps = [{"name": str(i), "package": f"com.x{i}", "versions": ["1.0"]}
+                for i in range(12)]
+        provider = fetch_index.PROVIDERS[0]
+        calls = []
+
+        def dead(prov, app):
+            calls.append(app["package"])
+            return {"1.0": ("network_error", None, "dns")}
+
+        with patch.object(fetch_index, "check_provider", side_effect=dead):
+            results = fetch_index.run_checks([(app, provider) for app in apps])
+        self.assertEqual(len(calls), 8)
+        self.assertEqual(len(results), 12)
+        self.assertIn("circuit breaker",
+                      results[("com.x11", provider["id"])]["1.0"][2])
