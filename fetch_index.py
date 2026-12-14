@@ -418,6 +418,18 @@ def remember_apkmirror_slugs(app, url):
 
 
 def apkmirror_search_index_links(app, version):
+    query = f'apkmirror {app["name"]} {version} release'
+    url = "https://search.brave.com/search?q=" + urllib.parse.quote(query)
+    status, final_url, body, error = fetch(url)
+    time.sleep(DELAY)
+    failure, _ = classify_response(status, body, error)
+    if not failure:
+        links = []
+        for path in re.findall(r"apkmirror\.com(/apk/[^/\s\"']+/[^/\s\"']+/[^/\s\"']+-release)/?", body):
+            if version_in(path, version):
+                links.append("https://www.apkmirror.com" + path + "/")
+        if links:
+            return list(dict.fromkeys(links))
     query = f'site:apkmirror.com/apk/ "{app["name"]} {version}"'
     url = "https://www.bing.com/search?format=rss&q=" + urllib.parse.quote(query)
     status, final_url, body, error = fetch(url, accept="application/rss+xml,*/*")

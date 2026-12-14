@@ -422,7 +422,7 @@ class TemplateTests(unittest.TestCase):
             "fetch_index.fetch", side_effect=[
                 (403, "https://www.apkmirror.com/?s=Instagram", "Just a moment...", None),
                 (403, "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=Instagram", "Just a moment...", None),
-                (200, "https://www.bing.com/search?format=rss", bing, None),
+                (200, "https://search.brave.com/search", bing, None),
             ]
         ):
             result = fetch_index.check_provider(provider, app)
