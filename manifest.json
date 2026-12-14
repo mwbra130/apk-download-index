@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T02:02:48Z",
+  "generated_at": "2026-12-14T02:47:26Z",
   "provider_count": 20,
   "providers": [
     {
@@ -145,6 +145,353 @@
   ],
   "apps": [
     {
+      "name": "1DM: Browser & Video Download",
+      "package": "idm.internet.download.manager",
+      "versions": [
+        "20.0"
+      ],
+      "file": "apps/idm.internet.download.manager.json",
+      "found_links": 2
+    },
+    {
+      "name": "2 Player Games",
+      "package": "com.JindoBlu.TwoPlayerGamesChallenge",
+      "versions": [
+        "7.21.3"
+      ],
+      "file": "apps/com.JindoBlu.TwoPlayerGamesChallenge.json",
+      "found_links": 2
+    },
+    {
+      "name": "Access Dots",
+      "package": "you.in.spark.access.dots",
+      "versions": [
+        "AD_4.6_BETA"
+      ],
+      "file": "apps/you.in.spark.access.dots.json",
+      "found_links": 3
+    },
+    {
+      "name": "AdGuard VPN",
+      "package": "com.adguard.vpn",
+      "versions": [
+        "2.17.3"
+      ],
+      "file": "apps/com.adguard.vpn.json",
+      "found_links": 1
+    },
+    {
+      "name": "Alarmy",
+      "package": "droom.sleepIfUCan",
+      "versions": [
+        "26.42.0"
+      ],
+      "file": "apps/droom.sleepIfUCan.json",
+      "found_links": 2
+    },
+    {
+      "name": "Always On Edge",
+      "package": "com.used.aoe",
+      "versions": [
+        "9.8.0"
+      ],
+      "file": "apps/com.used.aoe.json",
+      "found_links": 3
+    },
+    {
+      "name": "aodNotify",
+      "package": "com.jamworks.alwaysondisplay",
+      "versions": [
+        "6.10"
+      ],
+      "file": "apps/com.jamworks.alwaysondisplay.json",
+      "found_links": 3
+    },
+    {
+      "name": "App Finder",
+      "package": "scadica.aq",
+      "versions": [
+        "1.5.1"
+      ],
+      "file": "apps/scadica.aq.json",
+      "found_links": 2
+    },
+    {
+      "name": "Beauty Frame",
+      "package": "com.torukmakto.beautyframe",
+      "versions": [
+        "1.5.0"
+      ],
+      "file": "apps/com.torukmakto.beautyframe.json",
+      "found_links": 1
+    },
+    {
+      "name": "BookMyShow",
+      "package": "com.bt.bms",
+      "versions": [
+        "18.3.3"
+      ],
+      "file": "apps/com.bt.bms.json",
+      "found_links": 1
+    },
+    {
+      "name": "BusinessX",
+      "package": "com.shrey_businessx.android",
+      "versions": [
+        "6.5.2"
+      ],
+      "file": "apps/com.shrey_businessx.android.json",
+      "found_links": 1
+    },
+    {
+      "name": "Call Recorder",
+      "package": "org.skvalex.cr",
+      "versions": [
+        "3.6.9"
+      ],
+      "file": "apps/org.skvalex.cr.json",
+      "found_links": 0
+    },
+    {
+      "name": "Carista",
+      "package": "com.prizmos.carista",
+      "versions": [
+        "10.1.2",
+        "8.4"
+      ],
+      "file": "apps/com.prizmos.carista.json",
+      "found_links": 2
+    },
+    {
+      "name": "ChatGPT",
+      "package": "com.openai.chatgpt",
+      "versions": [
+        "1.2026.321"
+      ],
+      "file": "apps/com.openai.chatgpt.json",
+      "found_links": 2
+    },
+    {
+      "name": "ContentCam",
+      "package": "app.contentcam.android",
+      "versions": [
+        "2.8.0"
+      ],
+      "file": "apps/app.contentcam.android.json",
+      "found_links": 2
+    },
+    {
+      "name": "Costco UK",
+      "package": "intl.costco.com.mobile.uk",
+      "versions": [
+        "3.38.0"
+      ],
+      "file": "apps/intl.costco.com.mobile.uk.json",
+      "found_links": 2
+    },
+    {
+      "name": "Cricfy TV",
+      "package": "com.cricfytv.sports",
+      "versions": [
+        "7.5"
+      ],
+      "file": "apps/com.cricfytv.sports.json",
+      "found_links": 0
+    },
+    {
+      "name": "Cronometer",
+      "package": "com.cronometer.android.gold",
+      "versions": [
+        "4.60.4"
+      ],
+      "file": "apps/com.cronometer.android.gold.json",
+      "found_links": 3
+    },
+    {
+      "name": "Crossy Road",
+      "package": "com.yodo1.crossyroad",
+      "versions": [
+        "7.14.0"
+      ],
+      "file": "apps/com.yodo1.crossyroad.json",
+      "found_links": 3
+    },
+    {
+      "name": "Digital To Printable",
+      "package": "com.educate.pdfconverter",
+      "versions": [
+        "4.0.2"
+      ],
+      "file": "apps/com.educate.pdfconverter.json",
+      "found_links": 1
+    },
+    {
+      "name": "DiskWala",
+      "package": "com.diskwalaapp",
+      "versions": [
+        "27.3"
+      ],
+      "file": "apps/com.diskwalaapp.json",
+      "found_links": 2
+    },
+    {
+      "name": "Dividend Tracker: Stock Market",
+      "package": "com.divtracker.stockapp",
+      "versions": [
+        "1.37.1"
+      ],
+      "file": "apps/com.divtracker.stockapp.json",
+      "found_links": 1
+    },
+    {
+      "name": "Drapes",
+      "package": "com.codeswitch.drapes",
+      "versions": [
+        "3.9.3"
+      ],
+      "file": "apps/com.codeswitch.drapes.json",
+      "found_links": 3
+    },
+    {
+      "name": "DroidCam",
+      "package": "com.dev47apps.obsdroidcam",
+      "versions": [
+        "10.0"
+      ],
+      "file": "apps/com.dev47apps.obsdroidcam.json",
+      "found_links": 3
+    },
+    {
+      "name": "Echo",
+      "package": "com.hapibits.soundlift",
+      "versions": [
+        "9.7"
+      ],
+      "file": "apps/com.hapibits.soundlift.json",
+      "found_links": 1
+    },
+    {
+      "name": "Floabuzz",
+      "package": "com.masdim.floabuzz",
+      "versions": [
+        "1.0.5"
+      ],
+      "file": "apps/com.masdim.floabuzz.json",
+      "found_links": 2
+    },
+    {
+      "name": "FORScan Lite",
+      "package": "com.astech.forscanlite",
+      "versions": [
+        "1.5.31"
+      ],
+      "file": "apps/com.astech.forscanlite.json",
+      "found_links": 0
+    },
+    {
+      "name": "FreeYourMusic",
+      "package": "com.freeyourmusic.stamp",
+      "versions": [
+        "11.3.0"
+      ],
+      "file": "apps/com.freeyourmusic.stamp.json",
+      "found_links": 2
+    },
+    {
+      "name": "Games In One - Watch Games",
+      "package": "com.MustBeFun.GamesInOneWatchGames",
+      "versions": [
+        "0.4.5"
+      ],
+      "file": "apps/com.MustBeFun.GamesInOneWatchGames.json",
+      "found_links": 1
+    },
+    {
+      "name": "GoAtlas",
+      "package": "app.goatlas.mobile",
+      "versions": [
+        "1.12.2"
+      ],
+      "file": "apps/app.goatlas.mobile.json",
+      "found_links": 0
+    },
+    {
+      "name": "Google Maps",
+      "package": "com.google.android.apps.maps",
+      "versions": [
+        "26.43.05.1002020710",
+        "26.44.06.1006895251",
+        "26.47.00.1022347503",
+        "26.48.00.1027729593"
+      ],
+      "file": "apps/com.google.android.apps.maps.json",
+      "found_links": 8
+    },
+    {
+      "name": "Google Messages",
+      "package": "com.google.android.apps.messaging",
+      "versions": [
+        "messages.android_20261020_00_RC01.phone_dynamic"
+      ],
+      "file": "apps/com.google.android.apps.messaging.json",
+      "found_links": 1
+    },
+    {
+      "name": "Gradient Weather",
+      "package": "com.subtlesignals.gradientweather",
+      "versions": [
+        "1.1.1",
+        "1.3.4"
+      ],
+      "file": "apps/com.subtlesignals.gradientweather.json",
+      "found_links": 3
+    },
+    {
+      "name": "Happy Color",
+      "package": "com.pixel.art.coloring.color.number",
+      "versions": [
+        "2.24.1"
+      ],
+      "file": "apps/com.pixel.art.coloring.color.number.json",
+      "found_links": 1
+    },
+    {
+      "name": "Hermit",
+      "package": "com.chimbori.hermitcrab",
+      "versions": [
+        "31.8.0"
+      ],
+      "file": "apps/com.chimbori.hermitcrab.json",
+      "found_links": 2
+    },
+    {
+      "name": "Image Search Classic",
+      "package": "com.freresmensah.imagesearch_classic",
+      "versions": [
+        "1.1.6"
+      ],
+      "file": "apps/com.freresmensah.imagesearch_classic.json",
+      "found_links": 1
+    },
+    {
+      "name": "Imposter",
+      "package": "at.vucak.impostor",
+      "versions": [
+        "5.0.0"
+      ],
+      "file": "apps/at.vucak.impostor.json",
+      "found_links": 2
+    },
+    {
+      "name": "iNotes",
+      "package": "com.inotes.simplenotes",
+      "versions": [
+        "3.8.8"
+      ],
+      "file": "apps/com.inotes.simplenotes.json",
+      "found_links": 0
+    },
+    {
       "name": "Instagram",
       "package": "com.instagram.android",
       "versions": [
@@ -153,6 +500,496 @@
       ],
       "file": "apps/com.instagram.android.json",
       "found_links": 4
+    },
+    {
+      "name": "ISS Live Now",
+      "package": "com.nicedayapps.iss_free",
+      "versions": [
+        "8.7.3"
+      ],
+      "file": "apps/com.nicedayapps.iss_free.json",
+      "found_links": 3
+    },
+    {
+      "name": "ITVX",
+      "package": "air.ITVMobilePlayer",
+      "versions": [
+        "17.21.0"
+      ],
+      "file": "apps/air.ITVMobilePlayer.json",
+      "found_links": 3
+    },
+    {
+      "name": "KFC UK & I",
+      "package": "com.yum.colonelsclub",
+      "versions": [
+        "47.0.0"
+      ],
+      "file": "apps/com.yum.colonelsclub.json",
+      "found_links": 2
+    },
+    {
+      "name": "Last.fm",
+      "package": "fm.last.android",
+      "versions": [
+        "2.9"
+      ],
+      "file": "apps/fm.last.android.json",
+      "found_links": 3
+    },
+    {
+      "name": "Luminar",
+      "package": "com.skylum.luminar",
+      "versions": [
+        "4.6"
+      ],
+      "file": "apps/com.skylum.luminar.json",
+      "found_links": 2
+    },
+    {
+      "name": "Mantis Gamepad Pro",
+      "package": "app.mantispro.gamepad",
+      "versions": [
+        "3.4.9.3"
+      ],
+      "file": "apps/app.mantispro.gamepad.json",
+      "found_links": 3
+    },
+    {
+      "name": "Moises",
+      "package": "ai.moises",
+      "versions": [
+        "2.141.0"
+      ],
+      "file": "apps/ai.moises.json",
+      "found_links": 3
+    },
+    {
+      "name": "Morrisons More",
+      "package": "com.morrisons.matchandmore.app",
+      "versions": [
+        "11.2.0"
+      ],
+      "file": "apps/com.morrisons.matchandmore.app.json",
+      "found_links": 1
+    },
+    {
+      "name": "Nonogram.com",
+      "package": "com.easybrain.nonogram",
+      "versions": [
+        "5.35.0"
+      ],
+      "file": "apps/com.easybrain.nonogram.json",
+      "found_links": 3
+    },
+    {
+      "name": "Notes",
+      "package": "com.inotesapp.inotes",
+      "versions": [
+        "2.2.2",
+        "2.3.0"
+      ],
+      "file": "apps/com.inotesapp.inotes.json",
+      "found_links": 5
+    },
+    {
+      "name": "OLX Pakistan",
+      "package": "com.olx.pk",
+      "versions": [
+        "18.13.1"
+      ],
+      "file": "apps/com.olx.pk.json",
+      "found_links": 1
+    },
+    {
+      "name": "Outlook",
+      "package": "com.microsoft.office.outlook",
+      "versions": [
+        "5.2606.0"
+      ],
+      "file": "apps/com.microsoft.office.outlook.json",
+      "found_links": 1
+    },
+    {
+      "name": "Photo Retouch",
+      "package": "photoeditor.photoretouch.removeobjects.retouch",
+      "versions": [
+        "1.40.101"
+      ],
+      "file": "apps/photoeditor.photoretouch.removeobjects.retouch.json",
+      "found_links": 2
+    },
+    {
+      "name": "Pika Spot",
+      "package": "com.pika.dynamicisland",
+      "versions": [
+        "1.5.2"
+      ],
+      "file": "apps/com.pika.dynamicisland.json",
+      "found_links": 2
+    },
+    {
+      "name": "Plotra",
+      "package": "com.plotra.app",
+      "versions": [
+        "1.1.10"
+      ],
+      "file": "apps/com.plotra.app.json",
+      "found_links": 1
+    },
+    {
+      "name": "Poweramp",
+      "package": "com.maxmpz.audioplayer",
+      "versions": [
+        "build-1031-bundle-play"
+      ],
+      "file": "apps/com.maxmpz.audioplayer.json",
+      "found_links": 2
+    },
+    {
+      "name": "Pratilipi",
+      "package": "com.pratilipi.mobile.android",
+      "versions": [
+        "9.9.0"
+      ],
+      "file": "apps/com.pratilipi.mobile.android.json",
+      "found_links": 2
+    },
+    {
+      "name": "QRHyper",
+      "package": "qrcodegenerator.qrcreator.qrmaker.createqrcode",
+      "versions": [
+        "1.02.77.1112"
+      ],
+      "file": "apps/qrcodegenerator.qrcreator.qrmaker.createqrcode.json",
+      "found_links": 1
+    },
+    {
+      "name": "Radarbot",
+      "package": "com.vialsoft.radarbot_free",
+      "versions": [
+        "9.35.29"
+      ],
+      "file": "apps/com.vialsoft.radarbot_free.json",
+      "found_links": 3
+    },
+    {
+      "name": "Rain Alarm",
+      "package": "de.mdiener.rain.usa",
+      "versions": [
+        "6.5.0"
+      ],
+      "file": "apps/de.mdiener.rain.usa.json",
+      "found_links": 1
+    },
+    {
+      "name": "RainViewer",
+      "package": "com.lucky_apps.RainViewer",
+      "versions": [
+        "8.4.1"
+      ],
+      "file": "apps/com.lucky_apps.RainViewer.json",
+      "found_links": 3
+    },
+    {
+      "name": "Retro Bowl College",
+      "package": "com.newstargames.retrobowlcollege",
+      "versions": [
+        "1.1.2"
+      ],
+      "file": "apps/com.newstargames.retrobowlcollege.json",
+      "found_links": 2
+    },
+    {
+      "name": "Rocket Player",
+      "package": "com.jrtstudio.AnotherMusicPlayer",
+      "versions": [
+        "6.3.4"
+      ],
+      "file": "apps/com.jrtstudio.AnotherMusicPlayer.json",
+      "found_links": 2
+    },
+    {
+      "name": "Roku Remote",
+      "package": "com.swiftsofts.rokuremote",
+      "versions": [
+        "1.3.2"
+      ],
+      "file": "apps/com.swiftsofts.rokuremote.json",
+      "found_links": 1
+    },
+    {
+      "name": "SET: Card Game & Brain Puzzle",
+      "package": "com.zigdonliad.Sets",
+      "versions": [
+        "2.19.3"
+      ],
+      "file": "apps/com.zigdonliad.Sets.json",
+      "found_links": 1
+    },
+    {
+      "name": "Smart MP3 Tagger",
+      "package": "tageditor.automatictageditor.audiotagging.audioedit.mp3edit",
+      "versions": [
+        "26.8.130"
+      ],
+      "file": "apps/tageditor.automatictageditor.audiotagging.audioedit.mp3edit.json",
+      "found_links": 2
+    },
+    {
+      "name": "Smashy Road 2",
+      "package": "com.rkgames.basisgame",
+      "versions": [
+        "1.45",
+        "1.54"
+      ],
+      "file": "apps/com.rkgames.basisgame.json",
+      "found_links": 6
+    },
+    {
+      "name": "Steel Tools",
+      "package": "com.fabora.steeltools",
+      "versions": [
+        "1.0.23"
+      ],
+      "file": "apps/com.fabora.steeltools.json",
+      "found_links": 1
+    },
+    {
+      "name": "Strava",
+      "package": "com.strava",
+      "versions": [
+        "486.11",
+        "486.9"
+      ],
+      "file": "apps/com.strava.json",
+      "found_links": 2
+    },
+    {
+      "name": "Structured",
+      "package": "io.unorderly.structured",
+      "versions": [
+        "4.1.0"
+      ],
+      "file": "apps/io.unorderly.structured.json",
+      "found_links": 3
+    },
+    {
+      "name": "Subway Surfers",
+      "package": "com.kiloo.subwaysurf",
+      "versions": [
+        "3.70.0",
+        "3.71.0"
+      ],
+      "file": "apps/com.kiloo.subwaysurf.json",
+      "found_links": 4
+    },
+    {
+      "name": "Subway UK & I",
+      "package": "com.subway.mobile.emea.tuki",
+      "versions": [
+        "2.0.8"
+      ],
+      "file": "apps/com.subway.mobile.emea.tuki.json",
+      "found_links": 1
+    },
+    {
+      "name": "Tasks",
+      "package": "com.tasks.android",
+      "versions": [
+        "3.46.0"
+      ],
+      "file": "apps/com.tasks.android.json",
+      "found_links": 3
+    },
+    {
+      "name": "Test",
+      "package": "com.example.lab2",
+      "versions": [
+        "1.0"
+      ],
+      "file": "apps/com.example.lab2.json",
+      "found_links": 0
+    },
+    {
+      "name": "The Shadow Boxing Workout App",
+      "package": "com.marcgg.boxing",
+      "versions": [
+        "1.13.0"
+      ],
+      "file": "apps/com.marcgg.boxing.json",
+      "found_links": 2
+    },
+    {
+      "name": "Timemark",
+      "package": "com.oceangalaxy.camera.new",
+      "versions": [
+        "v10.0.316"
+      ],
+      "file": "apps/com.oceangalaxy.camera.new.json",
+      "found_links": 0
+    },
+    {
+      "name": "TrebEdit",
+      "package": "com.teejay.trebedit",
+      "versions": [
+        "3.6.9"
+      ],
+      "file": "apps/com.teejay.trebedit.json",
+      "found_links": 3
+    },
+    {
+      "name": "TripView Lite",
+      "package": "com.grofsoft.tripview.lite",
+      "versions": [
+        "4.5.6"
+      ],
+      "file": "apps/com.grofsoft.tripview.lite.json",
+      "found_links": 3
+    },
+    {
+      "name": "Tuner",
+      "package": "com.studiosol.afinadorlite",
+      "versions": [
+        "3.7.36"
+      ],
+      "file": "apps/com.studiosol.afinadorlite.json",
+      "found_links": 2
+    },
+    {
+      "name": "U TV Player",
+      "package": "uk.co.uktv.dave",
+      "versions": [
+        "11.3.7"
+      ],
+      "file": "apps/uk.co.uktv.dave.json",
+      "found_links": 2
+    },
+    {
+      "name": "UNiDAYS",
+      "package": "com.myunidays",
+      "versions": [
+        "10.7.24"
+      ],
+      "file": "apps/com.myunidays.json",
+      "found_links": 2
+    },
+    {
+      "name": "Unified Remote",
+      "package": "com.Relmtech.Remote",
+      "versions": [
+        "3.25.1"
+      ],
+      "file": "apps/com.Relmtech.Remote.json",
+      "found_links": 3
+    },
+    {
+      "name": "Vehico",
+      "package": "com.optimageeks.vehico_app",
+      "versions": [
+        "1.2.38"
+      ],
+      "file": "apps/com.optimageeks.vehico_app.json",
+      "found_links": 1
+    },
+    {
+      "name": "Vid TV",
+      "package": "com.abdelmoataztrans.app",
+      "versions": [
+        "2.0"
+      ],
+      "file": "apps/com.abdelmoataztrans.app.json",
+      "found_links": 1
+    },
+    {
+      "name": "Video Cutter",
+      "package": "com.losslessvideocutter",
+      "versions": [
+        "4.4.6"
+      ],
+      "file": "apps/com.losslessvideocutter.json",
+      "found_links": 1
+    },
+    {
+      "name": "VPN Gate",
+      "package": "com.giamping.sevpn",
+      "versions": [
+        "20261111"
+      ],
+      "file": "apps/com.giamping.sevpn.json",
+      "found_links": 0
+    },
+    {
+      "name": "Web Video Caster",
+      "package": "com.instantbits.cast.webvideo",
+      "versions": [
+        "6.1.0"
+      ],
+      "file": "apps/com.instantbits.cast.webvideo.json",
+      "found_links": 3
+    },
+    {
+      "name": "Wetherspoon",
+      "package": "com.wetherspoon.orderandpay",
+      "versions": [
+        "26.0.1"
+      ],
+      "file": "apps/com.wetherspoon.orderandpay.json",
+      "found_links": 2
+    },
+    {
+      "name": "Words With Friends 2",
+      "package": "com.zynga.words3",
+      "versions": [
+        "64.00.02"
+      ],
+      "file": "apps/com.zynga.words3.json",
+      "found_links": 3
+    },
+    {
+      "name": "WTMP",
+      "package": "com.wtmp.svdsoftware",
+      "versions": [
+        "6.5.3"
+      ],
+      "file": "apps/com.wtmp.svdsoftware.json",
+      "found_links": 1
+    },
+    {
+      "name": "X-plore",
+      "package": "com.lonelycatgames.Xplore",
+      "versions": [
+        "4.52.02"
+      ],
+      "file": "apps/com.lonelycatgames.Xplore.json",
+      "found_links": 1
+    },
+    {
+      "name": "Yin Yang Launcher",
+      "package": "com.yinyang.launcher",
+      "versions": [
+        "5.13.1"
+      ],
+      "file": "apps/com.yinyang.launcher.json",
+      "found_links": 1
+    },
+    {
+      "name": "YouTube Music (Wear OS)",
+      "package": "com.google.android.apps.youtube.music",
+      "versions": [
+        "9.45.41-WEAR_RELEASE"
+      ],
+      "file": "apps/com.google.android.apps.youtube.music.json",
+      "found_links": 0
+    },
+    {
+      "name": "YPT - Study tracker & Timer",
+      "package": "com.pallo.passiontimerscoped",
+      "versions": [
+        "810.1.26"
+      ],
+      "file": "apps/com.pallo.passiontimerscoped.json",
+      "found_links": 2
     }
   ]
 }

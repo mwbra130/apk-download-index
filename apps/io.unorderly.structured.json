@@ -1,0 +1,189 @@
+{
+  "name": "Structured",
+  "package": "io.unorderly.structured",
+  "updated_at": "2026-12-14T02:47:26Z",
+  "versions": {
+    "4.1.0": [
+      {
+        "provider": "apkmirror",
+        "provider_name": "APKMirror",
+        "host": "apkmirror.com",
+        "status": "unchecked",
+        "url": null,
+        "evidence": "checked from Chrome extension / PC checker, not from server",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "uptodown",
+        "provider_name": "Uptodown",
+        "host": "uptodown.com",
+        "status": "found",
+        "url": "https://structured-daily-planner.en.uptodown.com/android",
+        "evidence": "exact package and requested version verified on this app/version page",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkpure",
+        "provider_name": "APKPure",
+        "host": "apkpure.com",
+        "status": "found",
+        "url": "https://apkpure.com/structured-daily-planner/io.unorderly.structured/download/4.1.0",
+        "evidence": "exact APKPure /{slug}/{package}/download/{version} page verified",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkcombo",
+        "provider_name": "APKCombo",
+        "host": "apkcombo.com",
+        "status": "unchecked",
+        "url": null,
+        "evidence": "checked from Chrome extension / PC checker, not from server",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkcube",
+        "provider_name": "APKCube",
+        "host": "apkcube.com",
+        "status": "found",
+        "url": "https://apkcube.com/structured-daily-planner/io.unorderly.structured/old-versions",
+        "evidence": "template URL verified: exact package and version on provider page",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "aptoide",
+        "provider_name": "Aptoide",
+        "host": "aptoide.com",
+        "status": "unchecked",
+        "url": null,
+        "evidence": "checked from Chrome extension / PC checker, not from server",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "fdroid",
+        "provider_name": "F-Droid",
+        "host": "f-droid.org",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package page template returned 404",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "github",
+        "provider_name": "GitHub Releases",
+        "host": "github.com",
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkfab",
+        "provider_name": "APKFab",
+        "host": "apkfab.com",
+        "status": "unchecked",
+        "url": null,
+        "evidence": "checked from Chrome extension / PC checker, not from server",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkfollow",
+        "provider_name": "APKFollow",
+        "host": "apkfollow.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkshub",
+        "provider_name": "APKsHub",
+        "host": "apkshub.com",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "title and package searches loaded, but no app-detail link was found",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkdl",
+        "provider_name": "APKDl",
+        "host": "apkdl.in",
+        "status": "network_error",
+        "url": null,
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apksupport",
+        "provider_name": "APKSupport",
+        "host": "apksupport.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkmonk",
+        "provider_name": "APKMonk",
+        "host": "apkmonk.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkhere",
+        "provider_name": "APKHere",
+        "host": "apkhere.com",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "title and package searches loaded, but no app-detail link was found",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "androidapksfree",
+        "provider_name": "AndroidAPKsFree",
+        "host": "androidapksfree.com",
+        "status": "endpoint_error",
+        "url": null,
+        "evidence": "HTTP 404: configured endpoint is missing or retired",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "evozi",
+        "provider_name": "Evozi APK Downloader",
+        "host": "evozi.com",
+        "status": "app_found",
+        "url": "https://apps.evozi.com/apk-downloader/?id=io.unorderly.structured",
+        "evidence": "template URL verified exact package; requested version not on page",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "mi9",
+        "provider_name": "Mi9",
+        "host": "mi9.com",
+        "status": "network_error",
+        "url": null,
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "apkgk",
+        "provider_name": "APKGk",
+        "host": "apkgk.com",
+        "status": "unchecked",
+        "url": null,
+        "evidence": "checked from Chrome extension / PC checker, not from server",
+        "checked_at": "2026-12-14T02:47:26Z"
+      },
+      {
+        "provider": "izzyondroid",
+        "provider_name": "IzzyOnDroid",
+        "host": "izzysoft.de",
+        "status": "not_listed",
+        "url": null,
+        "evidence": "package is not in this repository",
+        "checked_at": "2026-12-14T02:47:26Z"
+      }
+    ]
+  }
+}

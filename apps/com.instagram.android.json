@@ -1,7 +1,7 @@
 {
   "name": "Instagram",
   "package": "com.instagram.android",
-  "updated_at": "2026-12-14T02:02:48Z",
+  "updated_at": "2026-12-14T02:47:26Z",
   "versions": {
     "458.0.0.58.163": [
       {
@@ -20,7 +20,7 @@
         "status": "app_found",
         "url": "https://instagram.en.uptodown.com/android",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkpure",
@@ -29,7 +29,7 @@
         "status": "found",
         "url": "https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163",
         "evidence": "exact APKPure /{slug}/{package}/download/{version} page verified",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkcombo",
@@ -47,7 +47,7 @@
         "status": "found",
         "url": "https://apkcube.com/instagram/com.instagram.android",
         "evidence": "template URL verified: exact package and version on provider page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "aptoide",
@@ -65,16 +65,16 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package page template returned 404",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "github",
         "provider_name": "GitHub Releases",
         "host": "github.com",
-        "status": "app_found",
-        "url": "https://github.com/reverseengineeringer/com.instagram.android",
-        "evidence": "package-matching repository found; requested version not verified",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkfab",
@@ -91,8 +91,8 @@
         "host": "apkfollow.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkshub",
@@ -101,7 +101,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkdl",
@@ -109,8 +109,8 @@
         "host": "apkdl.in",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno 101] Network is unreachable",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apksupport",
@@ -118,8 +118,8 @@
         "host": "apksupport.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkmonk",
@@ -127,8 +127,8 @@
         "host": "apkmonk.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -5] No address associated with hostname",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkhere",
@@ -137,7 +137,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "androidapksfree",
@@ -146,7 +146,7 @@
         "status": "app_found",
         "url": "https://instagram.androidapks.com/",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "evozi",
@@ -155,7 +155,7 @@
         "status": "app_found",
         "url": "https://apps.evozi.com/apk-downloader/?id=com.instagram.android",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "mi9",
@@ -163,8 +163,8 @@
         "host": "mi9.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -2] Name or service not known",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkgk",
@@ -182,7 +182,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package is not in this repository",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       }
     ],
     "460.0.0.0.30": [
@@ -202,7 +202,7 @@
         "status": "found",
         "url": "https://instagram.en.uptodown.com/android/versions",
         "evidence": "template URL verified: exact package and version on provider page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkpure",
@@ -211,7 +211,7 @@
         "status": "app_found",
         "url": "https://apkpure.com/instagram-app/com.instagram.android",
         "evidence": "APKPure app and package verified, but exact version page did not verify",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkcombo",
@@ -229,7 +229,7 @@
         "status": "app_found",
         "url": "https://apkcube.com/instagram/com.instagram.android",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "aptoide",
@@ -247,16 +247,16 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package page template returned 404",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "github",
         "provider_name": "GitHub Releases",
         "host": "github.com",
-        "status": "app_found",
-        "url": "https://github.com/reverseengineeringer/com.instagram.android",
-        "evidence": "package-matching repository found; requested version not verified",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "status": "blocked",
+        "url": null,
+        "evidence": "HTTP 403: automated request denied or rate limited",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkfab",
@@ -273,8 +273,8 @@
         "host": "apkfollow.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkshub",
@@ -283,7 +283,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkdl",
@@ -291,8 +291,8 @@
         "host": "apkdl.in",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno 101] Network is unreachable",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apksupport",
@@ -300,8 +300,8 @@
         "host": "apksupport.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -3] Temporary failure in name resolution",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkmonk",
@@ -309,8 +309,8 @@
         "host": "apkmonk.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -5] No address associated with hostname",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkhere",
@@ -319,7 +319,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "androidapksfree",
@@ -328,7 +328,7 @@
         "status": "app_found",
         "url": "https://instagram.androidapks.com/",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "evozi",
@@ -337,7 +337,7 @@
         "status": "app_found",
         "url": "https://apps.evozi.com/apk-downloader/?id=com.instagram.android",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "mi9",
@@ -345,8 +345,8 @@
         "host": "mi9.com",
         "status": "network_error",
         "url": null,
-        "evidence": "URLError: [Errno -2] Name or service not known",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
+        "checked_at": "2026-12-14T02:47:26Z"
       },
       {
         "provider": "apkgk",
@@ -364,7 +364,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package is not in this repository",
-        "checked_at": "2026-12-14T02:02:48Z"
+        "checked_at": "2026-12-14T02:47:26Z"
       }
     ]
   }
