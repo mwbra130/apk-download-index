@@ -68,11 +68,11 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seeded from the Morphe Tests bundle v1.79.296 (92 apps, 101 versions) plus Instagram (`com.instagram.android`, 458.0.0.58.163 and 460.0.0.0.30) as the test app: 93 apps, 103 versions. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-16T02:23:37Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### 1DM: Browser & Video Download (`idm.internet.download.manager`)
 
-- 20.0: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 20.0: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 20.0 |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/1dm-browser-video-download/idm.internet.download.manager) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/idm.internet.download.manager.adm.lite) |
@@ -126,7 +126,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Access Dots (`you.in.spark.access.dots`)
 
-- AD_4.6_BETA: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- AD_4.6_BETA: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | AD_4.6_BETA |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/access-dots-ios-cam-mic-gps/you.in.spark.access.dots) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -180,7 +180,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Alarmy (`droom.sleepIfUCan`)
 
-- 26.42.0: 2 found, 3 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 26.42.0: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 26.42.0 |
 | --- | --- | --- |
@@ -191,7 +191,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/alarmy-alarm-clock-sleep/droom.sleepIfUCan) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/droom.sleepIfUCan) |
@@ -234,7 +234,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### aodNotify (`com.jamworks.alwaysondisplay`)
 
-- 6.10: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 6.10: 3 found, 2 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 6.10 |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/notification-light-for-samsung/com.jamworks.alwaysondisplay) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.jamworks.alwaysondisplay) |
@@ -261,7 +261,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### App Finder (`scadica.aq`)
 
-- 1.5.1: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.5.1: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.5.1 |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/app-finder/scadica.aq) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -478,7 +478,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Costco UK (`intl.costco.com.mobile.uk`)
 
-- 3.38.0: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.38.0: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 3.38.0 |
 | --- | --- | --- |
@@ -489,7 +489,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/costco-wholesale-uk/intl.costco.com.mobile.uk) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -505,7 +505,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Cricfy TV (`com.cricfytv.sports`)
 
-- 7.5: 0 found, 1 app_found, 1 unverified, 6 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 7.5: 0 found, 1 app_found, 1 unverified, 7 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 7.5 |
 | --- | --- | --- |
@@ -516,7 +516,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [unverified](https://apkcube.com/cricfy-tv/com.cricfyapp.testmangamo) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -559,7 +559,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Crossy Road (`com.yodo1.crossyroad`)
 
-- 7.14.0: 3 found, 3 app_found, 4 not_listed, 5 network_error, 5 unchecked
+- 7.14.0: 3 found, 3 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
 
 | Provider | Host | 7.14.0 |
 | --- | --- | --- |
@@ -570,7 +570,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/crossy-road/com.yodo1.crossyroad/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.yodo1.crossyroad) |
@@ -721,7 +721,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Echo (`com.hapibits.soundlift`)
 
-- 9.7: 1 found, 3 app_found, 1 unverified, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 9.7: 1 found, 3 app_found, 1 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 9.7 |
 | --- | --- | --- |
@@ -732,7 +732,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/apk-downloader?url=com.hapibits.soundlift) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [unverified](https://apkshub.com/app/uk.co.projectneon.echo) |
@@ -802,7 +802,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### FreeYourMusic (`com.freeyourmusic.stamp`)
 
-- 11.3.0: 2 found, 3 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 11.3.0: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 11.3.0 |
 | --- | --- | --- |
@@ -813,7 +813,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/freeyourmusic-move-playlists/com.freeyourmusic.stamp) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.freeyourmusic.stamp) |
@@ -883,10 +883,10 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Google Maps (`com.google.android.apps.maps`)
 
-- 26.43.05.1002020710: 1 found, 6 app_found, 3 not_listed, 5 network_error, 5 unchecked
-- 26.44.06.1006895251: 2 found, 5 app_found, 3 not_listed, 5 network_error, 5 unchecked
-- 26.47.00.1022347503: 2 found, 5 app_found, 3 not_listed, 5 network_error, 5 unchecked
-- 26.48.00.1027729593: 3 found, 4 app_found, 3 not_listed, 5 network_error, 5 unchecked
+- 26.43.05.1002020710: 1 found, 5 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- 26.44.06.1006895251: 2 found, 4 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- 26.47.00.1022347503: 2 found, 4 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- 26.48.00.1027729593: 3 found, 3 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
 
 | Provider | Host | 26.43.05.1002020710 | 26.44.06.1006895251 | 26.47.00.1022347503 | 26.48.00.1027729593 |
 | --- | --- | --- | --- | --- | --- |
@@ -897,7 +897,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/google-maps/com.google.android.apps.maps) | [app_found](https://apkcube.com/google-maps/com.google.android.apps.maps) | [app_found](https://apkcube.com/google-maps/com.google.android.apps.maps) | [found](https://apkcube.com/google-maps/com.google.android.apps.maps/old-versions) |
 | Aptoide | aptoide.com | unchecked | unchecked | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed | not_listed | not_listed |
-| GitHub Releases | github.com | [app_found](https://github.com/Shay72188/apk) | [app_found](https://github.com/Shay72188/apk) | [app_found](https://github.com/Shay72188/apk) | [app_found](https://github.com/Shay72188/apk) |
+| GitHub Releases | github.com | blocked | blocked | blocked | blocked |
 | APKFab | apkfab.com | unchecked | unchecked | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error | network_error | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.google.android.apps.mapslite) | [app_found](https://apkshub.com/app/com.google.android.apps.mapslite) | [app_found](https://apkshub.com/app/com.google.android.apps.mapslite) | [app_found](https://apkshub.com/app/com.google.android.apps.mapslite) |
@@ -913,7 +913,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Google Messages (`com.google.android.apps.messaging`)
 
-- messages.android_20261020_00_RC01.phone_dynamic: 1 found, 5 app_found, 4 not_listed, 5 network_error, 5 unchecked
+- messages.android_20261020_00_RC01.phone_dynamic: 1 found, 5 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
 
 | Provider | Host | messages.android_20261020_00_RC01.phone_dynamic |
 | --- | --- | --- |
@@ -924,7 +924,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/google-messages/com.google.android.apps.messaging) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.google.android.apps.messaging) |
@@ -940,8 +940,8 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Gradient Weather (`com.subtlesignals.gradientweather`)
 
-- 1.1.1: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 1.3.4: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.1: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.3.4: 2 found, 1 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.1.1 | 1.3.4 |
 | --- | --- | --- | --- |
@@ -952,7 +952,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/gradient-weather/com.subtlesignals.gradientweather) | [found](https://apkcube.com/gradient-weather/com.subtlesignals.gradientweather/old-versions) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | not_listed | not_listed |
@@ -1022,7 +1022,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Image Search Classic (`com.freresmensah.imagesearch_classic`)
 
-- 1.1.6: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.6: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.1.6 |
 | --- | --- | --- |
@@ -1033,7 +1033,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/image-search-pro-hd-classic/com.freresmensah.imagesearch_classic) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1076,7 +1076,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### iNotes (`com.inotes.simplenotes`)
 
-- 3.8.8: 0 found, 2 app_found, 1 unverified, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.8.8: 0 found, 2 app_found, 1 unverified, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 3.8.8 |
 | --- | --- | --- |
@@ -1087,7 +1087,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/inotes-simple-notes-widget/com.inotes.simplenotes) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1103,19 +1103,19 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Instagram (`com.instagram.android`)
 
-- 458.0.0.58.163: 3 found, 3 app_found, 4 not_listed, 5 blocked, 5 network_error
-- 460.0.0.0.30: 1 found, 4 app_found, 4 not_listed, 6 blocked, 5 network_error
+- 458.0.0.58.163: 3 found, 4 app_found, 4 not_listed, 4 blocked, 5 network_error
+- 460.0.0.0.30: 0 found, 6 app_found, 4 not_listed, 5 blocked, 5 network_error
 
 | Provider | Host | 458.0.0.58.163 | 460.0.0.0.30 |
 | --- | --- | --- | --- |
 | APKMirror | apkmirror.com | [found](https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/instagram-458-0-0-58-163-3-android-apk-download/) | blocked |
-| Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [found](https://instagram.en.uptodown.com/android/versions) |
+| Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [app_found](https://instagram.en.uptodown.com/android) |
 | APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163) | [app_found](https://apkpure.com/instagram-app/com.instagram.android) |
 | APKCombo | apkcombo.com | blocked | blocked |
 | APKCube | apkcube.com | [found](https://apkcube.com/instagram/com.instagram.android/old-versions) | [app_found](https://apkcube.com/instagram/com.instagram.android) |
 | Aptoide | aptoide.com | blocked | blocked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | [app_found](https://github.com/reverseengineeringer/com.instagram.android) | [app_found](https://github.com/reverseengineeringer/com.instagram.android) |
 | APKFab | apkfab.com | blocked | blocked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | not_listed | not_listed |
@@ -1185,7 +1185,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### KFC UK & I (`com.yum.colonelsclub`)
 
-- 47.0.0: 2 found, 1 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 47.0.0: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 47.0.0 |
 | --- | --- | --- |
@@ -1196,7 +1196,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/kfc-uki-order-and-delivery/com.yum.colonelsclub) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1212,7 +1212,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Last.fm (`fm.last.android`)
 
-- 2.9: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.9: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 2.9 |
 | --- | --- | --- |
@@ -1223,7 +1223,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/last-fm/fm.last.android) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1374,8 +1374,8 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Notes (`com.inotesapp.inotes`)
 
-- 2.2.2: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 2.3.0: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.2.2: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.3.0: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 2.2.2 | 2.3.0 |
 | --- | --- | --- | --- |
@@ -1386,7 +1386,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/notekit-notes-to-do-list/com.inotesapp.inotes/old-versions) | [found](https://apkcube.com/notekit-notes-to-do-list/com.inotesapp.inotes) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | not_listed | not_listed |
@@ -1591,7 +1591,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### QRHyper (`qrcodegenerator.qrcreator.qrmaker.createqrcode`)
 
-- 1.02.77.1112: 1 found, 3 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.02.77.1112: 1 found, 3 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.02.77.1112 |
 | --- | --- | --- |
@@ -1602,7 +1602,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/qr-code-generator-qrhyper/qrcodegenerator.qrcreator.qrmaker.createqrcode) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/qrcodegenerator.qrcreator.qrmaker.createqrcode.pro) |
@@ -1645,7 +1645,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Rain Alarm (`de.mdiener.rain.usa`)
 
-- 6.5.0: 1 found, 2 app_found, 1 unverified, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 6.5.0: 1 found, 2 app_found, 1 unverified, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 6.5.0 |
 | --- | --- | --- |
@@ -1656,7 +1656,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/rain-alarm/de.mdiener.rain.usa) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/de.mdiener.rain.usa) |
@@ -1672,7 +1672,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### RainViewer (`com.lucky_apps.RainViewer`)
 
-- 8.4.1: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 8.4.1: 3 found, 2 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 8.4.1 |
 | --- | --- | --- |
@@ -1683,7 +1683,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/rainviewer-live-weather-radar/com.lucky_apps.RainViewer/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.lucky_apps.RainViewer) |
@@ -1726,7 +1726,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Rocket Player (`com.jrtstudio.AnotherMusicPlayer`)
 
-- 6.3.4: 2 found, 2 app_found, 1 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 6.3.4: 2 found, 2 app_found, 1 unverified, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 6.3.4 |
 | --- | --- | --- |
@@ -1737,7 +1737,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/rocket-music-player/com.jrtstudio.AnotherMusicPlayer) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.jrtstudio.AnotherMusicPlayer) |
@@ -1753,7 +1753,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Roku Remote (`com.swiftsofts.rokuremote`)
 
-- 1.3.2: 1 found, 2 app_found, 1 unverified, 3 not_listed, 2 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.3.2: 1 found, 2 app_found, 1 unverified, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.3.2 |
 | --- | --- | --- |
@@ -1764,7 +1764,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/remote-for-roku-tv/com.swiftsofts.rokuremote) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | blocked |
@@ -1780,7 +1780,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### SET: Card Game & Brain Puzzle (`com.zigdonliad.Sets`)
 
-- 2.19.3: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.19.3: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 2.19.3 |
 | --- | --- | --- |
@@ -1791,7 +1791,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/set-card-game-brain-puzzle/com.zigdonliad.Sets) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1807,7 +1807,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Smart MP3 Tagger (`tageditor.automatictageditor.audiotagging.audioedit.mp3edit`)
 
-- 26.8.130: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 26.8.130: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 26.8.130 |
 | --- | --- | --- |
@@ -1818,7 +1818,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/smart-mp3-tag-editor/tageditor.automatictageditor.audiotagging.audioedit.mp3edit) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/tageditor.automatictageditor.audiotagging.audioedit.mp3edit) |
@@ -1862,7 +1862,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Steel Tools (`com.fabora.steeltools`)
 
-- 1.0.23: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.0.23: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.0.23 |
 | --- | --- | --- |
@@ -1873,7 +1873,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/fabora-steel-weight-calculator/com.fabora.steeltools) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1944,8 +1944,8 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Subway Surfers (`com.kiloo.subwaysurf`)
 
-- 3.70.0: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 3.71.0: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.70.0: 2 found, 4 app_found, 3 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.71.0: 2 found, 4 app_found, 3 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 3.70.0 | 3.71.0 |
 | --- | --- | --- | --- |
@@ -1956,7 +1956,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/subway-surfers/com.kiloo.subwaysurf) | [app_found](https://apkcube.com/subway-surfers/com.kiloo.subwaysurf) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | [app_found](https://github.com/maarsalien/frida-com.kiloo.subwaysurf-mod-menu) | [app_found](https://github.com/maarsalien/frida-com.kiloo.subwaysurf-mod-menu) |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.kiloo.subwaysurf) | [app_found](https://apkshub.com/app/com.kiloo.subwaysurf) |
@@ -1972,7 +1972,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Subway UK & I (`com.subway.mobile.emea.tuki`)
 
-- 2.0.8: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.0.8: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 2.0.8 |
 | --- | --- | --- |
@@ -1983,7 +1983,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/subway-uk-i/com.subway.mobile.emea.tuki) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -1999,7 +1999,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Tasks (`com.tasks.android`)
 
-- 3.46.0: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.46.0: 3 found, 2 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 3.46.0 |
 | --- | --- | --- |
@@ -2010,7 +2010,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/tasks-to-do-list-reminders/com.tasks.android) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.tasks.android) |
@@ -2026,7 +2026,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Test (`com.example.lab2`)
 
-- 1.0: 0 found, 1 app_found, 3 unverified, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.0: 0 found, 1 app_found, 3 unverified, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 1.0 |
 | --- | --- | --- |
@@ -2037,7 +2037,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [unverified](https://apkcube.com/testnow-crowdtesting/io.test.android) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.internet.speedtest.check.wifi.meter) |
@@ -2134,7 +2134,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### TripView Lite (`com.grofsoft.tripview.lite`)
 
-- 4.5.6: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.5.6: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 4.5.6 |
 | --- | --- | --- |
@@ -2145,7 +2145,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/tripview-lite/com.grofsoft.tripview.lite) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -2188,7 +2188,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### U TV Player (`uk.co.uktv.dave`)
 
-- 11.3.7: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 11.3.7: 2 found, 1 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 11.3.7 |
 | --- | --- | --- |
@@ -2199,7 +2199,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/u-tv-player-stream-watch/uk.co.uktv.dave) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -2242,7 +2242,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Unified Remote (`com.Relmtech.Remote`)
 
-- 3.25.1: 3 found, 2 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.25.1: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 3.25.1 |
 | --- | --- | --- |
@@ -2253,7 +2253,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/unified-remote/com.Relmtech.Remote) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.Relmtech.RemotePaid) |
@@ -2323,7 +2323,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Video Cutter (`com.losslessvideocutter`)
 
-- 4.4.6: 1 found, 2 app_found, 2 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.4.6: 1 found, 2 app_found, 2 unverified, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 4.4.6 |
 | --- | --- | --- |
@@ -2334,7 +2334,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/lossless-video-cutter/com.losslessvideocutter) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.clogica.videoeditor) |
@@ -2350,7 +2350,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### VPN Gate (`com.giamping.sevpn`)
 
-- 20261111: 0 found, 2 app_found, 2 unverified, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 20261111: 0 found, 2 app_found, 2 unverified, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 20261111 |
 | --- | --- | --- |
@@ -2361,7 +2361,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/vpn-gate-software-ethernet/com.giamping.sevpn) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.ciloxtech.vpngateads) |
@@ -2377,7 +2377,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Web Video Caster (`com.instantbits.cast.webvideo`)
 
-- 6.1.0: 3 found, 3 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- 6.1.0: 3 found, 3 app_found, 4 not_listed, 5 network_error, 5 unchecked
 
 | Provider | Host | 6.1.0 |
 | --- | --- | --- |
@@ -2388,7 +2388,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/web-video-cast-browser-to-tv/com.instantbits.cast.webvideo/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.instantbits.cast.webvideo) |
@@ -2431,7 +2431,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Words With Friends 2 (`com.zynga.words3`)
 
-- 64.00.02: 3 found, 2 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 64.00.02: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 64.00.02 |
 | --- | --- | --- |
@@ -2442,7 +2442,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/words-with-friends-word-game/com.zynga.words3) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.zynga.words3) |
@@ -2485,7 +2485,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### X-plore (`com.lonelycatgames.Xplore`)
 
-- 4.52.02: 1 found, 4 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.52.02: 1 found, 4 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 4.52.02 |
 | --- | --- | --- |
@@ -2496,7 +2496,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/x-plore-file-manager/com.lonelycatgames.Xplore) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.lonelycatgames.Xplore) |
@@ -2512,7 +2512,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### Yin Yang Launcher (`com.yinyang.launcher`)
 
-- 5.13.1: 1 found, 2 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 5.13.1: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 5.13.1 |
 | --- | --- | --- |
@@ -2523,7 +2523,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/yin-yang-minimalist-launcher/com.yinyang.launcher) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -2539,7 +2539,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 
 ### YouTube Music (Wear OS) (`com.google.android.apps.youtube.music`)
 
-- 9.45.41-WEAR_RELEASE: 0 found, 6 app_found, 4 not_listed, 5 network_error, 5 unchecked
+- 9.45.41-WEAR_RELEASE: 0 found, 6 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
 
 | Provider | Host | 9.45.41-WEAR_RELEASE |
 | --- | --- | --- |
@@ -2550,7 +2550,7 @@ Statuses as of 2026-12-15T01:54:44Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/youtube-music/com.google.android.apps.youtube.music) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/apk/music-audio) |
