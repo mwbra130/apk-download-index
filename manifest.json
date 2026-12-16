@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:23:37Z",
+  "generated_at": "2026-12-16T17:18:17Z",
   "provider_count": 20,
   "providers": [
     {
@@ -471,7 +471,7 @@
         "1.1.6"
       ],
       "file": "apps/com.freresmensah.imagesearch_classic.json",
-      "found_links": 1
+      "found_links": 2
     },
     {
       "name": "Imposter",
@@ -744,7 +744,7 @@
         "1.54"
       ],
       "file": "apps/com.rkgames.basisgame.json",
-      "found_links": 6
+      "found_links": 5
     },
     {
       "name": "Steel Tools",

@@ -1,7 +1,7 @@
 {
   "name": "Smashy Road 2",
   "package": "com.rkgames.basisgame",
-  "updated_at": "2026-12-16T02:23:37Z",
+  "updated_at": "2026-12-16T17:18:17Z",
   "versions": {
     "1.45": [
       {
@@ -47,7 +47,7 @@
         "status": "app_found",
         "url": "https://apkcube.com/smashy-road-wanted-2/com.rkgames.basisgame",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "aptoide",
@@ -65,7 +65,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package page template returned 404",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "github",
@@ -74,7 +74,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkfab",
@@ -92,16 +92,16 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkshub",
         "provider_name": "APKsHub",
         "host": "apkshub.com",
-        "status": "found",
-        "url": "https://apkshub.com/down/com.rkgames.basisgame_1.45_free",
-        "evidence": "exact package and requested version verified on this app/version page",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "status": "not_listed",
+        "url": null,
+        "evidence": "no candidate app page could be verified",
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkdl",
@@ -110,7 +110,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apksupport",
@@ -119,7 +119,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkmonk",
@@ -128,7 +128,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkhere",
@@ -137,7 +137,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "androidapksfree",
@@ -146,7 +146,7 @@
         "status": "endpoint_error",
         "url": null,
         "evidence": "HTTP 404: configured endpoint is missing or retired",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "evozi",
@@ -155,7 +155,7 @@
         "status": "app_found",
         "url": "https://apps.evozi.com/apk-downloader/?id=com.rkgames.basisgame",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "mi9",
@@ -164,7 +164,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkgk",
@@ -182,7 +182,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package is not in this repository",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       }
     ],
     "1.54": [
@@ -229,7 +229,7 @@
         "status": "found",
         "url": "https://apkcube.com/smashy-road-wanted-2/com.rkgames.basisgame",
         "evidence": "template URL verified: exact package and version on provider page",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "aptoide",
@@ -247,7 +247,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package page template returned 404",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "github",
@@ -256,7 +256,7 @@
         "status": "blocked",
         "url": null,
         "evidence": "HTTP 403: automated request denied or rate limited",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkfab",
@@ -274,16 +274,16 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkshub",
         "provider_name": "APKsHub",
         "host": "apkshub.com",
-        "status": "app_found",
-        "url": "https://apkshub.com/app/com.rkgames.basisgame",
-        "evidence": "exact package verified on app page; requested version not listed there",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "status": "not_listed",
+        "url": null,
+        "evidence": "no candidate app page could be verified",
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkdl",
@@ -292,7 +292,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apksupport",
@@ -301,7 +301,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkmonk",
@@ -310,7 +310,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkhere",
@@ -319,7 +319,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "title and package searches loaded, but no app-detail link was found",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "androidapksfree",
@@ -328,7 +328,7 @@
         "status": "endpoint_error",
         "url": null,
         "evidence": "HTTP 404: configured endpoint is missing or retired",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "evozi",
@@ -337,7 +337,7 @@
         "status": "app_found",
         "url": "https://apps.evozi.com/apk-downloader/?id=com.rkgames.basisgame",
         "evidence": "template URL verified exact package; requested version not on page",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "mi9",
@@ -346,7 +346,7 @@
         "status": "network_error",
         "url": null,
         "evidence": "provider unreachable from server; circuit breaker skipped after 8 consecutive network errors this run",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       },
       {
         "provider": "apkgk",
@@ -364,7 +364,7 @@
         "status": "not_listed",
         "url": null,
         "evidence": "package is not in this repository",
-        "checked_at": "2026-12-16T02:23:37Z"
+        "checked_at": "2026-12-16T17:18:17Z"
       }
     ]
   }
