@@ -68,11 +68,11 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seeded from the Morphe Tests bundle v1.79.296 (92 apps, 101 versions) plus Instagram (`com.instagram.android`, 458.0.0.58.163 and 460.0.0.0.30) as the test app: 93 apps, 103 versions. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-17T13:12:57Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### 1DM: Browser & Video Download (`idm.internet.download.manager`)
 
-- 20.0: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 20.0: 2 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 20.0 |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -95,11 +95,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=idm.internet.download.manager) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### 2 Player Games (`com.JindoBlu.TwoPlayerGamesChallenge`)
 
-- 7.21.3: 2 found, 1 app_found, 1 unverified, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 7.21.3: 2 found, 1 app_found, 1 unverified, 4 not_listed, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 7.21.3 |
 | --- | --- | --- |
@@ -122,11 +122,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.JindoBlu.TwoPlayerGamesChallenge) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Access Dots (`you.in.spark.access.dots`)
 
-- AD_4.6_BETA: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- AD_4.6_BETA: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | AD_4.6_BETA |
 | --- | --- | --- |
@@ -137,10 +137,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/access-dots-ios-cam-mic-gps/you.in.spark.access.dots) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -149,11 +149,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=you.in.spark.access.dots) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### AdGuard VPN (`com.adguard.vpn`)
 
-- 2.17.3: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.17.3: 1 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.17.3 |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -176,11 +176,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.adguard.vpn) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Alarmy (`droom.sleepIfUCan`)
 
-- 26.42.0: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 26.42.0: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 26.42.0 |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/droom.sleepIfUCan.pro) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -203,11 +203,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=droom.sleepIfUCan) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Always On Edge (`com.used.aoe`)
 
-- 9.8.0: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 9.8.0: 3 found, 2 app_found, 3 not_listed, 1 blocked, 6 network_error, 5 unchecked
 
 | Provider | Host | 9.8.0 |
 | --- | --- | --- |
@@ -221,7 +221,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -230,11 +230,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.used.aoe) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### aodNotify (`com.jamworks.alwaysondisplay`)
 
-- 6.10: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 6.10: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.10 |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/notification-light-for-samsung/com.jamworks.alwaysondisplay) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | endpoint_error |
@@ -257,11 +257,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.jamworks.alwaysondisplay) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### App Finder (`scadica.aq`)
 
-- 1.5.1: 2 found, 2 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.5.1: 2 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.5.1 |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/app-finder/scadica.aq) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
@@ -284,11 +284,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=scadica.aq) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Beauty Frame (`com.torukmakto.beautyframe`)
 
-- 1.5.0: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.5.0: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.5.0 |
 | --- | --- | --- |
@@ -311,11 +311,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.torukmakto.beautyframe) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### BookMyShow (`com.bt.bms`)
 
-- 18.3.3: 1 found, 2 app_found, 1 unverified, 4 not_listed, 2 blocked, 5 network_error, 5 unchecked
+- 18.3.3: 1 found, 2 app_found, 1 unverified, 3 not_listed, 2 blocked, 6 network_error, 5 unchecked
 
 | Provider | Host | 18.3.3 |
 | --- | --- | --- |
@@ -338,11 +338,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.bt.bms) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### BusinessX (`com.shrey_businessx.android`)
 
-- 6.5.2: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 6.5.2: 1 found, 2 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.5.2 |
 | --- | --- | --- |
@@ -351,33 +351,6 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKPure | apkpure.com | [found](https://apkpure.com/daily-sales-profit-inventory/com.shrey_businessx.android/download/6.5.2) |
 | APKCombo | apkcombo.com | unchecked |
 | APKCube | apkcube.com | [app_found](https://apkcube.com/daily-sales-profit-inventory/com.shrey_businessx.android) |
-| Aptoide | aptoide.com | unchecked |
-| F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
-| APKFab | apkfab.com | unchecked |
-| APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
-| APKDl | apkdl.in | network_error |
-| APKSupport | apksupport.com | network_error |
-| APKMonk | apkmonk.com | network_error |
-| APKHere | apkhere.com | not_listed |
-| AndroidAPKsFree | androidapksfree.com | endpoint_error |
-| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) |
-| Mi9 | mi9.com | network_error |
-| APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
-
-### Call Recorder (`org.skvalex.cr`)
-
-- 3.6.9: 0 found, 3 app_found, 1 unverified, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
-
-| Provider | Host | 3.6.9 |
-| --- | --- | --- |
-| APKMirror | apkmirror.com | unchecked |
-| Uptodown | uptodown.com | [unverified](https://call-recorder.en.uptodown.com/android) |
-| APKPure | apkpure.com | [app_found](https://apkpure.com/call-recorder-skvalex/org.skvalex.cr) |
-| APKCombo | apkcombo.com | unchecked |
-| APKCube | apkcube.com | [app_found](https://apkcube.com/call-recorder-skvalex/org.skvalex.cr) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
 | GitHub Releases | github.com | not_listed |
@@ -389,15 +362,42 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKMonk | apkmonk.com | network_error |
 | APKHere | apkhere.com | not_listed |
 | AndroidAPKsFree | androidapksfree.com | endpoint_error |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.shrey_businessx.android) |
+| Mi9 | mi9.com | network_error |
+| APKGk | apkgk.com | unchecked |
+| IzzyOnDroid | izzysoft.de | network_error |
+
+### Call Recorder (`org.skvalex.cr`)
+
+- 3.6.9: 0 found, 3 app_found, 1 unverified, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
+
+| Provider | Host | 3.6.9 |
+| --- | --- | --- |
+| APKMirror | apkmirror.com | unchecked |
+| Uptodown | uptodown.com | [unverified](https://call-recorder.en.uptodown.com/android) |
+| APKPure | apkpure.com | [app_found](https://apkpure.com/call-recorder-skvalex/org.skvalex.cr) |
+| APKCombo | apkcombo.com | unchecked |
+| APKCube | apkcube.com | [app_found](https://apkcube.com/call-recorder-skvalex/org.skvalex.cr) |
+| Aptoide | aptoide.com | unchecked |
+| F-Droid | f-droid.org | not_listed |
+| GitHub Releases | github.com | blocked |
+| APKFab | apkfab.com | unchecked |
+| APKFollow | apkfollow.com | network_error |
+| APKsHub | apkshub.com | endpoint_error |
+| APKDl | apkdl.in | network_error |
+| APKSupport | apksupport.com | network_error |
+| APKMonk | apkmonk.com | network_error |
+| APKHere | apkhere.com | not_listed |
+| AndroidAPKsFree | androidapksfree.com | endpoint_error |
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=org.skvalex.cr) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Carista (`com.prizmos.carista`)
 
-- 10.1.2: 1 found, 3 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
-- 8.4: 1 found, 3 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 10.1.2: 1 found, 3 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
+- 8.4: 1 found, 3 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 10.1.2 | 8.4 |
 | --- | --- | --- | --- |
@@ -408,7 +408,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/carista-obd2-car-scanner/com.prizmos.carista) | [app_found](https://apkcube.com/carista-obd2-car-scanner/com.prizmos.carista) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | endpoint_error | endpoint_error |
@@ -420,11 +420,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.prizmos.carista) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.prizmos.carista) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### ChatGPT (`com.openai.chatgpt`)
 
-- 1.2026.321: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.2026.321: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.2026.321 |
 | --- | --- | --- |
@@ -438,7 +438,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.openai.chatgpt) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -447,11 +447,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.openai.chatgpt) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### ContentCam (`app.contentcam.android`)
 
-- 2.8.0: 2 found, 1 app_found, 6 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.8.0: 2 found, 1 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.8.0 |
 | --- | --- | --- |
@@ -465,7 +465,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -474,16 +474,16 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=app.contentcam.android) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Costco UK (`intl.costco.com.mobile.uk`)
 
-- 3.38.0: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.38.0: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.38.0 |
 | --- | --- | --- |
 | APKMirror | apkmirror.com | unchecked |
-| Uptodown | uptodown.com | [app_found](https://costco-wholesale-uk.en.uptodown.com/android) |
+| Uptodown | uptodown.com | [found](https://costco-wholesale-uk.en.uptodown.com/android) |
 | APKPure | apkpure.com | [found](https://apkpure.com/costco-wholesale-uk/intl.costco.com.mobile.uk/download/3.38.0) |
 | APKCombo | apkcombo.com | unchecked |
 | APKCube | apkcube.com | [found](https://apkcube.com/costco-wholesale-uk/intl.costco.com.mobile.uk) |
@@ -501,11 +501,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=intl.costco.com.mobile.uk) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Cricfy TV (`com.cricfytv.sports`)
 
-- 7.5: 0 found, 1 app_found, 1 unverified, 5 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 7.5: 0 found, 1 app_found, 1 unverified, 5 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 7.5 |
 | --- | --- | --- |
@@ -519,7 +519,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -528,11 +528,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.cricfytv.sports) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Cronometer (`com.cronometer.android.gold`)
 
-- 4.60.4: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 4.60.4: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.60.4 |
 | --- | --- | --- |
@@ -555,11 +555,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.cronometer.android.gold) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Crossy Road (`com.yodo1.crossyroad`)
 
-- 7.14.0: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 7.14.0: 3 found, 2 app_found, 3 not_listed, 1 blocked, 6 network_error, 5 unchecked
 
 | Provider | Host | 7.14.0 |
 | --- | --- | --- |
@@ -573,7 +573,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -582,11 +582,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.yodo1.crossyroad) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Digital To Printable (`com.educate.pdfconverter`)
 
-- 4.0.2: 1 found, 1 app_found, 6 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.0.2: 1 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.0.2 |
 | --- | --- | --- |
@@ -600,7 +600,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -609,11 +609,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.educate.pdfconverter) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### DiskWala (`com.diskwalaapp`)
 
-- 27.3: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 27.3: 2 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 27.3 |
 | --- | --- | --- |
@@ -627,7 +627,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -636,11 +636,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.diskwalaapp) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Dividend Tracker: Stock Market (`com.divtracker.stockapp`)
 
-- 1.37.1: 1 found, 1 app_found, 6 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.37.1: 1 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.37.1 |
 | --- | --- | --- |
@@ -654,7 +654,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -663,11 +663,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.divtracker.stockapp) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Drapes (`com.codeswitch.drapes`)
 
-- 3.9.3: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.9.3: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.9.3 |
 | --- | --- | --- |
@@ -690,11 +690,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.codeswitch.drapes) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### DroidCam (`com.dev47apps.obsdroidcam`)
 
-- 10.0: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 10.0: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 10.0 |
 | --- | --- | --- |
@@ -717,11 +717,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.dev47apps.obsdroidcam) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Echo (`com.hapibits.soundlift`)
 
-- 9.7: 1 found, 3 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 9.7: 1 found, 3 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 9.7 |
 | --- | --- | --- |
@@ -735,7 +735,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -744,11 +744,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.hapibits.soundlift) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Floabuzz (`com.masdim.floabuzz`)
 
-- 1.0.5: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.0.5: 2 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.0.5 |
 | --- | --- | --- |
@@ -771,11 +771,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.masdim.floabuzz) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### FORScan Lite (`com.astech.forscanlite`)
 
-- 1.5.31: 0 found, 2 app_found, 5 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.5.31: 0 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.5.31 |
 | --- | --- | --- |
@@ -789,7 +789,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -798,11 +798,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.astech.forscanlite) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### FreeYourMusic (`com.freeyourmusic.stamp`)
 
-- 11.3.0: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 11.3.0: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 11.3.0 |
 | --- | --- | --- |
@@ -816,7 +816,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.freeyourmusic.stamp) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -825,11 +825,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.freeyourmusic.stamp) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Games In One - Watch Games (`com.MustBeFun.GamesInOneWatchGames`)
 
-- 0.4.5: 1 found, 2 app_found, 5 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 0.4.5: 1 found, 2 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 0.4.5 |
 | --- | --- | --- |
@@ -852,11 +852,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.MustBeFun.GamesInOneWatchGames) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### GoAtlas (`app.goatlas.mobile`)
 
-- 1.12.2: 0 found, 3 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.12.2: 0 found, 3 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.12.2 |
 | --- | --- | --- |
@@ -870,7 +870,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | blocked |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -879,14 +879,14 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=app.goatlas.mobile) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Google Maps (`com.google.android.apps.maps`)
 
-- 26.43.05.1002020710: 1 found, 4 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 26.44.06.1006895251: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 26.47.00.1022347503: 2 found, 3 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 26.48.00.1027729593: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 26.43.05.1002020710: 1 found, 4 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
+- 26.44.06.1006895251: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
+- 26.47.00.1022347503: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
+- 26.48.00.1027729593: 3 found, 2 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 26.43.05.1002020710 | 26.44.06.1006895251 | 26.47.00.1022347503 | 26.48.00.1027729593 |
 | --- | --- | --- | --- | --- | --- |
@@ -909,11 +909,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.maps) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.maps) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.maps) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.maps) |
 | Mi9 | mi9.com | network_error | network_error | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error | network_error | network_error |
 
 ### Google Messages (`com.google.android.apps.messaging`)
 
-- messages.android_20261020_00_RC01.phone_dynamic: 1 found, 5 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- messages.android_20261020_00_RC01.phone_dynamic: 1 found, 4 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | messages.android_20261020_00_RC01.phone_dynamic |
 | --- | --- | --- |
@@ -927,7 +927,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.google.android.apps.messaging) |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -936,12 +936,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.messaging) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Gradient Weather (`com.subtlesignals.gradientweather`)
 
-- 1.1.1: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
-- 1.3.4: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.1: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
+- 1.3.4: 2 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.1.1 | 1.3.4 |
 | --- | --- | --- | --- |
@@ -964,11 +964,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.subtlesignals.gradientweather) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.subtlesignals.gradientweather) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### Happy Color (`com.pixel.art.coloring.color.number`)
 
-- 2.24.1: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.24.1: 1 found, 2 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.24.1 |
 | --- | --- | --- |
@@ -979,10 +979,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/happy-color-color-by-number/com.pixel.art.coloring.color.number/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -991,11 +991,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.pixel.art.coloring.color.number) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Hermit (`com.chimbori.hermitcrab`)
 
-- 31.8.0: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 31.8.0: 2 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 31.8.0 |
 | --- | --- | --- |
@@ -1009,7 +1009,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.chimbori.hermitcrab) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1018,11 +1018,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.chimbori.hermitcrab) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Image Search Classic (`com.freresmensah.imagesearch_classic`)
 
-- 1.1.6: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.6: 2 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.1.6 |
 | --- | --- | --- |
@@ -1045,11 +1045,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.freresmensah.imagesearch_classic) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Imposter (`at.vucak.impostor`)
 
-- 5.0.0: 2 found, 1 app_found, 2 unverified, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 5.0.0: 2 found, 1 app_found, 2 unverified, 3 not_listed, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 5.0.0 |
 | --- | --- | --- |
@@ -1063,7 +1063,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.yolostudio.theimpostor) |
+| APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.impostor.shooter.cho.survival.train) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1072,11 +1072,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=at.vucak.impostor) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### iNotes (`com.inotes.simplenotes`)
 
-- 3.8.8: 0 found, 2 app_found, 1 unverified, 5 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.8.8: 0 found, 2 app_found, 1 unverified, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.8.8 |
 | --- | --- | --- |
@@ -1087,7 +1087,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/inotes-simple-notes-widget/com.inotes.simplenotes) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | endpoint_error |
@@ -1099,12 +1099,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.inotes.simplenotes) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Instagram (`com.instagram.android`)
 
-- 458.0.0.58.163: 3 found, 4 app_found, 3 not_listed, 4 blocked, 1 endpoint_error, 5 network_error
-- 460.0.0.0.30: 0 found, 6 app_found, 3 not_listed, 5 blocked, 1 endpoint_error, 5 network_error
+- 458.0.0.58.163: 3 found, 3 app_found, 2 not_listed, 5 blocked, 1 endpoint_error, 6 network_error
+- 460.0.0.0.30: 0 found, 5 app_found, 2 not_listed, 6 blocked, 1 endpoint_error, 6 network_error
 
 | Provider | Host | 458.0.0.58.163 | 460.0.0.0.30 |
 | --- | --- | --- | --- |
@@ -1115,7 +1115,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/instagram/com.instagram.android/old-versions) | [app_found](https://apkcube.com/instagram/com.instagram.android) |
 | Aptoide | aptoide.com | blocked | blocked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | [app_found](https://github.com/reverseengineeringer/com.instagram.android) | [app_found](https://github.com/reverseengineeringer/com.instagram.android) |
+| GitHub Releases | github.com | blocked | blocked |
 | APKFab | apkfab.com | blocked | blocked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | endpoint_error | endpoint_error |
@@ -1127,11 +1127,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instagram.android) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | blocked | blocked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### ISS Live Now (`com.nicedayapps.iss_free`)
 
-- 8.7.3: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 8.7.3: 3 found, 1 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 8.7.3 |
 | --- | --- | --- |
@@ -1145,7 +1145,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1154,11 +1154,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.nicedayapps.iss_free) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### ITVX (`air.ITVMobilePlayer`)
 
-- 17.21.0: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 17.21.0: 3 found, 1 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 17.21.0 |
 | --- | --- | --- |
@@ -1181,11 +1181,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=air.ITVMobilePlayer) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### KFC UK & I (`com.yum.colonelsclub`)
 
-- 47.0.0: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 47.0.0: 2 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 47.0.0 |
 | --- | --- | --- |
@@ -1208,11 +1208,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.yum.colonelsclub) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Last.fm (`fm.last.android`)
 
-- 2.9: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.9: 3 found, 1 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.9 |
 | --- | --- | --- |
@@ -1226,7 +1226,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1235,11 +1235,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=fm.last.android) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Luminar (`com.skylum.luminar`)
 
-- 4.6: 2 found, 1 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.6: 2 found, 1 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.6 |
 | --- | --- | --- |
@@ -1250,10 +1250,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/luminar-photo-editor-enhancer/com.skylum.luminar/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1262,11 +1262,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.skylum.luminar) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Mantis Gamepad Pro (`app.mantispro.gamepad`)
 
-- 3.4.9.3: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.4.9.3: 3 found, 1 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.4.9.3 |
 | --- | --- | --- |
@@ -1289,11 +1289,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=app.mantispro.gamepad) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Moises (`ai.moises`)
 
-- 2.141.0: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 2.141.0: 3 found, 1 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.141.0 |
 | --- | --- | --- |
@@ -1307,7 +1307,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1316,11 +1316,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=ai.moises) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Morrisons More (`com.morrisons.matchandmore.app`)
 
-- 11.2.0: 1 found, 1 app_found, 5 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 11.2.0: 1 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 11.2.0 |
 | --- | --- | --- |
@@ -1343,11 +1343,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.morrisons.matchandmore.app) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Nonogram.com (`com.easybrain.nonogram`)
 
-- 5.35.0: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 5.35.0: 3 found, 1 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 5.35.0 |
 | --- | --- | --- |
@@ -1361,7 +1361,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1370,12 +1370,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.easybrain.nonogram) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Notes (`com.inotesapp.inotes`)
 
-- 2.2.2: 2 found, 2 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
-- 2.3.0: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.2.2: 2 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
+- 2.3.0: 3 found, 1 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.2.2 | 2.3.0 |
 | --- | --- | --- | --- |
@@ -1386,10 +1386,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/notekit-notes-to-do-list/com.inotesapp.inotes/old-versions) | [found](https://apkcube.com/notekit-notes-to-do-list/com.inotesapp.inotes) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | not_listed | not_listed |
+| GitHub Releases | github.com | blocked | blocked |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
-| APKsHub | apkshub.com | endpoint_error | endpoint_error |
+| APKsHub | apkshub.com | not_listed | not_listed |
 | APKDl | apkdl.in | network_error | network_error |
 | APKSupport | apksupport.com | network_error | network_error |
 | APKMonk | apkmonk.com | network_error | network_error |
@@ -1398,11 +1398,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.inotesapp.inotes) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.inotesapp.inotes) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### OLX Pakistan (`com.olx.pk`)
 
-- 18.13.1: 1 found, 1 app_found, 5 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 18.13.1: 1 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 18.13.1 |
 | --- | --- | --- |
@@ -1425,11 +1425,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.olx.pk) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Outlook (`com.microsoft.office.outlook`)
 
-- 5.2606.0: 1 found, 3 app_found, 1 unverified, 3 not_listed, 2 blocked, 5 network_error, 5 unchecked
+- 5.2606.0: 1 found, 3 app_found, 1 unverified, 2 not_listed, 2 blocked, 6 network_error, 5 unchecked
 
 | Provider | Host | 5.2606.0 |
 | --- | --- | --- |
@@ -1452,11 +1452,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.microsoft.office.outlook) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Photo Retouch (`photoeditor.photoretouch.removeobjects.retouch`)
 
-- 1.40.101: 2 found, 2 app_found, 1 unverified, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.40.101: 2 found, 1 app_found, 1 unverified, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.40.101 |
 | --- | --- | --- |
@@ -1465,33 +1465,6 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKPure | apkpure.com | [found](https://apkpure.com/remove-objects-photo-editor/photoeditor.photoretouch.removeobjects.retouch/download/1.40.101) |
 | APKCombo | apkcombo.com | unchecked |
 | APKCube | apkcube.com | [found](https://apkcube.com/retouch-remove-objects/photoeditor.photoretouch.removeobjects.retouch) |
-| Aptoide | aptoide.com | unchecked |
-| F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
-| APKFab | apkfab.com | unchecked |
-| APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/photoeditor.photoretouch.removeobjects.retouch) |
-| APKDl | apkdl.in | network_error |
-| APKSupport | apksupport.com | network_error |
-| APKMonk | apkmonk.com | network_error |
-| APKHere | apkhere.com | not_listed |
-| AndroidAPKsFree | androidapksfree.com | endpoint_error |
-| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=photoeditor.photoretouch.removeobjects.retouch) |
-| Mi9 | mi9.com | network_error |
-| APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
-
-### Pika Spot (`com.pika.dynamicisland`)
-
-- 1.5.2: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
-
-| Provider | Host | 1.5.2 |
-| --- | --- | --- |
-| APKMirror | apkmirror.com | unchecked |
-| Uptodown | uptodown.com | not_listed |
-| APKPure | apkpure.com | [found](https://apkpure.com/pika-spot-dynamic-animation/com.pika.dynamicisland/download/1.5.2) |
-| APKCombo | apkcombo.com | unchecked |
-| APKCube | apkcube.com | [found](https://apkcube.com/pika-spot-dynamic-animation/com.pika.dynamicisland) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
 | GitHub Releases | github.com | blocked |
@@ -1503,14 +1476,41 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKMonk | apkmonk.com | network_error |
 | APKHere | apkhere.com | not_listed |
 | AndroidAPKsFree | androidapksfree.com | endpoint_error |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=photoeditor.photoretouch.removeobjects.retouch) |
+| Mi9 | mi9.com | network_error |
+| APKGk | apkgk.com | unchecked |
+| IzzyOnDroid | izzysoft.de | network_error |
+
+### Pika Spot (`com.pika.dynamicisland`)
+
+- 1.5.2: 2 found, 1 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
+
+| Provider | Host | 1.5.2 |
+| --- | --- | --- |
+| APKMirror | apkmirror.com | unchecked |
+| Uptodown | uptodown.com | not_listed |
+| APKPure | apkpure.com | [found](https://apkpure.com/pika-spot-dynamic-animation/com.pika.dynamicisland/download/1.5.2) |
+| APKCombo | apkcombo.com | unchecked |
+| APKCube | apkcube.com | [found](https://apkcube.com/pika-spot-dynamic-animation/com.pika.dynamicisland) |
+| Aptoide | aptoide.com | unchecked |
+| F-Droid | f-droid.org | not_listed |
+| GitHub Releases | github.com | not_listed |
+| APKFab | apkfab.com | unchecked |
+| APKFollow | apkfollow.com | network_error |
+| APKsHub | apkshub.com | endpoint_error |
+| APKDl | apkdl.in | network_error |
+| APKSupport | apksupport.com | network_error |
+| APKMonk | apkmonk.com | network_error |
+| APKHere | apkhere.com | not_listed |
+| AndroidAPKsFree | androidapksfree.com | endpoint_error |
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.pika.dynamicisland) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Plotra (`com.plotra.app`)
 
-- 1.1.10: 1 found, 1 app_found, 6 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.10: 1 found, 1 app_found, 5 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.1.10 |
 | --- | --- | --- |
@@ -1521,10 +1521,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/cbz-cbr-comic-reader-plotra/com.plotra.app) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1533,11 +1533,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.plotra.app) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Poweramp (`com.maxmpz.audioplayer`)
 
-- build-1031-bundle-play: 2 found, 3 app_found, 4 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- build-1031-bundle-play: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | build-1031-bundle-play |
 | --- | --- | --- |
@@ -1551,7 +1551,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1560,11 +1560,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.maxmpz.audioplayer) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Pratilipi (`com.pratilipi.mobile.android`)
 
-- 9.9.0: 2 found, 1 app_found, 1 unverified, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 9.9.0: 2 found, 1 app_found, 1 unverified, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 9.9.0 |
 | --- | --- | --- |
@@ -1575,10 +1575,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/pratilipi-read-stories/com.pratilipi.mobile.android) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1587,11 +1587,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.pratilipi.mobile.android) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### QRHyper (`qrcodegenerator.qrcreator.qrmaker.createqrcode`)
 
-- 1.02.77.1112: 1 found, 3 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.02.77.1112: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.02.77.1112 |
 | --- | --- | --- |
@@ -1602,10 +1602,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/qr-code-generator-qrhyper/qrcodegenerator.qrcreator.qrmaker.createqrcode) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/qrcodegenerator.qrcreator.qrmaker.createqrcode.pro) |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1614,11 +1614,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=qrcodegenerator.qrcreator.qrmaker.createqrcode) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Radarbot (`com.vialsoft.radarbot_free`)
 
-- 9.35.29: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 9.35.29: 3 found, 2 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 9.35.29 |
 | --- | --- | --- |
@@ -1632,7 +1632,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.vialsoft.radarbot_free) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1641,11 +1641,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.vialsoft.radarbot_free) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Rain Alarm (`de.mdiener.rain.usa`)
 
-- 6.5.0: 1 found, 1 app_found, 1 unverified, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 6.5.0: 1 found, 2 app_found, 1 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.5.0 |
 | --- | --- | --- |
@@ -1659,7 +1659,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/de.mdiener.rain.usa) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1668,11 +1668,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=de.mdiener.rain.usa) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### RainViewer (`com.lucky_apps.RainViewer`)
 
-- 8.4.1: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 8.4.1: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 8.4.1 |
 | --- | --- | --- |
@@ -1683,7 +1683,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/rainviewer-live-weather-radar/com.lucky_apps.RainViewer/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | endpoint_error |
@@ -1695,11 +1695,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.lucky_apps.RainViewer) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Retro Bowl College (`com.newstargames.retrobowlcollege`)
 
-- 1.1.2: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.1.2: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.1.2 |
 | --- | --- | --- |
@@ -1713,7 +1713,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.newstargames.retrobowlcollege) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1722,11 +1722,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.newstargames.retrobowlcollege) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Rocket Player (`com.jrtstudio.AnotherMusicPlayer`)
 
-- 6.3.4: 2 found, 1 app_found, 1 unverified, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 6.3.4: 2 found, 2 app_found, 1 unverified, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.3.4 |
 | --- | --- | --- |
@@ -1737,10 +1737,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/rocket-music-player/com.jrtstudio.AnotherMusicPlayer) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.jrtstudio.AnotherMusicPlayer) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1749,11 +1749,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.jrtstudio.AnotherMusicPlayer) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Roku Remote (`com.swiftsofts.rokuremote`)
 
-- 1.3.2: 1 found, 2 app_found, 1 unverified, 3 not_listed, 2 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.3.2: 1 found, 2 app_found, 1 unverified, 2 not_listed, 2 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.3.2 |
 | --- | --- | --- |
@@ -1776,11 +1776,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.swiftsofts.rokuremote) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### SET: Card Game & Brain Puzzle (`com.zigdonliad.Sets`)
 
-- 2.19.3: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.19.3: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.19.3 |
 | --- | --- | --- |
@@ -1803,11 +1803,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.zigdonliad.Sets) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Smart MP3 Tagger (`tageditor.automatictageditor.audiotagging.audioedit.mp3edit`)
 
-- 26.8.130: 2 found, 1 app_found, 5 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 26.8.130: 2 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 26.8.130 |
 | --- | --- | --- |
@@ -1818,10 +1818,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/smart-mp3-tag-editor/tageditor.automatictageditor.audiotagging.audioedit.mp3edit) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1830,12 +1830,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=tageditor.automatictageditor.audiotagging.audioedit.mp3edit) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Smashy Road 2 (`com.rkgames.basisgame`)
 
-- 1.45: 2 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 1.54: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.45: 2 found, 2 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
+- 1.54: 3 found, 1 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.45 | 1.54 |
 | --- | --- | --- | --- |
@@ -1846,10 +1846,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/smashy-road-wanted-2/com.rkgames.basisgame) | [found](https://apkcube.com/smashy-road-wanted-2/com.rkgames.basisgame) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
-| APKsHub | apkshub.com | not_listed | not_listed |
+| APKsHub | apkshub.com | endpoint_error | endpoint_error |
 | APKDl | apkdl.in | network_error | network_error |
 | APKSupport | apksupport.com | network_error | network_error |
 | APKMonk | apkmonk.com | network_error | network_error |
@@ -1858,11 +1858,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.rkgames.basisgame) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.rkgames.basisgame) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### Steel Tools (`com.fabora.steeltools`)
 
-- 1.0.23: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 1.0.23: 1 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.0.23 |
 | --- | --- | --- |
@@ -1885,12 +1885,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.fabora.steeltools) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Strava (`com.strava`)
 
-- 486.11: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
-- 486.9: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 486.11: 1 found, 2 app_found, 5 not_listed, 1 endpoint_error, 6 network_error, 5 unchecked
+- 486.9: 1 found, 2 app_found, 5 not_listed, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 486.11 | 486.9 |
 | --- | --- | --- | --- |
@@ -1901,10 +1901,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/strava-run-bike-walk/com.strava) | [app_found](https://apkcube.com/strava-run-bike-walk/com.strava) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
-| APKsHub | apkshub.com | endpoint_error | endpoint_error |
+| APKsHub | apkshub.com | not_listed | not_listed |
 | APKDl | apkdl.in | network_error | network_error |
 | APKSupport | apksupport.com | network_error | network_error |
 | APKMonk | apkmonk.com | network_error | network_error |
@@ -1913,11 +1913,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.strava) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.strava) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### Structured (`io.unorderly.structured`)
 
-- 4.1.0: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 4.1.0: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.1.0 |
 | --- | --- | --- |
@@ -1931,7 +1931,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1940,12 +1940,12 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=io.unorderly.structured) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Subway Surfers (`com.kiloo.subwaysurf`)
 
-- 3.70.0: 2 found, 3 app_found, 3 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
-- 3.71.0: 2 found, 3 app_found, 3 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.70.0: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
+- 3.71.0: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.70.0 | 3.71.0 |
 | --- | --- | --- | --- |
@@ -1956,10 +1956,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/subway-surfers/com.kiloo.subwaysurf) | [app_found](https://apkcube.com/subway-surfers/com.kiloo.subwaysurf) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | [app_found](https://github.com/maarsalien/frida-com.kiloo.subwaysurf-mod-menu) | [app_found](https://github.com/maarsalien/frida-com.kiloo.subwaysurf-mod-menu) |
+| GitHub Releases | github.com | blocked | blocked |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
-| APKsHub | apkshub.com | endpoint_error | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.kiloo.subwaysurf) | [app_found](https://apkshub.com/app/com.kiloo.subwaysurf) |
 | APKDl | apkdl.in | network_error | network_error |
 | APKSupport | apksupport.com | network_error | network_error |
 | APKMonk | apkmonk.com | network_error | network_error |
@@ -1968,11 +1968,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.kiloo.subwaysurf) | [app_found](https://apps.evozi.com/apk-downloader/?id=com.kiloo.subwaysurf) |
 | Mi9 | mi9.com | network_error | network_error |
 | APKGk | apkgk.com | unchecked | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error | network_error |
 
 ### Subway UK & I (`com.subway.mobile.emea.tuki`)
 
-- 2.0.8: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.0.8: 1 found, 2 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.0.8 |
 | --- | --- | --- |
@@ -1986,7 +1986,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -1995,11 +1995,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.subway.mobile.emea.tuki) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Tasks (`com.tasks.android`)
 
-- 3.46.0: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 3.46.0: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.46.0 |
 | --- | --- | --- |
@@ -2013,7 +2013,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2022,11 +2022,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.tasks.android) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Test (`com.example.lab2`)
 
-- 1.0: 0 found, 1 app_found, 2 unverified, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.0: 0 found, 1 app_found, 3 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.0 |
 | --- | --- | --- |
@@ -2040,7 +2040,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.internet.speedtest.check.wifi.meter) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2049,11 +2049,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.example.lab2) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### The Shadow Boxing Workout App (`com.marcgg.boxing`)
 
-- 1.13.0: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.13.0: 2 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.13.0 |
 | --- | --- | --- |
@@ -2067,7 +2067,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2076,11 +2076,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.marcgg.boxing) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Timemark (`com.oceangalaxy.camera.new`)
 
-- v10.0.316: 0 found, 3 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- v10.0.316: 0 found, 3 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | v10.0.316 |
 | --- | --- | --- |
@@ -2103,11 +2103,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.oceangalaxy.camera.new) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### TrebEdit (`com.teejay.trebedit`)
 
-- 3.6.9: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.6.9: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.6.9 |
 | --- | --- | --- |
@@ -2130,11 +2130,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.teejay.trebedit) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### TripView Lite (`com.grofsoft.tripview.lite`)
 
-- 4.5.6: 3 found, 1 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 4.5.6: 3 found, 1 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.5.6 |
 | --- | --- | --- |
@@ -2148,7 +2148,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2157,11 +2157,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.grofsoft.tripview.lite) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Tuner (`com.studiosol.afinadorlite`)
 
-- 3.7.36: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.7.36: 2 found, 1 app_found, 1 unverified, 3 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.7.36 |
 | --- | --- | --- |
@@ -2175,7 +2175,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [unverified](https://apkshub.com/app/com.fender.tuner) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2184,11 +2184,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.studiosol.afinadorlite) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### U TV Player (`uk.co.uktv.dave`)
 
-- 11.3.7: 2 found, 1 app_found, 5 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 11.3.7: 2 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 11.3.7 |
 | --- | --- | --- |
@@ -2199,10 +2199,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/u-tv-player-stream-watch/uk.co.uktv.dave) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | not_listed |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2211,11 +2211,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=uk.co.uktv.dave) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### UNiDAYS (`com.myunidays`)
 
-- 10.7.24: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 10.7.24: 2 found, 2 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 10.7.24 |
 | --- | --- | --- |
@@ -2238,11 +2238,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.myunidays) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Unified Remote (`com.Relmtech.Remote`)
 
-- 3.25.1: 3 found, 1 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 3.25.1: 3 found, 1 app_found, 3 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 3.25.1 |
 | --- | --- | --- |
@@ -2265,11 +2265,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.Relmtech.Remote) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Vehico (`com.optimageeks.vehico_app`)
 
-- 1.2.38: 1 found, 2 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 1.2.38: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 1.2.38 |
 | --- | --- | --- |
@@ -2292,11 +2292,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.optimageeks.vehico_app) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Vid TV (`com.abdelmoataztrans.app`)
 
-- 2.0: 1 found, 1 app_found, 1 unverified, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 2.0: 1 found, 1 app_found, 1 unverified, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 2.0 |
 | --- | --- | --- |
@@ -2305,33 +2305,6 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKPure | apkpure.com | [found](https://apkpure.com/melolo-drama-pendek-tv/com.abdelmoataztrans.app/download/2.0) |
 | APKCombo | apkcombo.com | unchecked |
 | APKCube | apkcube.com | [unverified](https://apkcube.com/memovid-tv/com.memovidd.hdtodaymovies) |
-| Aptoide | aptoide.com | unchecked |
-| F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
-| APKFab | apkfab.com | unchecked |
-| APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
-| APKDl | apkdl.in | network_error |
-| APKSupport | apksupport.com | network_error |
-| APKMonk | apkmonk.com | network_error |
-| APKHere | apkhere.com | not_listed |
-| AndroidAPKsFree | androidapksfree.com | endpoint_error |
-| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.abdelmoataztrans.app) |
-| Mi9 | mi9.com | network_error |
-| APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
-
-### Video Cutter (`com.losslessvideocutter`)
-
-- 4.4.6: 1 found, 2 app_found, 1 unverified, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
-
-| Provider | Host | 4.4.6 |
-| --- | --- | --- |
-| APKMirror | apkmirror.com | unchecked |
-| Uptodown | uptodown.com | [unverified](https://naing-group-video-cutter.en.uptodown.com/android) |
-| APKPure | apkpure.com | [found](https://apkpure.com/lossless-video-cutter/com.losslessvideocutter/download/4.4.6) |
-| APKCombo | apkcombo.com | unchecked |
-| APKCube | apkcube.com | [app_found](https://apkcube.com/lossless-video-cutter/com.losslessvideocutter) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
 | GitHub Releases | github.com | not_listed |
@@ -2343,14 +2316,41 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKMonk | apkmonk.com | network_error |
 | APKHere | apkhere.com | not_listed |
 | AndroidAPKsFree | androidapksfree.com | endpoint_error |
+| Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.abdelmoataztrans.app) |
+| Mi9 | mi9.com | network_error |
+| APKGk | apkgk.com | unchecked |
+| IzzyOnDroid | izzysoft.de | network_error |
+
+### Video Cutter (`com.losslessvideocutter`)
+
+- 4.4.6: 1 found, 2 app_found, 1 unverified, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
+
+| Provider | Host | 4.4.6 |
+| --- | --- | --- |
+| APKMirror | apkmirror.com | unchecked |
+| Uptodown | uptodown.com | [unverified](https://naing-group-video-cutter.en.uptodown.com/android) |
+| APKPure | apkpure.com | [found](https://apkpure.com/lossless-video-cutter/com.losslessvideocutter/download/4.4.6) |
+| APKCombo | apkcombo.com | unchecked |
+| APKCube | apkcube.com | [app_found](https://apkcube.com/lossless-video-cutter/com.losslessvideocutter) |
+| Aptoide | aptoide.com | unchecked |
+| F-Droid | f-droid.org | not_listed |
+| GitHub Releases | github.com | blocked |
+| APKFab | apkfab.com | unchecked |
+| APKFollow | apkfollow.com | network_error |
+| APKsHub | apkshub.com | endpoint_error |
+| APKDl | apkdl.in | network_error |
+| APKSupport | apksupport.com | network_error |
+| APKMonk | apkmonk.com | network_error |
+| APKHere | apkhere.com | not_listed |
+| AndroidAPKsFree | androidapksfree.com | endpoint_error |
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.losslessvideocutter) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### VPN Gate (`com.giamping.sevpn`)
 
-- 20261111: 0 found, 2 app_found, 1 unverified, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 20261111: 0 found, 2 app_found, 1 unverified, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 20261111 |
 | --- | --- | --- |
@@ -2373,11 +2373,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.giamping.sevpn) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Web Video Caster (`com.instantbits.cast.webvideo`)
 
-- 6.1.0: 3 found, 3 app_found, 4 not_listed, 5 network_error, 5 unchecked
+- 6.1.0: 3 found, 3 app_found, 2 not_listed, 1 blocked, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.1.0 |
 | --- | --- | --- |
@@ -2388,10 +2388,10 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/web-video-cast-browser-to-tv/com.instantbits.cast.webvideo/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.instantbits.cast.webvideo) |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/apk/media-video) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2400,11 +2400,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.instantbits.cast.webvideo) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Wetherspoon (`com.wetherspoon.orderandpay`)
 
-- 26.0.1: 2 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 26.0.1: 2 found, 3 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 26.0.1 |
 | --- | --- | --- |
@@ -2418,7 +2418,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.wetherspoon.orderandpay) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2427,11 +2427,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.wetherspoon.orderandpay) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Words With Friends 2 (`com.zynga.words3`)
 
-- 64.00.02: 3 found, 2 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 64.00.02: 3 found, 1 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 64.00.02 |
 | --- | --- | --- |
@@ -2445,7 +2445,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.zynga.words3) |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2454,11 +2454,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.zynga.words3) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### WTMP (`com.wtmp.svdsoftware`)
 
-- 6.5.3: 1 found, 2 app_found, 1 unverified, 3 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 6.5.3: 1 found, 3 app_found, 1 unverified, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 6.5.3 |
 | --- | --- | --- |
@@ -2472,7 +2472,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | endpoint_error |
+| APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.wtmp.svdsoftware) |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2481,11 +2481,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.wtmp.svdsoftware) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### X-plore (`com.lonelycatgames.Xplore`)
 
-- 4.52.02: 1 found, 3 app_found, 4 not_listed, 2 endpoint_error, 5 network_error, 5 unchecked
+- 4.52.02: 1 found, 3 app_found, 2 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 4.52.02 |
 | --- | --- | --- |
@@ -2496,7 +2496,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/x-plore-file-manager/com.lonelycatgames.Xplore) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | endpoint_error |
@@ -2508,11 +2508,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.lonelycatgames.Xplore) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### Yin Yang Launcher (`com.yinyang.launcher`)
 
-- 5.13.1: 1 found, 2 app_found, 5 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 5.13.1: 1 found, 2 app_found, 3 not_listed, 1 blocked, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 5.13.1 |
 | --- | --- | --- |
@@ -2526,7 +2526,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | not_listed |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2535,11 +2535,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.yinyang.launcher) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### YouTube Music (Wear OS) (`com.google.android.apps.youtube.music`)
 
-- 9.45.41-WEAR_RELEASE: 0 found, 6 app_found, 3 not_listed, 1 blocked, 5 network_error, 5 unchecked
+- 9.45.41-WEAR_RELEASE: 0 found, 5 app_found, 2 not_listed, 1 blocked, 1 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 9.45.41-WEAR_RELEASE |
 | --- | --- | --- |
@@ -2553,7 +2553,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
-| APKsHub | apkshub.com | [app_found](https://apkshub.com/game/music-audio) |
+| APKsHub | apkshub.com | endpoint_error |
 | APKDl | apkdl.in | network_error |
 | APKSupport | apksupport.com | network_error |
 | APKMonk | apkmonk.com | network_error |
@@ -2562,11 +2562,11 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.google.android.apps.youtube.music) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 
 ### YPT - Study tracker & Timer (`com.pallo.passiontimerscoped`)
 
-- 810.1.26: 2 found, 1 app_found, 4 not_listed, 1 blocked, 2 endpoint_error, 5 network_error, 5 unchecked
+- 810.1.26: 2 found, 1 app_found, 4 not_listed, 2 endpoint_error, 6 network_error, 5 unchecked
 
 | Provider | Host | 810.1.26 |
 | --- | --- | --- |
@@ -2577,7 +2577,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/ypt-study-timer-tracker/com.pallo.passiontimerscoped/old-versions) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | blocked |
+| GitHub Releases | github.com | not_listed |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | endpoint_error |
@@ -2589,7 +2589,7 @@ Statuses as of 2026-12-16T17:18:17Z. This section updates automatically when a r
 | Evozi APK Downloader | evozi.com | [app_found](https://apps.evozi.com/apk-downloader/?id=com.pallo.passiontimerscoped) |
 | Mi9 | mi9.com | network_error |
 | APKGk | apkgk.com | unchecked |
-| IzzyOnDroid | izzysoft.de | not_listed |
+| IzzyOnDroid | izzysoft.de | network_error |
 <!-- status:end -->
 
 IzzyOnDroid uses the repository's documented JSON package API and only marks an exact `versionName` match as `found`; it is useful for open-source apps, not a general-purpose proprietary APK mirror. APKDone was removed on 2026-12-13 because its catalog is modded APKs (its Instagram page is a "MOD APK" listing); this index only lists providers that serve the official/original APK. Appteka was skipped for the same reason. APK4Fun and APKHome were dropped earlier after their search patterns returned 404 and a broken redirect.
