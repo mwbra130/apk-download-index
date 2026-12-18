@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:12:57Z",
+  "generated_at": "2026-12-18T12:51:53Z",
   "provider_count": 20,
   "providers": [
     {
@@ -499,7 +499,7 @@
         "460.0.0.0.30"
       ],
       "file": "apps/com.instagram.android.json",
-      "found_links": 3
+      "found_links": 2
     },
     {
       "name": "ISS Live Now",
