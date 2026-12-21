@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:25:20Z",
+  "generated_at": "2026-12-21T15:30:43Z",
   "provider_count": 20,
   "providers": [
     {
@@ -425,7 +425,7 @@
         "26.48.00.1027729593"
       ],
       "file": "apps/com.google.android.apps.maps.json",
-      "found_links": 8
+      "found_links": 7
     },
     {
       "name": "Google Messages",
