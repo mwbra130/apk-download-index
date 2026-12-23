@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:08:31Z",
+  "generated_at": "2026-12-23T13:54:43Z",
   "provider_count": 20,
   "providers": [
     {
@@ -590,7 +590,7 @@
         "2.3.0"
       ],
       "file": "apps/com.inotesapp.inotes.json",
-      "found_links": 5
+      "found_links": 4
     },
     {
       "name": "OLX Pakistan",
@@ -626,7 +626,7 @@
         "1.5.2"
       ],
       "file": "apps/com.pika.dynamicisland.json",
-      "found_links": 2
+      "found_links": 3
     },
     {
       "name": "Plotra",
@@ -989,7 +989,7 @@
         "810.1.26"
       ],
       "file": "apps/com.pallo.passiontimerscoped.json",
-      "found_links": 2
+      "found_links": 3
     }
   ]
 }
