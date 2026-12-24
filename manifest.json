@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:54:43Z",
+  "generated_at": "2026-12-24T13:58:02Z",
   "provider_count": 20,
   "providers": [
     {
@@ -368,7 +368,7 @@
         "9.7"
       ],
       "file": "apps/com.hapibits.soundlift.json",
-      "found_links": 1
+      "found_links": 2
     },
     {
       "name": "Floabuzz",
@@ -953,7 +953,7 @@
         "6.5.3"
       ],
       "file": "apps/com.wtmp.svdsoftware.json",
-      "found_links": 1
+      "found_links": 2
     },
     {
       "name": "X-plore",
