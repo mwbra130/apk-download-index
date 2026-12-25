@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:58:02Z",
+  "generated_at": "2026-12-25T13:54:23Z",
   "provider_count": 20,
   "providers": [
     {
@@ -590,7 +590,7 @@
         "2.3.0"
       ],
       "file": "apps/com.inotesapp.inotes.json",
-      "found_links": 4
+      "found_links": 5
     },
     {
       "name": "OLX Pakistan",
