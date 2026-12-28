@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:25:29Z",
+  "generated_at": "2026-12-28T16:46:27Z",
   "provider_count": 20,
   "providers": [
     {
@@ -744,7 +744,7 @@
         "1.54"
       ],
       "file": "apps/com.rkgames.basisgame.json",
-      "found_links": 5
+      "found_links": 6
     },
     {
       "name": "Steel Tools",
