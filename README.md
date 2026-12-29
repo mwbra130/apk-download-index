@@ -68,7 +68,7 @@ A phone or helper app fetches only the one small file for the package it needs, 
 Seeded from the Morphe Tests bundle v1.79.296 (92 apps, 101 versions) plus Instagram (`com.instagram.android`, 458.0.0.58.163 and 460.0.0.0.30) as the test app: 93 apps, 103 versions. Blocked and error results move around between runs because the sites treat server IPs inconsistently. Nothing is marked found without evidence on the fetched page.
 
 <!-- status:start -->
-Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
+Statuses as of 2026-12-29T15:05:31Z. This section updates automatically when a run sees different statuses; exact per-entry check times are in the JSON files.
 
 ### 1DM: Browser & Video Download (`idm.internet.download.manager`)
 
@@ -396,8 +396,8 @@ Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a r
 
 ### Carista (`com.prizmos.carista`)
 
-- 10.1.2: 1 found, 4 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
-- 8.4: 1 found, 4 app_found, 3 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
+- 10.1.2: 1 found, 4 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 8.4: 1 found, 4 app_found, 4 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 10.1.2 | 8.4 |
 | --- | --- | --- | --- |
@@ -408,7 +408,7 @@ Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a r
 | APKCube | apkcube.com | [app_found](https://apkcube.com/carista-obd2-car-scanner/com.prizmos.carista) | [app_found](https://apkcube.com/carista-obd2-car-scanner/com.prizmos.carista) |
 | Aptoide | aptoide.com | unchecked | unchecked |
 | F-Droid | f-droid.org | not_listed | not_listed |
-| GitHub Releases | github.com | blocked | blocked |
+| GitHub Releases | github.com | not_listed | not_listed |
 | APKFab | apkfab.com | unchecked | unchecked |
 | APKFollow | apkfollow.com | network_error | network_error |
 | APKsHub | apkshub.com | [app_found](https://apkshub.com/app/com.prizmos.carista) | [app_found](https://apkshub.com/app/com.prizmos.carista) |
@@ -1103,13 +1103,13 @@ Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a r
 
 ### Instagram (`com.instagram.android`)
 
-- 458.0.0.58.163: 2 found, 3 app_found, 1 unverified, 4 not_listed, 5 blocked, 5 network_error
-- 460.0.0.0.30: 0 found, 4 app_found, 1 unverified, 4 not_listed, 6 blocked, 5 network_error
+- 458.0.0.58.163: 2 found, 4 app_found, 4 not_listed, 5 blocked, 5 network_error
+- 460.0.0.0.30: 0 found, 5 app_found, 4 not_listed, 6 blocked, 5 network_error
 
 | Provider | Host | 458.0.0.58.163 | 460.0.0.0.30 |
 | --- | --- | --- | --- |
 | APKMirror | apkmirror.com | [found](https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-458-0-0-58-163-release/instagram-458-0-0-58-163-3-android-apk-download/) | blocked |
-| Uptodown | uptodown.com | [unverified](https://instagram-lite.en.uptodown.com/android) | [unverified](https://instagram-lite.en.uptodown.com/android) |
+| Uptodown | uptodown.com | [app_found](https://instagram.en.uptodown.com/android) | [app_found](https://instagram.en.uptodown.com/android) |
 | APKPure | apkpure.com | [found](https://apkpure.com/instagram-app/com.instagram.android/download/458.0.0.58.163) | [app_found](https://apkpure.com/instagram-app/com.instagram.android) |
 | APKCombo | apkcombo.com | blocked | blocked |
 | APKCube | apkcube.com | [app_found](https://apkcube.com/instagram/com.instagram.android) | [app_found](https://apkcube.com/instagram/com.instagram.android) |
@@ -1131,7 +1131,7 @@ Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a r
 
 ### ISS Live Now (`com.nicedayapps.iss_free`)
 
-- 8.7.3: 3 found, 1 app_found, 5 not_listed, 1 endpoint_error, 5 network_error, 5 unchecked
+- 8.7.3: 3 found, 1 app_found, 4 not_listed, 1 blocked, 1 endpoint_error, 5 network_error, 5 unchecked
 
 | Provider | Host | 8.7.3 |
 | --- | --- | --- |
@@ -1142,7 +1142,7 @@ Statuses as of 2026-12-28T16:46:27Z. This section updates automatically when a r
 | APKCube | apkcube.com | [found](https://apkcube.com/iss-live-now-live-earth-view/com.nicedayapps.iss_free) |
 | Aptoide | aptoide.com | unchecked |
 | F-Droid | f-droid.org | not_listed |
-| GitHub Releases | github.com | not_listed |
+| GitHub Releases | github.com | blocked |
 | APKFab | apkfab.com | unchecked |
 | APKFollow | apkfollow.com | network_error |
 | APKsHub | apkshub.com | not_listed |
