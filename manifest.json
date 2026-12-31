@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:25:21Z",
+  "generated_at": "2026-12-31T14:37:24Z",
   "provider_count": 20,
   "providers": [
     {
@@ -214,7 +214,7 @@
         "1.5.1"
       ],
       "file": "apps/scadica.aq.json",
-      "found_links": 2
+      "found_links": 3
     },
     {
       "name": "Beauty Frame",
@@ -608,7 +608,7 @@
         "5.2606.0"
       ],
       "file": "apps/com.microsoft.office.outlook.json",
-      "found_links": 1
+      "found_links": 2
     },
     {
       "name": "Photo Retouch",
